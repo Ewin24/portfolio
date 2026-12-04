@@ -8,6 +8,96 @@ Technologies: .NET 8+, C#, SQL Server, Dapper, Clean Architecture, React 19, Typ
 
 ## Blog — Technical Architecture Articles
 
+### API en .NET, parte 1: la estructura en 4 capas y qué va en cada una
+https://portfolio.edwintrigos.workers.dev/#blog/article/guia-dotnet-api-1-estructura
+
+**Published**: 2026-12-04 | **Language**: ES/EN | **Type**: Guide (Building .NET APIs, part 1 of 5) | **English title**: .NET API, Part 1: The Structure in 4 Layers and What Goes in Each
+
+Part one of a guide on how I build .NET APIs. I set up the solution with four layers, explain what goes in each one and which way the references point, split dependency registration per layer, and leave one complete endpoint, controller to repository, that the remaining parts build on.
+
+---
+
+### API en .NET, parte 2: menos código con errores, validación y respuestas en un solo lugar
+https://portfolio.edwintrigos.workers.dev/#blog/article/guia-dotnet-api-2-menos-codigo
+
+**Published**: 2026-12-04 | **Language**: ES/EN | **Type**: Guide (Building .NET APIs, part 2 of 5) | **English title**: .NET API, Part 2: Less Code With Errors, Validation and Responses in One Place
+
+Part two of the .NET API guide. I take everything that repeats out of the controllers: typed exceptions that already know which HTTP response they are, one middleware as the only place that writes errors, framework validation redirected down that same path, and a single response shape. At the end, each action is one or two lines long.
+
+---
+
+### API en .NET, parte 3: datos con Dapper, transacciones y consultas
+https://portfolio.edwintrigos.workers.dev/#blog/article/guia-dotnet-api-3-datos
+
+**Published**: 2026-12-04 | **Language**: ES/EN | **Type**: Guide (Building .NET APIs, part 3 of 5) | **English title**: .NET API, Part 3: Data With Dapper, Transactions and Queries
+
+Part three of the guide: the data layer behind the repository interface. A connection factory, parameterized queries that return types, a multi-step write that is saved whole or not at all, and SQL kept where it can be read. I use Dapper in the ERP I work on and EF Core in my own product, and I say where I switch from one to the other and what I have not built.
+
+---
+
+### API en .NET, parte 4: pruebas que sí detectan fallos
+https://portfolio.edwintrigos.workers.dev/#blog/article/guia-dotnet-api-4-pruebas
+
+**Published**: 2026-12-04 | **Language**: ES/EN | **Type**: Guide (Building .NET APIs, part 4 of 5) | **English title**: .NET API, Part 4: Tests That Actually Catch Failures
+
+Part four of the guide to building .NET APIs. One test project, a harness written once, real repositories instead of doubles, ten-line tests that assert the response and what was saved, an HTTP server only for what the framework does, and an audit that checks the authorization of every endpoint at once. I also say what none of this proves.
+
+---
+
+### API en .NET, parte 5: crecer con trabajo en segundo plano, límites y cuotas
+https://portfolio.edwintrigos.workers.dev/#blog/article/guia-dotnet-api-5-crecer
+
+**Published**: 2026-12-04 | **Language**: ES/EN | **Type**: Guide (Building .NET APIs, part 5 of 5) | **English title**: .NET API, Part 5: Growing With Background Work, Rate Limits and Quotas
+
+Last part of the guide. What I add once the API starts getting real use: an in-memory queue and a worker to move slow work out of the request, clock-driven jobs behind a switch, per-minute limits with a 429 shaped like every other error, and monthly quotas per customer. Each one is one more class on top of the four layers. Plus an honest note on versioning: why I do not need it yet and what I do instead.
+
+---
+
+### Blazor, parte 1: la estructura, con componentes sobre la misma capa de aplicación que la API
+https://portfolio.edwintrigos.workers.dev/#blog/article/guia-blazor-1-estructura
+
+**Published**: 2026-12-04 | **Language**: ES/EN | **Type**: Guide (Building with Blazor, part 1 of 5) | **English title**: Blazor, Part 1: The Structure, With Components on the Same Application Layer as the API
+
+First part of the Blazor Server guide. Where the web project goes when an API already exists, why I do not call it over HTTP, how it plugs into the same application layer with two lines in Program.cs, how I lay out the folders, and one complete page, from component to service, on a sample orders system.
+
+---
+
+### Blazor, parte 2: menos código en las páginas que se repiten, sin un componente base
+https://portfolio.edwintrigos.workers.dev/#blog/article/guia-blazor-2-menos-codigo
+
+**Published**: 2026-12-04 | **Language**: ES/EN | **Type**: Guide (Building with Blazor, part 2 of 5) | **English title**: Blazor, Part 2: Less Code in Pages That Repeat, Without a Base Component
+
+Part two of the Blazor guide. A list with search and paging, a create and edit form, loading states, confirmations and notifications: what repeats on every page of a business app. I went looking in my own code for a base class for pages and it does not exist. What exists is a component library used directly, a fixed page shape and a written template. I teach that shape step by step and say what it costs.
+
+---
+
+### Blazor, parte 3: estado y navegación por pestañas
+https://portfolio.edwintrigos.workers.dev/#blog/article/guia-blazor-3-estado-pestanas
+
+**Published**: 2026-12-04 | **Language**: ES/EN | **Type**: Guide (Building with Blazor, part 3 of 5) | **English title**: Blazor, Part 3: State and Tab Navigation
+
+Third part of the Blazor guide. I turn Orders.Web into a tabbed workspace inside a single page: a service scoped to the circuit owns the list of open tabs, the menu opens screens with Razor templates instead of navigating, the layout keeps them alive, and each screen keeps its state in the fields of its own component. It includes the table of what is lost and what is kept on reconnect or refresh.
+
+---
+
+### Blazor, parte 4: autenticación en Blazor Server frente a la API
+https://portfolio.edwintrigos.workers.dev/#blog/article/guia-blazor-4-autenticacion
+
+**Published**: 2026-12-04 | **Language**: ES/EN | **Type**: Guide (Building with Blazor, part 4 of 5) | **English title**: Blazor, Part 4: Authentication in Blazor Server Versus the API
+
+A stateless API authenticates every request with a token; a Blazor Server app authenticates a circuit the server already remembers. In this part I build the web sign-in on the same application service the API uses: a circuit-scoped AuthenticationStateProvider, permissions turned into role claims, pages protected from the router and a sign-out, without storing a token in the browser.
+
+---
+
+### Blazor, parte 5: qué cambia cuando crece el número de módulos
+https://portfolio.edwintrigos.workers.dev/#blog/article/guia-blazor-5-crecer
+
+**Published**: 2026-12-04 | **Language**: ES/EN | **Type**: Guide (Building with Blazor, part 5 of 5) | **English title**: Blazor, Part 5: What Changes as the Number of Modules Grows
+
+The fixed list of steps I follow to add a business module to a Blazor Server app: which new files it needs in each project, where the page gets registered (menu, tab and permissions), which shared files grow by one line per module and which are never touched. Plus the three places where Blazor Server gives out first, with what the code does today and what it does not do yet. None of that was measured under load, and I say so at each point.
+
+---
+
 ### Si tu agente usa mal una herramienta, revisa primero el nombre, la descripción y lo que le devuelves
 https://portfolio.edwintrigos.workers.dev/#blog/article/una-herramienta-para-un-agente-es-una-api
 

@@ -388,11 +388,14 @@ async function run() {
           check(`[${lang}] dates are shown in the reader's language`, lead.shown === expectDate && /[a-z]{3}/i.test(lead.shown), `${lead.shown} vs ${expectDate}`)
           check(`[${lang}] no ISO date is visible in the list`, !/\b\d{4}-\d{2}-\d{2}\b/.test(f.text), f.text.match(/\b\d{4}-\d{2}-\d{2}\b/)?.[0])
 
-          // The figure of the lead.
-          const src = bySlug[lead.slug]
-          check(`[${lang}] this lead's article has a figure in the sources`, !!src?.figure, lead.slug)
-          const fig = f.figs[0]
-          check(`[${lang}] the lead shows its figure as a still`, f.figs.length === 1 && fig.inLead && fig.preview && fig.w > 100, j(f.figs))
+          // The figure of a lead, on the essays tab: its newest post has one, the newest post of all may not.
+          await tab(page, 'essays').click()
+          await page.waitForTimeout(500)
+          const figured = await front(page)
+          const src = bySlug[figured.cards[0]?.slug]
+          check(`[${lang}] the essays lead's article has a figure in the sources`, !!src?.figure, figured.cards[0]?.slug)
+          const fig = figured.figs[0]
+          check(`[${lang}] the lead shows its figure as a still`, figured.figs.length === 1 && fig.inLead && fig.preview && fig.w > 100, j(figured.figs))
           check(`[${lang}] the still has no player, no narration and nothing to focus`, !!fig && fig.buttons === 0 && !fig.focusable && fig.inert && fig.playing === null, j(fig))
           check(`[${lang}] the still is named by the article's alt text`, !!fig && fig.role === 'img' && fig.name === src.figure.alt[lang] && fig.name.length > 20, `${fig?.name} | ${src?.figure?.alt[lang]}`)
           const finalState = await page.evaluate(() => {
@@ -402,6 +405,8 @@ async function run() {
           check(`[${lang}] the still is the figure's final state`, finalState.hidden === 0 && finalState.shown > 0, j(finalState))
           await page.waitForTimeout(3000)
           check(`[${lang}] the still does not play`, (await page.evaluate(() => document.querySelectorAll('#blog .fig [data-on="false"]').length)) === 0)
+          await tab(page, 'all').click()
+          await page.waitForTimeout(500)
 
           // Pagination keeps its behaviour.
           await page.locator('#blog').getByRole('button', { name: t.more }).click()
@@ -410,7 +415,7 @@ async function run() {
           await showAll(page, lang)
           f = await front(page)
           check(`[${lang}] "show all" shows every post, newest first`, f.cards.length === POSTS.length && f.cards.every((c, i) => i === 0 || f.cards[i - 1].date >= c.date), String(f.cards.length))
-          check(`[${lang}] only one figure is mounted in the whole list`, f.figs.length === 1 && f.figs[0].inLead, String(f.figs.length))
+          check(`[${lang}] no figure is mounted outside the lead`, f.figs.length === (bySlug[f.cards[0].slug]?.figure ? 1 : 0) && f.figs.every((x) => x.inLead), String(f.figs.length))
           check(`[${lang}] every row of the full grid is level`, level(rows(f.cards)), j(rows(f.cards).filter((r) => new Set(r.map((h) => Math.round(h))).size > 1)))
           const aiCard = f.cards.find((c) => c.slug === AI_ORDER[2])
           check(`[${lang}] a card of the series says which part it is`, aiCard?.series === t.part(3, 8), aiCard?.series)

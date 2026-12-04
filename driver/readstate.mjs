@@ -518,7 +518,7 @@ async function run() {
       await openArticle(wide.page, row[1].slug)
       const near = await places(wide.page)
       await wide.ctx.close()
-      const neighbours = [...Object.keys(near.nav), ...Object.keys(near.recs)]
+      const neighbours = [...new Set([...Object.keys(near.nav), ...Object.keys(near.recs)])]
       const seed375 = {
         [READ]: JSON.stringify([...neighbours.filter((_, i) => i % 2 === 0), row[1].slug, essay]),
         [PROGRESS]: JSON.stringify({ ...Object.fromEntries(neighbours.filter((_, i) => i % 2 === 1).map((s) => [s, [0.4, '2026-01-05T15:00:00.000Z']])), [row[2].slug]: [0.4, '2026-01-05T15:00:00.000Z'] }),
