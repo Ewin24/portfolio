@@ -30,6 +30,22 @@ export const SERIES: Series[] = [
       en: 'What it takes to inherit and modernize an open-source Flutter project nobody was maintaining.',
     },
   },
+  {
+    id: 'Building .NET APIs',
+    name: { es: 'Construir APIs en .NET', en: 'Building .NET APIs' },
+    description: {
+      es: 'Una guía en cinco partes sobre cómo armo una API en .NET: la estructura en capas, menos código repetido, los datos, las pruebas y lo que agrego cuando crece.',
+      en: 'A five-part guide to how I build a .NET API: the layered structure, less repeated code, data, tests and what I add as it grows.',
+    },
+  },
+  {
+    id: 'Building with Blazor',
+    name: { es: 'Construir con Blazor', en: 'Building with Blazor' },
+    description: {
+      es: 'Una guía en cinco partes sobre Blazor Server encima de la misma capa de aplicación que la API: estructura, páginas que se repiten, pestañas, autenticación y crecimiento.',
+      en: 'A five-part guide to Blazor Server on the same application layer as the API: structure, pages that repeat, tabs, authentication and growth.',
+    },
+  },
 ]
 
 /** The series the home page showcases. */

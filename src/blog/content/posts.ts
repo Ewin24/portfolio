@@ -19,6 +19,16 @@ import { theHarnessDecides } from './posts/the-harness-decides'
 import { agentMemoryIsCuration } from './posts/agent-memory-is-curation'
 import { contextIsABudget } from './posts/context-is-a-budget'
 import { toolsForAgents } from './posts/tools-for-agents'
+import { dotnetApi1Structure } from './posts/dotnet-api-1-structure'
+import { dotnetApi2LessCode } from './posts/dotnet-api-2-less-code'
+import { dotnetApi3Data } from './posts/dotnet-api-3-data'
+import { dotnetApi4Tests } from './posts/dotnet-api-4-tests'
+import { dotnetApi5Growing } from './posts/dotnet-api-5-growing'
+import { blazor1Structure } from './posts/blazor-1-structure'
+import { blazor2LessCode } from './posts/blazor-2-less-code'
+import { blazor3StateTabs } from './posts/blazor-3-state-tabs'
+import { blazor4Auth } from './posts/blazor-4-auth'
+import { blazor5Growing } from './posts/blazor-5-growing'
 
 function calcReadingTime(text: string): number {
   const words = text.split(/\s+/).length
@@ -4699,6 +4709,17 @@ Before touching anything I ran the full suite as a baseline, and after restoring
   inMemoryTestsLieAboutTransactions,
   asyncLocalDoesNotFlowBack,
   interactiveFiguresInsteadOfSvg,
+  // Guides (series): one file each under ./posts/, in reading order
+  dotnetApi1Structure,
+  dotnetApi2LessCode,
+  dotnetApi3Data,
+  dotnetApi4Tests,
+  dotnetApi5Growing,
+  blazor1Structure,
+  blazor2LessCode,
+  blazor3StateTabs,
+  blazor4Auth,
+  blazor5Growing,
   // Ensayos (category: ensayo): one file each under ./posts/
   // Same-day posts keep array order after the date sort, so the newer batch goes first.
   reviewRoundsAreNotAUser,
