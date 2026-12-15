@@ -134,19 +134,6 @@ export function Hero() {
               is a row, the label beside its number. */}
           <div className="grid sm:grid-cols-3 border-2 border-t-8 border-rule shadow-pixel-sm">
             {stats.map((stat, i) => (
-              /*
-               * The founding: a world so recent that many things had no name
-               * yet, and to mention them you had to point.
-               *
-               * So in the book the quantities are there from the first frame
-               * and their names are not — you point at a number to learn what
-               * it counts. Applied to the stats and deliberately NOT to the
-               * headline: the h1 is the first thing a reader and a crawler
-               * both meet, and a name withheld there is a cost, not a joke.
-               *
-               * The label element is always in the DOM at full text, only
-               * faded. Nothing is withheld from a screen reader or a crawler.
-               */
               <div
                 key={stat.label}
                 className={`flex items-baseline gap-4 px-5 py-4 sm:block sm:p-5 sm:text-center${i < stats.length - 1 ? ' border-b-2 sm:border-b-0 sm:border-r-2 border-rule' : ''}`}
