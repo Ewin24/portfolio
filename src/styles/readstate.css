@@ -17,7 +17,7 @@
   white-space: nowrap;
 }
 
-/* The stamp is `.ink-stamp` from index.css, with the worn-ink filter that
+/* The stamp is `.ink-stamp` from base.css, with the worn-ink filter that
    ReadMark.tsx adds to the document (the original lives in the experience
    section, which is not mounted next to an open article). */
 .read-mark .ink-stamp {

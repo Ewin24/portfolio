@@ -12,7 +12,7 @@ interface ThemeToggleProps {
  *
  * Announces itself with aria-pressed and a label that names the destination
  * rather than the current state: when reading the newspaper it offers the
- * XP desktop, and vice-versa. Replaces the old Book toggle.
+ * XP desktop, and vice-versa.
  */
 export function ThemeToggle({ withLabel = false }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme()

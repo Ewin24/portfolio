@@ -14,6 +14,9 @@ import {
  * Passes when every capture has 0 differing pixels (≤ 0.1% tolerance for
  * font rasterisation noise).
  *
+ * The paper grain (`--texture-body`) is switched off for the capture: it is noise,
+ * PNG cannot compress it, and every re-cut adds these files to the history again.
+ *
  * Run with `--update` to re-cut the committed baselines from the current
  * captures. That flag is deliberately not a shortcut: it prints the differing
  * regions first (`firstDiffY`, `heightDelta`, `bands`) so every one of them can
@@ -64,6 +67,7 @@ async function run() {
           await captureStable(async () => {
             const opened = await newPage(browser, vp, lang, { reducedMotion: 'reduce' })
             await opened.page.goto(BASE_URL, { waitUntil: 'networkidle' })
+            await opened.page.addStyleTag({ content: 'html { --texture-body: none !important; }' })
             return opened
           }, cur)
           const base = shotPath(lang, vp.name)

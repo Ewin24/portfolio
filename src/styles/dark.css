@@ -80,13 +80,9 @@ html[data-theme='dark'] {
    Skills.tsx tuned each brand colour to clear 3:1 against light paper. On
    dark paper the same hues are lifted towards white instead; the chip keeps
    a tint of the original. The icon colour is an inline style, hence
-   !important; a selected chip carries a class instead and is left alone. */
+   !important. */
 [data-theme='dark'] .tech-chip {
   background-color: color-mix(in srgb, var(--tech) 22%, transparent);
-}
-
-[data-theme='dark'] .tech-chip-strong {
-  background-color: color-mix(in srgb, var(--tech) 30%, transparent);
 }
 
 [data-theme='dark'] .tech-dot {

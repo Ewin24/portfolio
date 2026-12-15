@@ -57,13 +57,3 @@ export const TAB_CATEGORY: Record<BlogTab, string | null> = {
 /** The tab a category filter belongs to (a technical category sits under Technical). */
 export const tabOf = (category: string | null): BlogTab =>
   category === null ? 'all' : category === ESSAY_CATEGORY ? 'essays' : 'technical'
-
-export interface BlogState {
-  posts: BlogPost[]
-  filteredPosts: BlogPost[]
-  selectedPost: BlogPost | null
-  filter: BlogFilter
-  searchQuery: string
-  currentRoute: BlogRoute
-  page: number
-}

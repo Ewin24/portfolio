@@ -70,6 +70,37 @@ Lector RSS en el navegador con dominio, puertos y adaptadores sobre IndexedDB, y
 
 > Fuente de verdad: `src/content/experience.ts`.
 
+## Desarrollo
+
+Requiere la versión de Node indicada en `.node-version`.
+
+```bash
+npm install
+npm run dev        # servidor de desarrollo
+npm run lint
+npm run build      # tipos y build en dist/
+npm run cv         # genera los PDF de public/cv/
+```
+
+Las pruebas de navegador necesitan el build servido en el puerto 4193:
+
+```bash
+npx playwright install chromium             # solo la primera vez
+npx vite preview --port 4193 --strictPort   # en otra terminal
+npm run test:newspaper                      # las demás: scripts test:* de package.json
+```
+
+| Carpeta | Contenido |
+|---------|-----------|
+| `src/content/` | Experiencia, formación, casos de estudio y stack |
+| `src/blog/content/posts/` | Un archivo por artículo; `posts.ts` es el índice |
+| `src/blog/figures/` | Figuras de los artículos (tiene su propio README) |
+| `src/components/` | Secciones de la página y escritorio XP (`xp/`) |
+| `src/styles/` | `base.css` (periódico), `xp.css` y un archivo por función |
+| `build/seo.ts` | Plugin de Vite: contenido para buscadores, sitemap, feed y páginas para compartir |
+| `driver/` | Pruebas de navegador |
+| `scripts/` | Generador del CV |
+
 ## Lo que busco
 
 Roles donde pueda:
@@ -83,4 +114,4 @@ Roles donde pueda:
 **Construyamos algo que importe.**  
 [GitHub](https://github.com/Ewin24) · [LinkedIn](https://www.linkedin.com/in/edwintrigosguevara/) · edwintrigos24@gmail.com
 
-*Portfolio construido con React 19 + Vite + TypeScript + Tailwind CSS v4, con dos temas seleccionables (periódico editorial y escritorio interactivo estilo XP). Casos de estudio extraídos de documentación técnica de proyectos en producción. Dos drivers Playwright versionados cuidan el resultado: uno verifica el comportamiento del escritorio y otro compara el tema periódico píxel a píxel contra líneas base versionadas.*
+*Portfolio construido con React 19 + Vite + TypeScript + Tailwind CSS v4, con dos temas seleccionables (periódico editorial y escritorio interactivo estilo XP). Casos de estudio extraídos de documentación técnica de proyectos en producción. Los drivers de Playwright en `driver/` abren el sitio en un navegador real y comprueban su comportamiento; uno de ellos compara el tema periódico píxel a píxel contra líneas base versionadas.*

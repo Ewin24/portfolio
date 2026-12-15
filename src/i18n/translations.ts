@@ -23,7 +23,6 @@ export type TranslationKeys = {
   // Projects
   'projects.title': string
   'projects.subtitle': string
-  'projects.featured': string
   'projects.github': string
   'projects.viewAll': string
   'projects.viewRepo': string
@@ -33,20 +32,13 @@ export type TranslationKeys = {
   'projects.solution': string
   'projects.impact': string
   'projects.architecture': string
-  'projects.stack': string
   'projects.readMore': string
   'experience.more': string
   'about.quote': string
   // Skills
   'skills.title': string
   'skills.subtitle': string
-  'skills.languages': string
-  'skills.frameworks': string
-  'skills.tools': string
-  'skills.activity': string
-  'skills.heading': string
   'skills.milestones': string
-  'skills.detail': string
   // Tech milestones (content — translatable)
   'skills.dotnet.milestone1': string
   'skills.dotnet.milestone2': string
@@ -149,17 +141,6 @@ export type TranslationKeys = {
   // Blog
   'blog.title': string
   'blog.subtitle': string
-  'blog.empty': string
-  'blog.filterAll': string
-  'blog.filterByTag': string
-  'blog.search': string
-  'blog.noResults': string
-  'blog.recommendations': string
-  'blog.loadMore': string
-  'blog.showAll': string
-  'blog.backToList': string
-  'blog.prevArticle': string
-  'blog.nextArticle': string
   'blog.articles': string
   'blog.reading': string
   // Contact
@@ -221,7 +202,6 @@ const translations: Record<Language, TranslationKeys> = {
     'projects.title': 'Casos de Estudio',
     'projects.subtitle':
       'Problemas de negocio reales que he resuelto. Cada proyecto describe el contexto, la arquitectura y el impacto medible.',
-    'projects.featured': 'Destacado',
     'projects.github': 'Código público en GitHub',
     'projects.viewAll': 'Ver perfil en GitHub',
     'projects.viewRepo': 'Ver código',
@@ -231,19 +211,12 @@ const translations: Record<Language, TranslationKeys> = {
     'projects.solution': 'La Solución',
     'projects.impact': 'Impacto',
     'projects.architecture': 'Arquitectura',
-    'projects.stack': 'Stack',
     'projects.readMore': 'Leer el caso completo',
 
     // Skills
     'skills.title': 'Stack Tecnológico',
     'skills.subtitle': 'Tecnologías con las que construyo sistemas en producción',
-    'skills.languages': 'Lenguajes',
-    'skills.frameworks': 'Frameworks & Librerías',
-    'skills.tools': 'Infraestructura & Herramientas',
-    'skills.activity': 'Uso por repositorios públicos',
-    'skills.heading': 'Logros Clave',
     'skills.milestones': 'Hitos',
-    'skills.detail': 'Detalle técnico',
     'skills.dotnet.milestone1': 'Clean Architecture en sistemas de producción',
     'skills.dotnet.milestone2': 'Migración de .NET Framework a .NET Core',
     'skills.dotnet.milestone3': 'Pruebas de integración por la tubería de autorización real (TestServer)',
@@ -351,17 +324,6 @@ const translations: Record<Language, TranslationKeys> = {
     // Blog
     'blog.title': 'Blog',
     'blog.subtitle': 'Ensayos de opinión y artículos técnicos sobre arquitectura, patrones y decisiones de ingeniería',
-    'blog.empty': 'Próximamente — escribiendo el primer artículo',
-    'blog.filterAll': 'Todos los artículos',
-    'blog.filterByTag': 'Filtrar por tema',
-    'blog.search': 'Buscar...',
-    'blog.noResults': 'Sin resultados',
-    'blog.recommendations': 'Artículos relacionados',
-    'blog.loadMore': 'Cargar más',
-    'blog.showAll': 'Mostrar todo',
-    'blog.backToList': 'Volver a artículos',
-    'blog.prevArticle': 'Anterior',
-    'blog.nextArticle': 'Siguiente',
     'blog.articles': 'Artículos',
     'blog.reading': 'Lectura',
 
@@ -426,7 +388,6 @@ const translations: Record<Language, TranslationKeys> = {
     'projects.title': 'Case Studies',
     'projects.subtitle':
       'Real business problems I have solved. Each project describes the context, architecture, and measurable impact.',
-    'projects.featured': 'Featured',
     'projects.github': 'Public code on GitHub',
     'projects.viewAll': 'View GitHub profile',
     'projects.viewRepo': 'View code',
@@ -436,19 +397,12 @@ const translations: Record<Language, TranslationKeys> = {
     'projects.solution': 'The Solution',
     'projects.impact': 'Impact',
     'projects.architecture': 'Architecture',
-    'projects.stack': 'Stack',
     'projects.readMore': 'Read the full case',
 
     // Skills
     'skills.title': 'Tech Stack',
     'skills.subtitle': 'Technologies I use to build production systems',
-    'skills.languages': 'Languages',
-    'skills.frameworks': 'Frameworks & Libraries',
-    'skills.tools': 'Infrastructure & Tools',
-    'skills.activity': 'Usage by public repositories',
-    'skills.heading': 'Key Achievements',
     'skills.milestones': 'Milestones',
-    'skills.detail': 'Technical Detail',
     'skills.dotnet.milestone1': 'Clean Architecture in production systems',
     'skills.dotnet.milestone2': 'Migration from .NET Framework to .NET Core',
     'skills.dotnet.milestone3': 'Integration tests through the real authorization pipeline (TestServer)',
@@ -556,17 +510,6 @@ const translations: Record<Language, TranslationKeys> = {
     // Blog
     'blog.title': 'Blog',
     'blog.subtitle': 'Opinion essays and technical articles on architecture, patterns and engineering decisions',
-    'blog.empty': 'Coming soon — writing the first article',
-    'blog.filterAll': 'All articles',
-    'blog.filterByTag': 'Filter by tag',
-    'blog.search': 'Search...',
-    'blog.noResults': 'No results',
-    'blog.recommendations': 'Related posts',
-    'blog.loadMore': 'Load more',
-    'blog.showAll': 'Show all',
-    'blog.backToList': 'Back to articles',
-    'blog.prevArticle': 'Previous',
-    'blog.nextArticle': 'Next',
     'blog.articles': 'Articles',
     'blog.reading': 'Reading',
 

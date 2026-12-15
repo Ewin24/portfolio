@@ -586,7 +586,7 @@ export const caseStudies: CaseStudy[] = [
 
   // ═════════════════════════════════════════════════════════════════════════
   // PROYECTO 11 — Visibility to AI engines for this portfolio
-  // Figures from the audit of 2026-06-19 and from vite.config.ts, index.html
+  // Figures from the audit of 2026-06-19 and from build/seo.ts, index.html
   // and public/llms*.txt in this repository.
   // ═════════════════════════════════════════════════════════════════════════
   {
