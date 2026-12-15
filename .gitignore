@@ -33,6 +33,7 @@ skills/
 skills-lock.json
 openspec/
 sdd/
+.impeccable/
 
 # SDD workflow artifacts
 .atl/
