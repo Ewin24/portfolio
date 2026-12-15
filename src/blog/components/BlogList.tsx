@@ -89,7 +89,7 @@ function BlogCard({ post, lead = false, onRead }: { post: PostMeta; lead?: boole
 
       {figure && (
         <div className="blogfront-lead-figure">
-          <Figure id={figure.id} alt={figure.alt} preview />
+          <Figure set={post.id} id={figure.id} alt={figure.alt} preview />
         </div>
       )}
     </article>

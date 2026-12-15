@@ -11,6 +11,7 @@ import { formatPostDate } from '../hooks/postDate'
 import { ESSAY_CATEGORY, type PostMeta } from '../types'
 import { ArticleContents } from './ArticleContents'
 import { Figure } from '../figures/Figure'
+import { loadFigures } from '../figures/registry'
 import { finishReading, flushProgress, getSnapshot, readLabel, saveProgress, useReadSnapshot } from '../readState'
 import { ReadMark } from './ReadMark'
 import { Recommendations } from './Recommendations'
@@ -28,7 +29,7 @@ import { ShareLinks } from './ShareLinks'
  * The element is kept in state, not a ref, so the mounts are found on the
  * render that follows its attachment.
  */
-function ArticleBody({ html }: { html: string }) {
+function ArticleBody({ figures, html }: { figures: string; html: string }) {
   const [body, setBody] = useState<HTMLDivElement | null>(null)
   // React 19 writes innerHTML again whenever this object changes identity,
   // even with the same string, and that would replace the mount nodes under
@@ -42,7 +43,7 @@ function ArticleBody({ html }: { html: string }) {
     <>
       <div ref={setBody} className="blog-article-body" dangerouslySetInnerHTML={inner} />
       {mounts.map((mount, i) =>
-        createPortal(<Figure id={mount.parentElement?.dataset.figure ?? ''} alt={mount.dataset.alt ?? ''} />, mount, String(i)),
+        createPortal(<Figure set={figures} id={mount.parentElement?.dataset.figure ?? ''} alt={mount.dataset.alt ?? ''} />, mount, String(i)),
       )}
     </>
   )
@@ -55,7 +56,8 @@ const DWELL_MS = 1500
 const SETTLE_MS = 1500
 
 /**
- * Downloads the text of the selected article and shows it once it is here. Until
+ * Downloads the text and the figures of the selected article and shows it once both
+ * are here, so a figure never pushes the text the reader is on. Until
  * then the previous article stays, so previous/next do not flash an empty page.
  * `Article` never mounts without its text: an empty body has its end on screen,
  * and that is what marks an article as read.
@@ -69,8 +71,8 @@ export function BlogArticle() {
   useEffect(() => {
     if (!selectedPost) return
     let current = true
-    loadBody(selectedPost.id).then(
-      (body) => { if (current) setShown({ post: selectedPost, body }) },
+    Promise.all([loadBody(selectedPost.id), loadFigures(selectedPost.id)]).then(
+      ([body]) => { if (current) setShown({ post: selectedPost, body }) },
       () => { if (current) setFailed(selectedPost) },
     )
     return () => { current = false }
@@ -321,7 +323,7 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
         <ArticleContents key={`contents-${post.id}-${lang}`} sections={sections} minutes={post.readingTime} />
 
         {/* Body — micromark HTML, styled by .blog-article-body in base.css */}
-        <ArticleBody key={`${post.id}-${lang}`} html={html} />
+        <ArticleBody key={`${post.id}-${lang}`} figures={post.id} html={html} />
         {/* Directly after the body: reaching it is reaching the end. */}
         <div ref={sentinelRef} data-read-sentinel aria-hidden="true" />
 

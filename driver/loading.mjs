@@ -1,9 +1,10 @@
 /**
- * An article's text is downloaded when the article is opened, and only then.
+ * An article's text and figures are downloaded when the article is opened, and only then.
  *
  * Checks that the home page asks for no article, that a slow download neither shows
  * an empty article nor marks it as read, that previous/next keep the article on
- * screen until the other one is here, and that a failed download says so.
+ * screen until the other one is here, and that a failed download says so. The home page
+ * shows two figures, the lead article's and the stack map, and downloads those two only.
  *
  * Needs a server (BASE_URL, default http://localhost:4193/portfolio/).
  */
@@ -16,7 +17,11 @@ const posts = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src
 const ids = fs.readdirSync(posts).map((f) => f.slice(0, -3))
 /** The post whose text a request asks for, if it asks for one: assets/<id>-<hash>.js */
 const postOf = (url) => ids.find((id) => new RegExp(`/assets/${id}-[\\w-]{8}\\.js$`).test(url)) ?? null
+const SLUG_OF = (id) => /slug: '([^']+)'/.exec(fs.readFileSync(path.join(posts, `${id}.ts`), 'utf8'))[1]
+/** The file of figures a request asks for, if it asks for one: assets/figures-<name>-<hash>.js */
+const figuresOf = (url) => /\/assets\/figures-([\w-]+)-[\w-]{8}\.js$/.exec(url)?.[1] ?? null
 
+const WITH_FIGURES = { id: 'getdate-vs-sysdatetime', slug: SLUG_OF('getdate-vs-sysdatetime') }
 const ID = 'clean-architecture-los'
 const SLUG = 'arquitectura-limpa-sistema-originacion-credito'
 const BODY = '.blog-full .blog-article-body'
@@ -35,13 +40,23 @@ try {
   {
     const { ctx, page } = await newPage(browser, VIEWPORTS[3], 'es')
     const asked = []
-    page.on('request', (r) => { const id = postOf(r.url()); if (id) asked.push(id) })
+    const figures = []
+    page.on('request', (r) => {
+      const id = postOf(r.url())
+      const set = figuresOf(r.url())
+      if (id) asked.push(id)
+      if (set) figures.push(set)
+    })
     await page.goto(BASE_URL, { waitUntil: 'networkidle' })
     await page.evaluate(async () => {
       for (let y = 0; y < document.documentElement.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)) }
     })
     await page.waitForSelector('#blog article[data-slug]')
     check('the home page, scrolled to its end, downloads no article', asked.length === 0, asked.join(', '))
+    const lead = await page.locator('#blog article[data-lead]').getAttribute('data-slug')
+    const shown = ['stack-map', ...ids.filter((id) => SLUG_OF(id) === lead)].sort().join()
+    check('and only the figures it shows', figures.sort().join() === shown, `${figures.join()} instead of ${shown}`)
+    check('which are drawn', (await page.locator('#blog article[data-lead] .fig, [data-stack-map] .fig').count()) === 2)
 
     await page.evaluate((s) => { location.hash = `#blog/article/${s}` }, SLUG)
     await page.waitForSelector(BODY)
@@ -76,6 +91,25 @@ try {
     await page.waitForSelector(BODY)
     await page.waitForTimeout(2_500)
     check('nor does its arrival, with the reader at the top', !(await stored(page, SLUG)))
+    await ctx.close()
+  }
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS[3], 'es')
+    const figures = []
+    page.on('request', (r) => { const set = figuresOf(r.url()); if (set) figures.push(set) })
+    await page.goto(`${BASE_URL}#blog/article/${WITH_FIGURES.slug}`, { waitUntil: 'networkidle' })
+    const drawn = await page.waitForSelector(`${BODY} .figure-mount .fig`, { timeout: 5_000 }).then(() => true, () => false)
+    check('an article draws its figures', drawn)
+    check('and downloads no other', figures.every((set) => set === WITH_FIGURES.id) && figures.length === 1, figures.join())
+    await ctx.close()
+  }
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS[3], 'es')
+    await page.route((u) => figuresOf(u.href) === WITH_FIGURES.id, (route) => route.abort())
+    await page.goto(`${BASE_URL}#blog/article/${WITH_FIGURES.slug}`)
+    const fallback = page.locator(`${BODY} .figure-mount .fig-fallback`).first()
+    await fallback.waitFor({ timeout: 5_000 }).catch(() => {})
+    check('without its figures the article is shown, with their alt text', ((await fallback.textContent().catch(() => '')) ?? '').length > 20)
     await ctx.close()
   }
   for (const [lang, text] of [['es', 'No se pudo cargar'], ['en', 'could not be loaded']]) {

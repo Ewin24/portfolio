@@ -1,27 +1,29 @@
 import type { FigureBase, FigureSet, Renderer } from './types'
 
 // Both folders are discovered, so a new renderer or a new article's figures
-// are one new file and no edit here.
-// ponytail: eager globs put every renderer and description in the blog chunk;
-// switch to lazy imports per article if that chunk's growth starts to matter.
+// are one new file and no edit here. Renderers are shared and few: they come
+// with the shell. Descriptions grow with every article: each file is downloaded
+// when something shows one of its figures.
 const rendererFiles = import.meta.glob<{ default: Renderer }>('./renderers/*.tsx', { eager: true })
-const specFiles = import.meta.glob<{ default: FigureSet }>('./specs/*.ts', { eager: true })
+const specFiles = import.meta.glob<FigureSet>('./specs/*.ts', { import: 'default' })
 
 const renderers = new Map<string, Renderer>()
 for (const [path, file] of Object.entries(rendererFiles)) {
   renderers.set(path.slice(path.lastIndexOf('/') + 1, -'.tsx'.length), file.default)
 }
 
-const figures = new Map<string, FigureBase>()
-for (const [path, file] of Object.entries(specFiles)) {
-  for (const [id, figure] of Object.entries(file.default)) {
-    // Ids are site-wide. In production the first description wins.
-    if (figures.has(id)) {
-      if (import.meta.env.DEV) throw new Error(`Figure id "${id}" is declared twice (second time in ${path})`)
-      continue
-    }
-    figures.set(id, figure)
-  }
+const sets = new Map<string, FigureSet>()
+
+export const figuresLoaded = (set: string) => sets.has(set)
+
+/**
+ * Downloads `specs/<set>.ts`. Never rejects: without the file (an article with no
+ * figures, or a failed download) the set is empty and its figures show their alt text.
+ */
+export async function loadFigures(set: string): Promise<void> {
+  if (sets.has(set)) return
+  const figures = await specFiles[`./specs/${set}.ts`]?.().catch(() => undefined)
+  sets.set(set, figures ?? {})
 }
 
 export interface ResolvedFigure {
@@ -34,12 +36,12 @@ export interface ResolvedFigure {
  * has no renderer, or the description is not playable (no steps, or an element
  * placed on a step that does not exist). Null means: show the fallback.
  */
-export function resolveFigure(id: string): ResolvedFigure | null {
-  const figure = figures.get(id)
+export function resolveFigure(set: string, id: string): ResolvedFigure | null {
+  const figure = sets.get(set)?.[id]
   const renderer = figure && renderers.get(figure.type)
   const count = figure && Array.isArray(figure.steps) ? figure.steps.length : 0
   const why = !figure
-    ? 'no description has this id'
+    ? `specs/${set}.ts has no description with this id`
     : !renderer
       ? `no renderer for type "${figure.type}"`
       : count === 0

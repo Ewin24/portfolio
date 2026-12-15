@@ -269,7 +269,7 @@ export default function StackBody() {
       <FadeIn>
         <figure className="stack-map" data-stack-map>
           <h3>{t('stack.map.title')}</h3>
-          <Figure id="stack-map" alt={t('stack.map.alt')} />
+          <Figure set="stack-map" id="stack-map" alt={t('stack.map.alt')} />
           <figcaption>{t('stack.map.caption')}</figcaption>
         </figure>
       </FadeIn>
