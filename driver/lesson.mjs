@@ -73,6 +73,8 @@ for (const lang of ['es', 'en']) {
         if (!fig) return { id: f.dataset.figure, drawn: false }
         const right = fig.getBoundingClientRect().right
         const leaves = [...fig.querySelectorAll('.fig-stage *')].filter((n) => [...n.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()))
+          // Headings kept only for screen readers are clipped to a pixel.
+          .filter((n) => n.getBoundingClientRect().width > 1)
         return {
           id: f.dataset.figure,
           drawn: true,
