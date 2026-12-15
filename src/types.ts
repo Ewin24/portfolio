@@ -33,10 +33,6 @@ export interface GitHubRepo {
   size: number
 }
 
-export interface GitHubLanguages {
-  [language: string]: number
-}
-
 export type Language = 'es' | 'en'
 
 export interface Section {

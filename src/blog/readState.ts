@@ -196,15 +196,6 @@ export function useReadSnapshot(): ReadSnapshot {
 
 // ─── Read articles ───────────────────────────────────────────────────────────
 
-export function readPosts(): Set<string> {
-  return new Set(load().keys())
-}
-
-/** ISO date of the first read; null when unread or when the mark is undated. */
-export function readAt(slug: string): string | null {
-  return load().get(slug) ?? null
-}
-
 /** Marks a post read now. A post that is already marked keeps its date. */
 export function markRead(slug: string): void {
   const map = load()

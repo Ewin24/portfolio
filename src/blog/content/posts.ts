@@ -147,5 +147,3 @@ export const blogPosts: BlogPost[] = [
   ...post,
   readingTime: calcReadingTime(post.content),
 }))
-
-export const featuredPosts = blogPosts.filter((p) => p.featured)
