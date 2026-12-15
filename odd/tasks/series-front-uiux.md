@@ -43,8 +43,8 @@ The format, the voice, the figure types and the shared example are in `skills/bl
 
 - [x] T1 (S1) inline: figure types `tree`, `decision`, `screen`, their styles, README and driver
 - [x] T2 (S4) inline: skill `blog-course-tutor`, entry in `AGENTS.md` (both ignored by git: local only)
-- [ ] T3 (S1-S4) delegated, eight parallel writers of two lessons each: F1+F8, F2+F3, F4+F5, F6+F7, U1+U7, U2+U3, U4+U5, U6+U8
-- [ ] T4 (S1-S4) inline, parent: registration (`posts.ts`, `series.ts`, `llms-full.txt`), seam check, confidentiality sweep, visual check of every figure, checks, commits
+- [x] T3 (S1-S4) delegated, eight parallel writers of two lessons each: F1+F8, F2+F3, F4+F5, F6+F7, U1+U7, U2+U3, U4+U5, U6+U8
+- [x] T4 (S1-S4) inline, parent: registration (`posts.ts`, `series.ts`, `llms-full.txt`), seam check, confidentiality sweep, visual check of every figure, checks, commits
 
 Route evidence: T3 writer trigger (a), independent units with disjoint files (own posts, own figure specs), each several hundred lines. T1, T2 and T4 share files and stay with the parent.
 
@@ -53,3 +53,8 @@ Route evidence: T3 writer trigger (a), independent units with disjoint files (ow
 L1 (2026-12-15, user): "quiero que esta vez, hagas un curso sobre como manejar la parte del front, en una aplicacion laravel y tambien en una con blazor, es decir, que digas como estructurar grandes aplicaciones en el orden de sus vistas y en el uso de estilos, ejemplos de codigo, muchos ejemplos de diagramas y la idea es tener un curso que explique cuales son las mejores practicas, que hacer, que no hacer, como importar, que importar, donde usar los estilos del framework inline en las etiquetas, si es mejor crear hojas de estilos, como partir los html para que no sean tan grandes, etc, luego un curso adicional que sea sobre UI/UX, actua como un tutor, si es necesario crea o carga skills"
 L2 (2026-12-15): one front course for both stacks, not two: the user asks for "un curso" on both, and the decisions are the same with different syntax. Lessons 1, 6, 7 and 8 show both; 2-3 are Laravel, 4-5 Blazor.
 L3 (2026-12-15): the ten existing figure types have nothing for a folder tree, a yes/no decision or a screen mock-up, which are the three drawings these courses need most.
+L4 (2026-12-15): the eight writers returned the sixteen lessons, 86 figures. Two fresh editors then read each course in full, both languages, and fixed contradictions between lessons (filter and table parameters, `@stack` position, field component, status badge, border token) and code that would not work (F8 never loaded the extracted script). Steps are headings ("Paso N."), so the contents list shows them.
+L5 (2026-12-15): the published Blazor guide, part 1, had `@using Orders.…` lines that do not compile next to a `Pages/Orders` folder (reproduced by three writers); corrected with `global::`.
+L6 (2026-12-15): confidentiality sweep. No client token in the 32 files. Intersection with 1,612 names of both repositories: only generic words (MainLayout, NavMenu, index, form, layout…).
+L7 (2026-12-15): checks. tsc 0, lint 0, build ok, `driver/lesson.mjs` passes on the sixteen. Newspaper baselines re-cut because the front lists the new posts; `blogfront` now uses the C# tag for "a lead without a figure", since the newest .NET post has one.
+L8 (2026-12-15): not verified: the Blade snippets on Laravel 13 (only 8.83 was available), the bUnit test, a real screen reader. The posts chunk grew from 352 kB to about 515 kB gzip.

@@ -430,12 +430,12 @@ async function run() {
           await selectTab(page, 'all', lang)
 
           // A lead without a figure shows none.
-          await page.locator('#blog').getByRole('button', { name: '.NET', exact: true }).click()
+          await page.locator('#blog').getByRole('button', { name: 'C#', exact: true }).click()
           await page.waitForTimeout(500)
           const plain = await front(page)
           check(`[${lang}] a result whose first post has no figure has a lead without one`,
             plain.cards[0]?.lead && bySlug[plain.cards[0].slug]?.figure === null && plain.figs.length === 0, j({ slug: plain.cards[0]?.slug, figs: plain.figs.length }))
-          await page.locator('#blog').getByRole('button', { name: '.NET', exact: true }).first().click()
+          await page.locator('#blog').getByRole('button', { name: 'C#', exact: true }).first().click()
           await page.waitForTimeout(400)
 
           // Searching: results only, no lead.

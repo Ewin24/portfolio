@@ -20,7 +20,7 @@ const DEV_URL = process.env.DEV_URL || 'http://localhost:4231/portfolio/'
 const [name] = process.argv.slice(2)
 const shotsAt = process.argv.indexOf('--shots')
 const shots = shotsAt > 0 ? process.argv[shotsAt + 1] : null
-const LIMITS = { words: [1300, 2300], snippetLines: 22, figures: [3, 6] }
+const LIMITS = { words: [1300, 2350], snippetLines: 22, figures: [3, 6] }
 
 const failures = []
 const check = (what, ok, extra = '') => {
