@@ -23,7 +23,7 @@
     "test:stack": "node driver/stack.mjs",
     "test:typography": "node driver/typography.mjs",
     "test:promo": "node driver/promo.mjs && node driver/promo.mjs dist",
-    "cv": "node driver/cv.mjs"
+    "cv": "node scripts/cv.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
