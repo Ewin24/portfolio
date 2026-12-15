@@ -82,13 +82,15 @@ npm run build      # tipos y build en dist/
 npm run cv         # genera los PDF de public/cv/
 ```
 
-Las pruebas de navegador necesitan el build servido en el puerto 4193:
+Las pruebas abren el build en un navegador:
 
 ```bash
-npx playwright install chromium             # solo la primera vez
-npx vite preview --port 4193 --strictPort   # en otra terminal
-npm run test:newspaper                      # las demás: scripts test:* de package.json
+npx playwright install chromium   # solo la primera vez
+npm test                          # build y todas las pruebas
+node driver/all.mjs --only dark   # solo una, sobre el build que ya existe
 ```
+
+GitHub las corre en cada pull request, menos la comparación por píxeles (`newspaper`), que depende de cómo dibuja las letras cada sistema.
 
 | Carpeta | Contenido |
 |---------|-----------|
@@ -97,7 +99,7 @@ npm run test:newspaper                      # las demás: scripts test:* de pack
 | `src/blog/figures/` | Figuras de los artículos (tiene su propio README) |
 | `src/components/` | Secciones de la página y escritorio XP (`xp/`) |
 | `src/styles/` | `base.css` (periódico), `xp.css` y un archivo por función |
-| `build/seo.ts` | Plugin de Vite: contenido para buscadores, sitemap, feed y páginas para compartir |
+| `build/` | Plugins de Vite: lista de artículos sin su texto (`posts.ts`), y contenido para buscadores, sitemap, feed y páginas para compartir (`seo.ts`) |
 | `driver/` | Pruebas de navegador |
 | `scripts/` | Generador del CV |
 
