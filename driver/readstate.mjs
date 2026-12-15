@@ -479,6 +479,13 @@ async function run() {
       for (const theme of ['light', 'dark']) {
         const { ctx, page, errors } = await open(browser, { seed: { ...seed, 'portfolio-theme': theme } })
         try {
+          // The cards rise into place one after another: measure them once they are still.
+          await page.waitForFunction(() => {
+            const tops = [...document.querySelectorAll('#blog [data-blog-grid] article[data-slug]')].slice(0, 3).map((el) => el.getBoundingClientRect().top).join()
+            const still = window.__tops === tops
+            window.__tops = tops
+            return still
+          }, null, { polling: 300, timeout: 5_000 }).catch(() => {})
           const now = await page.evaluate(() =>
             [...document.querySelectorAll('#blog [data-blog-grid] article[data-slug]')].slice(0, 3).map((el) => ({ slug: el.dataset.slug, state: el.dataset.readState, h: el.getBoundingClientRect().height, top: Math.round(el.getBoundingClientRect().top) })))
           check(`[${theme}] (8) one row holds a started, a read and an unread card`,
