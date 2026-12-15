@@ -22,6 +22,17 @@ export interface BlogPost {
   relatedIds?: string[]
 }
 
+export interface LeadFigure {
+  id: string
+  alt: string
+}
+
+/** A post without its text: what the app loads for every article (see build/posts.ts). */
+export interface PostMeta extends Omit<BlogPost, 'content' | 'contentEn'> {
+  /** The first figure of the article in each language, shown when it leads the front. */
+  leadFigure: { es: LeadFigure | null; en: LeadFigure | null }
+}
+
 export interface BlogFilter {
   /** AND logic — post must have ALL tags */
   tags: string[]

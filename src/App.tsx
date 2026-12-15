@@ -20,9 +20,9 @@ import { Contact } from './components/sections/Contact'
 import { Footer } from './components/sections/Footer'
 
 /**
- * The blog carries the heaviest dependencies in the app: every post body
- * (src/blog/content/posts.ts), the MiniSearch index, and the micromark
- * parser. None of it is needed to paint the Hero, and the on-page blog
+ * The blog carries the heaviest dependencies in the app: the MiniSearch
+ * index and the micromark parser. (An article's text is a chunk of its own,
+ * loaded when it is opened: src/blog/content/body.ts.) None of it is needed to paint the Hero, and the on-page blog
  * section sits below the fold, so it loads as its own chunk.
  *
  * Both entry points below resolve to the same module, so the full-page
@@ -31,7 +31,7 @@ import { Footer } from './components/sections/Footer'
 const BlogRoot = lazy(() =>
   import('./blog/BlogRoot').then((m) => ({ default: m.BlogRoot })),
 )
-/** Reads the same post bodies as the blog, so it rides the same lazy boundary. */
+/** Reads the same post list as the blog, so it rides the same lazy boundary. */
 const SeriesShowcase = lazy(() =>
   import('./blog/components/SeriesShowcase').then((m) => ({ default: m.SeriesShowcase })),
 )

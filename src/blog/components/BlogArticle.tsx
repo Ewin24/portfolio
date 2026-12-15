@@ -4,10 +4,11 @@ import { motion } from 'motion/react'
 import { ArrowDown, ArrowLeft, ArrowRight, Calendar, Check, Clock } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useBlogContext } from '../context/BlogContext'
+import { loadBody, type PostBody } from '../content/body'
 import { articleSections, parseMarkdown } from '../content/parser'
 import { partLabel, progressLabel, seriesOf } from '../content/series'
 import { formatPostDate } from '../hooks/postDate'
-import { ESSAY_CATEGORY, type BlogPost } from '../types'
+import { ESSAY_CATEGORY, type PostMeta } from '../types'
 import { ArticleContents } from './ArticleContents'
 import { Figure } from '../figures/Figure'
 import { finishReading, flushProgress, getSnapshot, readLabel, saveProgress, useReadSnapshot } from '../readState'
@@ -54,18 +55,57 @@ const DWELL_MS = 1500
 const SETTLE_MS = 1500
 
 /**
- * Full article view with micromark rendering, prev/next navigation and
- * scroll restoration (fixes bug #3). Prose styles live in base.css.
+ * Downloads the text of the selected article and shows it once it is here. Until
+ * then the previous article stays, so previous/next do not flash an empty page.
+ * `Article` never mounts without its text: an empty body has its end on screen,
+ * and that is what marks an article as read.
  */
 export function BlogArticle() {
   const { lang } = useTranslation()
-  const { posts, filteredPosts, selectedPost, setSelectedPost } = useBlogContext()
+  const { selectedPost } = useBlogContext()
+  const [shown, setShown] = useState<{ post: PostMeta; body: PostBody } | null>(null)
+  const [failed, setFailed] = useState<PostMeta | null>(null)
+
+  useEffect(() => {
+    if (!selectedPost) return
+    let current = true
+    loadBody(selectedPost.id).then(
+      (body) => { if (current) setShown({ post: selectedPost, body }) },
+      () => { if (current) setFailed(selectedPost) },
+    )
+    return () => { current = false }
+  }, [selectedPost])
+
+  // Offline, or a tab left open across a deploy: its file names are gone, and only a reload finds the new ones.
+  if (selectedPost && failed === selectedPost) {
+    return (
+      <div role="alert" className="max-w-4xl mx-auto py-16 text-center">
+        <p className="font-sans text-ink mb-6">
+          {lang === 'es'
+            ? 'No se pudo cargar el artículo. Revisa tu conexión y recarga la página.'
+            : 'The article could not be loaded. Check your connection and reload the page.'}
+        </p>
+        <button onClick={() => window.location.reload()} className="px-btn">
+          {lang === 'es' ? 'Recargar' : 'Reload'}
+        </button>
+      </div>
+    )
+  }
+  if (!selectedPost || !shown) return <div aria-busy="true" className="min-h-screen" />
+  return <Article post={shown.post} body={shown.body} />
+}
+
+/**
+ * Full article view with micromark rendering, prev/next navigation and
+ * scroll restoration (fixes bug #3). Prose styles live in base.css.
+ */
+function Article({ post, body }: { post: PostMeta; body: PostBody }) {
+  const { lang } = useTranslation()
+  const { posts, filteredPosts, setSelectedPost } = useBlogContext()
   const articleRef = useRef<HTMLDivElement>(null)
 
-  const post = selectedPost
-
   // Compute prev/next from sorted filteredPosts (fixes bug #4)
-  const currentIndex = filteredPosts.findIndex((p) => p.id === post?.id)
+  const currentIndex = filteredPosts.findIndex((p) => p.id === post.id)
   const prevPost = currentIndex > 0 ? filteredPosts[currentIndex - 1] : null
   const nextPost = currentIndex >= 0 && currentIndex < filteredPosts.length - 1
     ? filteredPosts[currentIndex + 1]
@@ -77,20 +117,20 @@ export function BlogArticle() {
       articleRef.current.scrollIntoView({ block: 'start', behavior: 'smooth' })
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [post?.id])
+  }, [post.id])
 
   // Opening an article makes it STARTED, however the reader got here (list,
   // direct link, prev/next, recommendations). It becomes READ when the end of
   // its body is reached and stays reached for a moment: a sentinel after the
   // body, which also covers an article shorter than the viewport. Until then
   // the furthest point reached is saved, to offer it back on the next visit.
-  const slug = post?.slug
+  const slug = post.slug
   const readState = useReadSnapshot()
   const sentinelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const sentinel = sentinelRef.current
-    if (!slug || !sentinel || getSnapshot().stateOf(slug) === 'read') return
+    if (!sentinel || getSnapshot().stateOf(slug) === 'read') return
     saveProgress(slug, 0)
 
     // Arriving from another view, the window is still wherever that one was
@@ -141,8 +181,8 @@ export function BlogArticle() {
 
   // Where the reader left this article, as it was when it was opened. Offered,
   // never applied: the reader decides whether to jump.
-  const [resume, setResume] = useState(() => ({ slug, at: slug ? getSnapshot().progressOf(slug) : null }))
-  if (resume.slug !== slug) setResume({ slug, at: slug ? readState.progressOf(slug) : null })
+  const [resume, setResume] = useState(() => ({ slug, at: getSnapshot().progressOf(slug) }))
+  if (resume.slug !== slug) setResume({ slug, at: readState.progressOf(slug) })
 
   const handleResume = () => {
     const rect = sentinelRef.current?.previousElementSibling?.getBoundingClientRect()
@@ -154,7 +194,7 @@ export function BlogArticle() {
     setResume({ slug, at: null })
   }
 
-  const content = post ? (lang === 'es' ? post.content : post.contentEn) : ''
+  const content = lang === 'es' ? body.content : body.contentEn
   const html = useMemo(() => parseMarkdown(content), [content])
   const sections = useMemo(() => articleSections(html), [html])
 
@@ -180,13 +220,9 @@ export function BlogArticle() {
   }
 
   // Another part of the series, opened the way previous/next open theirs.
-  const handlePart = (part: BlogPost) => {
+  const handlePart = (part: PostMeta) => {
     setSelectedPost(part)
     history.pushState(null, '', `#blog/article/${part.slug}`)
-  }
-
-  if (!post) {
-    return null
   }
 
   const title = lang === 'es' ? post.title : post.titleEn

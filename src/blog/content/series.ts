@@ -1,4 +1,4 @@
-import type { BlogPost } from '../types'
+import type { PostMeta } from '../types'
 
 type L = { es: string; en: string }
 
@@ -68,14 +68,14 @@ export const SERIES: Series[] = [
 export const SHOWCASED_SERIES = SERIES[0]
 
 /** The parts of a series, in reading order. */
-export function seriesParts(series: Series, posts: BlogPost[]): BlogPost[] {
+export function seriesParts(series: Series, posts: PostMeta[]): PostMeta[] {
   return posts
     .filter((p) => p.series === series.id)
     .sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0))
 }
 
 /** The series a post belongs to, its parts and the post's place among them; null for a plain post. */
-export function seriesOf(post: BlogPost, posts: BlogPost[]) {
+export function seriesOf(post: PostMeta, posts: PostMeta[]) {
   const series = SERIES.find((s) => s.id === post.series)
   if (!series) return null
   const parts = seriesParts(series, posts)

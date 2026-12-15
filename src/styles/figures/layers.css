@@ -1,5 +1,5 @@
 /* Figure types `layers` and `segments` (src/blog/figures/renderers).
-   Imported unlayered from src/index.css, after figures.css. Every rule is
+   Imported unlayered from src/index.css, after figures/base.css. Every rule is
    scoped under `.fig` and its own type's root; colours are tokens only. */
 
 /* ── layers ──

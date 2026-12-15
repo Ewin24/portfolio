@@ -12,12 +12,12 @@ src/blog/figures/
   Figure.tsx        the shell: frame, player, narration, data table, fallback
   renderers/<type>.tsx   one file per figure type
   specs/<article>.ts     one file per article, descriptions keyed by figure id
-src/styles/figures.css         the shell, the reveal kinds, and bars, flow, matrix
-src/styles/figures-<batch>.css the styles of the renderers added later (line,
+src/styles/figures/base.css    the shell, the reveal kinds, and bars, flow, matrix
+src/styles/figures/<batch>.css the styles of the renderers added later (line,
                                ladder, layers + segments, compare + tracks,
                                course: tree + decision + screen);
                                a new type gets its own file, imported from
-                               src/index.css after figures.css
+                               src/index.css after figures/base.css
 driver/figures*.mjs            the checks (npm run test:figures runs them all)
 ```
 
@@ -108,7 +108,7 @@ type Renderer<D extends FigureBase> =
   rendered with every element present on every step.
 - **Steps.** Spread `reveal(element.step, step, kind)` on every element that
   belongs to a step. It sets `data-step`, `data-on` and `data-reveal`, and
-  `figures.css` hides the element until its step and animates its entrance.
+  `figures/base.css` hides the element until its step and animates its entrance.
   Hidden elements keep their place, so stepping never moves the layout. Kinds:
   `box` (default: fade and slide), `label` (fade), `grow` (a bar, from its
   baseline: set `transform-origin` if that is not the left edge), `draw` (an
@@ -132,7 +132,7 @@ type Renderer<D extends FigureBase> =
 - HTML and CSS first (grid, flex, text that wraps). SVG only where geometry
   needs it: arrow shafts and heads, axes, curves. Never a fixed-width drawing
   scaled down.
-- All styles go in `src/styles/figures.css`, under `.fig`, with class names
+- All styles go in `src/styles/figures/base.css`, under `.fig`, with class names
   prefixed `fig-<type>-` (the three first renderers share `fig-bar-`,
   `fig-node` and friends; reuse them where they fit).
 - The stage is a size container named `fig`. Lay out narrow first and widen
@@ -180,7 +180,7 @@ List.stepsUsed = (figure: ListFigure) => figure.items.map((item) => item.step)
 export default List satisfies Renderer<ListFigure>
 ```
 
-Then add the `.fig-list` rules to `figures.css`, a description in `specs/`, the
+Then add the `.fig-list` rules to `figures/base.css`, a description in `specs/`, the
 figure's id to `ARTICLES` in `driver/figures.mjs`, and run the checks below.
 
 ## What the shell already does

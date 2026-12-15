@@ -1,6 +1,6 @@
-import type { BlogPost } from '../blog/types'
+import type { PostMeta } from '../blog/types'
 import type { CaseStudy, WorkExperience } from '../types'
-import { blogPosts } from '../blog/content/posts'
+import { blogPosts } from 'virtual:blog-posts'
 import { featuredCaseStudies } from './case-studies'
 import { workExperience } from './experience'
 
@@ -83,7 +83,7 @@ export const TECHNOLOGIES: Technology[] = [
 export interface Evidence {
   cases: CaseStudy[]
   roles: WorkExperience[]
-  posts: BlogPost[]
+  posts: PostMeta[]
 }
 
 /** `current`: in production today. `active`: in use today. `past`: used before. `null`: the data does not decide. */
