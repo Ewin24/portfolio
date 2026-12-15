@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
+import { blogPostsMeta } from './build/posts'
 import { preloadStaticContent } from './build/seo'
 
 export default defineConfig({
@@ -9,7 +10,7 @@ export default defineConfig({
   // Cloudflare Pages (CF_PAGES=1) and Vercel (VERCEL=1)
   // set those variables at build time and serve the site at the root.
   base: process.env.WORKERS_CI || process.env.CF_PAGES || process.env.VERCEL ? '/' : '/portfolio/',
-  plugins: [react(), tailwindcss(), preloadStaticContent()],
+  plugins: [react(), tailwindcss(), blogPostsMeta(), preloadStaticContent()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

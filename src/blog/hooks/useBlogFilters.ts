@@ -1,11 +1,11 @@
 import { useMemo } from 'react'
-import type { BlogPost, BlogFilter } from '../types'
+import type { PostMeta, BlogFilter } from '../types'
 
 /**
  * Apply BlogFilter to a list of posts — pure filter logic.
  * Tags use AND semantics, category is exact match, dateRange is inclusive.
  */
-export function applyBlogFilters(posts: BlogPost[], filter: BlogFilter): BlogPost[] {
+export function applyBlogFilters(posts: PostMeta[], filter: BlogFilter): PostMeta[] {
   return posts.filter((post) => {
     // Tag AND: post must have ALL requested tags
     if (filter.tags.length > 0) {
@@ -33,7 +33,7 @@ export function applyBlogFilters(posts: BlogPost[], filter: BlogFilter): BlogPos
 /**
  * React hook: memoized filtered + sorted (newest first) posts.
  */
-export function useBlogFilters(posts: BlogPost[], filter: BlogFilter): BlogPost[] {
+export function useBlogFilters(posts: PostMeta[], filter: BlogFilter): PostMeta[] {
   return useMemo(() => {
     const sorted = [...posts].sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),

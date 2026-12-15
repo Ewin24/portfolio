@@ -10,7 +10,7 @@ import { formatPostDate } from '../hooks/postDate'
 import { EmptyState } from './EmptyState'
 import { useReadSnapshot } from '../readState'
 import { ReadMark } from './ReadMark'
-import { ESSAY_CATEGORY, type BlogPost } from '../types'
+import { ESSAY_CATEGORY, type PostMeta } from '../types'
 
 const PAGE_SIZE = 6
 
@@ -21,7 +21,7 @@ const PAGE_SIZE = 6
  * headline, the whole excerpt and, when the article has a figure, that figure
  * as a still. Only the lead mounts a figure.
  */
-function BlogCard({ post, lead = false, onRead }: { post: BlogPost; lead?: boolean; onRead: () => void }) {
+function BlogCard({ post, lead = false, onRead }: { post: PostMeta; lead?: boolean; onRead: () => void }) {
   const { lang } = useTranslation()
   const { posts } = useBlogContext()
 
@@ -30,8 +30,7 @@ function BlogCard({ post, lead = false, onRead }: { post: BlogPost; lead?: boole
   const readState = useReadSnapshot().stateOf(post.slug)
   const inSeries = seriesOf(post, posts)
   const isEssay = post.category === ESSAY_CATEGORY
-  // ![alt](figure/<id> "caption"): the article's first figure, with its alt text.
-  const figure = lead ? /!\[([^\]]*)\]\(figure\/([\w-]+)/.exec(lang === 'es' ? post.content : post.contentEn) : null
+  const figure = lead ? post.leadFigure[lang] : null
 
   return (
     <article
@@ -90,7 +89,7 @@ function BlogCard({ post, lead = false, onRead }: { post: BlogPost; lead?: boole
 
       {figure && (
         <div className="blogfront-lead-figure">
-          <Figure id={figure[2]} alt={figure[1]} preview />
+          <Figure id={figure.id} alt={figure.alt} preview />
         </div>
       )}
     </article>
@@ -122,7 +121,7 @@ export function BlogList() {
     setShowAll(true)
   }
 
-  const handleRead = (post: BlogPost) => {
+  const handleRead = (post: PostMeta) => {
     // Opening is what makes it started; BlogArticle marks it read at its end.
     // pushState + a manual hashchange rather than assigning location.hash.
     // Same navigation, but it is the pattern App and BlogArticle already use,

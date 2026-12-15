@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
-import type { BlogPost } from '../types'
+import type { PostMeta } from '../types'
 
-export interface ScoredPost extends BlogPost {
+export interface ScoredPost extends PostMeta {
   score: number
 }
 
@@ -19,8 +19,8 @@ export interface ScoredPost extends BlogPost {
  * @returns Scored recommendations, excluding current post
  */
 export function getRecommendations(
-  currentPost: BlogPost,
-  allPosts: BlogPost[],
+  currentPost: PostMeta,
+  allPosts: PostMeta[],
   maxResults: number = 3,
 ): ScoredPost[] {
   const others = allPosts.filter((p) => p.id !== currentPost.id)
@@ -43,8 +43,8 @@ export function getRecommendations(
  * React hook: memoized recommendations for the current post.
  */
 export function useRecommendations(
-  currentPost: BlogPost,
-  allPosts: BlogPost[],
+  currentPost: PostMeta,
+  allPosts: PostMeta[],
   maxResults: number = 3,
 ): ScoredPost[] {
   return useMemo(

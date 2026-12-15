@@ -6,10 +6,10 @@ import { useBlogContext } from '../context/BlogContext'
 import { useRecommendations } from '../hooks/useRecommendations'
 import { useReadSnapshot } from '../readState'
 import { ReadMark } from './ReadMark'
-import type { BlogPost } from '../types'
+import type { PostMeta } from '../types'
 
 interface Props {
-  currentPost: BlogPost
+  currentPost: PostMeta
 }
 
 /**
@@ -28,7 +28,7 @@ export function Recommendations({ currentPost }: Props) {
 
   if (recommendations.length === 0) return null
 
-  const handleSelect = (post: BlogPost) => {
+  const handleSelect = (post: PostMeta) => {
     setSelectedPost(post)
     history.pushState(null, '', `#blog/article/${post.slug}`)
   }

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, useMemo, useCallback, type ReactNode } from 'react'
-import { TAB_CATEGORY, tabOf, type BlogPost, type BlogFilter, type BlogRoute } from '../types'
+import { TAB_CATEGORY, tabOf, type PostMeta, type BlogFilter, type BlogRoute } from '../types'
 import { onBlogTab, rememberTab, rememberedTab } from '../hooks/blogTab'
-import { blogPosts } from '../content/posts'
+import { blogPosts } from 'virtual:blog-posts'
 import { applyBlogFilters } from '../hooks/useBlogFilters'
 import { useReadSnapshot } from '../readState'
 
@@ -24,11 +24,11 @@ let rememberedUnreadOnly = false
 
 export interface BlogContextType {
   /** All posts (unsorted — use filteredPosts for display) */
-  posts: BlogPost[]
+  posts: PostMeta[]
   /** Filtered + sorted posts (newest first) */
-  filteredPosts: BlogPost[]
+  filteredPosts: PostMeta[]
   /** Currently selected article */
-  selectedPost: BlogPost | null
+  selectedPost: PostMeta | null
   /** Active filter */
   filter: BlogFilter
   /** Current search query */
@@ -43,7 +43,7 @@ export interface BlogContextType {
   // Setters
   setFilter: (filter: BlogFilter) => void
   setSearchQuery: (query: string) => void
-  setSelectedPost: (post: BlogPost | null) => void
+  setSelectedPost: (post: PostMeta | null) => void
   setCurrentRoute: (route: BlogRoute) => void
   setPage: (page: number) => void
   setUnreadOnly: (unreadOnly: boolean) => void
@@ -65,7 +65,7 @@ export function BlogProvider({ children }: { children: ReactNode }) {
   // A tab chosen from outside the blog (the series showcase's "all essays").
   useEffect(() => onBlogTab((tab) => setFilterState((f) => ({ ...f, category: TAB_CATEGORY[tab] }))), [])
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null)
+  const [selectedPost, setSelectedPost] = useState<PostMeta | null>(null)
   const [currentRoute, setCurrentRoute] = useState<BlogRoute>('list')
   const [page, setPage] = useState(1)
   const [unreadOnly, setUnreadOnlyState] = useState(rememberedUnreadOnly)

@@ -7,7 +7,7 @@ import { useBlogContext } from '../context/BlogContext'
 import { EmptyState } from './EmptyState'
 import { useReadSnapshot } from '../readState'
 import { formatPostDate } from '../hooks/postDate'
-import type { BlogPost } from '../types'
+import type { PostMeta } from '../types'
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
 
@@ -85,7 +85,7 @@ export function BlogSearch({ defaultQuery = '' }: { defaultQuery?: string }) {
     return miniSearch
       .search(debouncedQuery)
       .map((r) => posts.find((p) => p.id === r.id))
-      .filter((p): p is BlogPost => p !== undefined)
+      .filter((p): p is PostMeta => p !== undefined)
   }, [query, debouncedQuery, miniSearch, posts])
 
   const handleClear = useCallback(() => {
@@ -93,7 +93,7 @@ export function BlogSearch({ defaultQuery = '' }: { defaultQuery?: string }) {
     inputRef.current?.focus()
   }, [])
 
-  const handleSelect = useCallback((post: BlogPost) => {
+  const handleSelect = useCallback((post: PostMeta) => {
     window.location.hash = `#blog/article/${post.slug}`
     setQuery('')
   }, [])

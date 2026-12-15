@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Check, Link as LinkIcon } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
-import type { BlogPost } from '../types'
+import type { PostMeta } from '../types'
 
 const CONTROL = 'skill-tag inline-flex items-center gap-1.5 cursor-pointer'
 
@@ -10,7 +10,7 @@ const CONTROL = 'skill-tag inline-flex items-center gap-1.5 cursor-pointer'
  * `blog/<slug>/` (it carries the post's own preview tags and sends a reader on to
  * the article), never the hash route, which every network previews as the home page.
  */
-export function ShareLinks({ post }: { post: BlogPost }) {
+export function ShareLinks({ post }: { post: PostMeta }) {
   const { lang } = useTranslation()
   const [copied, setCopied] = useState(false)
   const es = lang === 'es'
