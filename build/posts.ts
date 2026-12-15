@@ -1,5 +1,5 @@
 import type { Plugin } from 'vite'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { blogPosts } from '../src/blog/content/posts'
 import type { LeadFigure, PostMeta } from '../src/blog/types'
@@ -10,6 +10,12 @@ const MODULE = 'virtual:blog-posts'
 for (const p of blogPosts) {
   if (!existsSync(path.resolve(__dirname, `../src/blog/content/posts/${p.id}.ts`))) {
     throw new Error(`${p.id}: the post's file must be named src/blog/content/posts/${p.id}.ts`)
+  }
+  // Its figures too (src/blog/figures/registry.ts): one described elsewhere would show only its alt text.
+  const specs = path.resolve(__dirname, `../src/blog/figures/specs/${p.id}.ts`)
+  const described = existsSync(specs) ? readFileSync(specs, 'utf8') : ''
+  for (const [, id] of (p.content + p.contentEn).matchAll(/\(figure\/([\w-]+)/g)) {
+    if (!described.includes(`'${id}'`)) throw new Error(`${p.id}: figure "${id}" must be described in src/blog/figures/specs/${p.id}.ts`)
   }
 }
 

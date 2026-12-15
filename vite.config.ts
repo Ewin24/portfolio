@@ -17,6 +17,13 @@ export default defineConfig({
     },
   },
   build: {
+    rolldownOptions: {
+      output: {
+        // An article's text and its figures come from two files with the same name.
+        chunkFileNames: (chunk) =>
+          `assets/${chunk.facadeModuleId?.includes('/figures/specs/') ? 'figures-' : ''}[name]-[hash].js`,
+      },
+    },
     modulePreload: {
       // Every chunk shared by several lazy imports would add a <link rel="modulepreload">
       // to the page's <head>. The browser still fetches those chunks when it needs them;

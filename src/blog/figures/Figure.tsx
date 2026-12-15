@@ -1,7 +1,7 @@
 import { Component, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Table2 } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
-import { resolveFigure, type ResolvedFigure } from './registry'
+import { figuresLoaded, loadFigures, resolveFigure, type ResolvedFigure } from './registry'
 import type { L } from './types'
 
 /** How long a step stays up during auto-play: long enough to read its narration line. */
@@ -184,23 +184,45 @@ function Preview({ figure, renderer: Stage, alt }: ResolvedFigure & { alt: strin
   )
 }
 
-function Resolved({ id, alt, fallback, preview }: { id: string; alt: string; fallback: ReactNode; preview: boolean }) {
-  const resolved = resolveFigure(id)
+/** Whether the descriptions of `set` are here, downloading them if not. */
+function useFigures(set: string): boolean {
+  const [loaded, setLoaded] = useState<string | null>(null)
+  useEffect(() => {
+    if (figuresLoaded(set)) return
+    let current = true
+    void loadFigures(set).then(() => { if (current) setLoaded(set) })
+    return () => { current = false }
+  }, [set])
+  return loaded === set || figuresLoaded(set)
+}
+
+interface FigureProps {
+  /** The file in `specs/` that describes it, without its extension: the article's id. */
+  set: string
+  id: string
+  alt: string
+  preview?: boolean
+}
+
+function Resolved({ set, id, alt, fallback, preview }: FigureProps & { fallback: ReactNode }) {
+  const resolved = resolveFigure(set, id)
   if (!resolved) return fallback
   return preview ? <Preview {...resolved} alt={alt} /> : <Player {...resolved} alt={alt} />
 }
 
 /**
- * An article figure by id. Anything that keeps it from drawing (an unknown id,
+ * A figure by its file and id; nothing while that file downloads. Anything that keeps it from drawing (an unknown id,
  * a type with no renderer, a description that is not playable, a renderer that
  * throws) leaves the alt text in its place; the caption is the article's.
  * `preview` draws the finished figure as a still instead of the player.
  */
-export function Figure({ id, alt, preview = false }: { id: string; alt: string; preview?: boolean }) {
+export function Figure({ set, id, alt, preview = false }: FigureProps) {
+  const loaded = useFigures(set)
   const fallback = <p className="fig-fallback">{alt}</p>
+  if (!loaded) return null
   return (
     <Boundary fallback={fallback}>
-      <Resolved id={id} alt={alt} fallback={fallback} preview={preview} />
+      <Resolved set={set} id={id} alt={alt} fallback={fallback} preview={preview} />
     </Boundary>
   )
 }

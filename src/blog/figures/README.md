@@ -8,7 +8,7 @@ any shared file: both folders are discovered with `import.meta.glob`.
 ```
 src/blog/figures/
   types.ts          L, FigureBase, RendererProps, Renderer, FigureSet, reveal(), text()
-  registry.ts       discovers renderers/ and specs/, resolves an id
+  registry.ts       discovers renderers/ and specs/, downloads a description file, resolves an id
   Figure.tsx        the shell: frame, player, narration, data table, fallback
   renderers/<type>.tsx   one file per figure type
   specs/<article>.ts     one file per article, descriptions keyed by figure id
@@ -35,21 +35,24 @@ also what the reader gets when the figure cannot draw (unknown id, a type with
 no renderer, a step out of range, a renderer that throws). Any other image path
 is still a plain image.
 
+The figure must be described in `specs/<article id>.ts`: an article downloads its
+own file and no other. The build stops when it is not there.
+
 Honesty rules, unchanged: a conceptual figure says so in its caption ("Esquema
 conceptual, no datos medidos" / "Conceptual sketch, not measured data") and
 shows no numeric scale; a data figure names its source in its caption.
 
 ## A still preview
 
-`<Figure id="…" alt="…" preview />` draws the figure at its last step with no player,
+`<Figure set="…" id="…" alt="…" preview />` draws the figure at its last step with no player,
 no narration and no auto-play, as one image with the alt text as its name. The
 blog front uses it for the lead article. A renderer needs nothing extra for it.
 
 ## A description
 
 One file per article in `specs/`, named like the article's post file. Its
-default export is an object keyed by figure id. Ids are unique across the site;
-a duplicate throws in development.
+default export is an object keyed by figure id. Start each id with the
+article's name, so it is unique across the site.
 
 - `type` is the renderer's file name without the extension.
 - `steps` holds one narration line per step, `{ es, en }`. Its length is the
