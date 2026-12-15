@@ -162,16 +162,11 @@
   /* Pixel Card — the one card recipe. `.px-card` is the static surface
      (rule border + pixel shadow); `.px-card-interactive` adds the press for
      cards that are links or buttons. A shadow-pixel-* utility resizes the
-     shadow; `.px-card-sm` also shrinks the press to match it. */
+     shadow. */
   .px-card {
     --card-press: 4px;
     border: 2px solid var(--color-rule);
     box-shadow: var(--shadow-pixel);
-  }
-
-  .px-card-sm {
-    --card-press: 2px;
-    box-shadow: var(--shadow-pixel-sm);
   }
 
   .px-card-interactive {
@@ -558,83 +553,20 @@
      the line that separates. A theme that wants to dissolve its borders has to
      be able to do it without touching the text colour. */
   .border-rule      { border-color: var(--color-rule); }
-  .border-ink       { border-color: var(--color-ink); }
-  .border-ink-muted { border-color: var(--color-ink-muted); }
   .border-rule-light{ border-color: var(--color-rule-light); }
 
   .shadow-pixel-sm { box-shadow: var(--shadow-pixel-sm); }
   .shadow-pixel    { box-shadow: var(--shadow-pixel); }
-
-  /* A border on an ink-filled surface. `border-white/30` only worked because
-     the newspaper's ink is near-black; when a theme inverts ink to cream the
-     white border vanishes into it. */
-  .border-on-ink {
-    border-color: color-mix(in srgb, var(--color-on-ink) 32%, transparent);
-  }
-}
-
-/* ─── Case-study card shell — 2-track row alignment ──────────────────────
-   The card is restructured to exactly 2 children (header, body+footer
-   shell), so a subgrid with 2 implicit tracks aligns the same landmark
-   across every card in a row without a fixed child count to keep in sync
-   with the breakpoint. Flex column is the baseline for every browser and
-   in both themes: unaligned cards are a defect in either publication, and
-   "the book must not regress" means it must not get worse, not that it must
-   never change. Subgrid stays progressive enhancement via @supports. */
-@layer components {
-  .card-shell-outer,
-  .card-shell {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-}
-
-@supports (grid-template-rows: subgrid) {
-  :is(.card-shell, .card-shell-outer) {
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 2;
-    height: auto;
-  }
-}
-
-/* ─── Lead case study — column span only ───────────────────────────────────
-   Gated in JS (theme !== 'book'), never applied in the book theme, so this
-   class carries only measure — no colour, radius, blur or shadow token that
-   would need a separate identity guard. No base rule: below 768px the grid
-   itself is single-column, and an unconditional span would force a second
-   implicit column, breaking "every card shares left/width" on mobile. */
-@media (min-width: 768px) {
-  .lead-track {
-    grid-column: span 2 / span 2;
-  }
-}
-
-@media (min-width: 1024px) {
-  .lead-track {
-    grid-column: span 3 / span 3;
-  }
 }
 
 /* ─── Third-party brand colour ─────────────────────────────────────────────
    Technology brand colours (React blue, AWS orange, .NET purple) are fixed
-   by their owners and were tuned in Skills.tsx to clear 3:1 against paper
-   specifically. They cannot also be responsible for contrast against a sky
-   that changes ten times down the page.
-
-   So they stop sitting on the page surface. The element carries the brand
-   colour as --tech and the theme decides what surface it lands on: a faint
-   tint of itself on paper, a lit chip in Book. Same markup, contrast
-   preserved in both.                                                       */
+   by their owners and clear 3:1 against light paper only. The element
+   carries the brand colour as --tech and each theme decides the surface it
+   lands on: a faint tint of itself on light paper, a deeper one in dark.css. */
 @layer components {
   .tech-chip {
     background-color: color-mix(in srgb, var(--tech) 9%, transparent);
-  }
-
-  /* Selected state — the tint deepens against the ink fill it sits on. */
-  .tech-chip-strong {
-    background-color: color-mix(in srgb, var(--tech) 19%, transparent);
   }
 
   .tech-dot {

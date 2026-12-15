@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════════════════════════════════
 
    An alternate skin that turns the portfolio into a Windows XP desktop.
-   Like the Book theme, it never touches a component: it restates the same
+   It never touches a component: it restates the same
    Tailwind CSS variables the newspaper @theme block defines, so every
    shared component repaints without an edit. The newspaper @theme block
    (base.css) stays untouched — this block only overrides under
@@ -629,13 +629,6 @@ html[data-theme='xp'] {
   min-width: 0;
 }
 
-/* The lead case study spans 2-3 columns by viewport; in a one-column window
-   that span created an implicit second column. 1 / -1 spans only the columns
-   the grid really has. */
-[data-theme='xp'] .xp-window-body .lead-track {
-  grid-column: 1 / -1;
-}
-
 /* The stack section splits into two columns on the VIEWPORT's md breakpoint,
    which a 480px window on a wide screen still satisfies, crushing the tiles.
    Inside a window the split follows the window's own width instead. */
@@ -665,17 +658,11 @@ html[data-theme='xp'] {
    The newspaper case-study grid uses an auto-sized single column, which
    resolves to the card's max-content and overflows any container narrower
    than the widest unbreakable token. Inside the XP window body the available
-   width is smaller, so the tracks must be allowed to shrink (minmax(0,1fr)),
-   and flex/grid card items must be able to shrink below their content
-   min-size (min-width:0). This keeps the XP desktop from scrolling
+   width is smaller, so the tracks must be allowed to shrink
+   (minmax(0,1fr)). This keeps the XP desktop from scrolling
    horizontally while the newspaper branch is untouched. */
 [data-theme='xp'] .xp-window-body #projects .grid {
   grid-template-columns: minmax(0, 1fr);
-}
-
-[data-theme='xp'] .xp-window-body .card-shell-outer,
-[data-theme='xp'] .xp-window-body .card-shell-outer * {
-  min-width: 0;
 }
 
 /* Column count follows the WINDOW's width (container query), not the
