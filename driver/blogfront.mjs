@@ -10,9 +10,7 @@
  * Exits 0 when every check passes.
  */
 import fs from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { BASE_URL, VIEWPORTS, loadXp, newPage, openBrowser } from './helpers.mjs'
+import { BASE_URL, VIEWPORTS, blogFiles, loadXp, newPage, openBrowser } from './helpers.mjs'
 
 const READ = 'portfolio-read-posts'
 const PROGRESS = 'portfolio-reading-progress'
@@ -33,10 +31,8 @@ const same = (a, b) => j([...a].sort()) === j([...b].sort())
 
 /** Every post: id, slug, titles, date, tags, category, series and the alt text of its first figure per language. */
 function sourcePosts() {
-  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'blog', 'content')
-  const files = [path.join(dir, 'posts.ts'), ...fs.readdirSync(path.join(dir, 'posts')).map((f) => path.join(dir, 'posts', f))]
   const posts = []
-  for (const file of files) {
+  for (const file of blogFiles('content/posts').values()) {
     const src = fs.readFileSync(file, 'utf8')
     const heads = [...src.matchAll(/\bid: '([^']+)',\s*slug: '([^']+)',/g)]
     heads.forEach((m, i) => {

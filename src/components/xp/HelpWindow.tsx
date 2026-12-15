@@ -1,4 +1,4 @@
-import { useTheme } from '../../theme/ThemeContext'
+import { useTheme } from '../../context/ThemeContext'
 import { useTranslation } from '../../hooks/useTranslation'
 
 /**

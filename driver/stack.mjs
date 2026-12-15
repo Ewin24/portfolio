@@ -14,7 +14,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { BASE_URL, VIEWPORTS, newPage, openBrowser } from './helpers.mjs'
+import { BASE_URL, VIEWPORTS, blogFiles, newPage, openBrowser } from './helpers.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 // Node strips the types; both modules only import types.
@@ -23,10 +23,8 @@ const { featuredCaseStudies } = await import(pathToFileURL(path.join(root, 'src/
 
 /** slug, date and tags of every post (each post declares them in that order), as `driver/promo.mjs` reads them. */
 function sourcePosts() {
-  const dir = path.join(root, 'src', 'blog', 'content')
-  const files = [path.join(dir, 'posts.ts'), ...fs.readdirSync(path.join(dir, 'posts')).map((f) => path.join(dir, 'posts', f))]
   const posts = []
-  for (const file of files) {
+  for (const file of blogFiles('content/posts').values()) {
     for (const m of fs.readFileSync(file, 'utf8').matchAll(/\bslug: '([^']+)',[\s\S]*?\bdate: '(\d{4}-\d{2}-\d{2})',[\s\S]*?\btags: \[([^\]]*)\]/g)) {
       posts.push({ slug: m[1], date: m[2], tags: [...m[3].matchAll(/'([^']+)'/g)].map((t) => t[1]) })
     }

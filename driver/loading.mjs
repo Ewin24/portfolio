@@ -9,15 +9,14 @@
  * Needs a server (BASE_URL, default http://localhost:4193/portfolio/).
  */
 import fs from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { BASE_URL, VIEWPORTS, newPage, openBrowser } from './helpers.mjs'
+import { BASE_URL, VIEWPORTS, blogFiles, newPage, openBrowser } from './helpers.mjs'
 
-const posts = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'blog', 'content', 'posts')
-const ids = fs.readdirSync(posts).map((f) => f.slice(0, -3))
+/** Every article's file, by id. */
+const files = blogFiles('content/posts')
+const ids = [...files.keys()]
 /** The post whose text a request asks for, if it asks for one: assets/<id>-<hash>.js */
 const postOf = (url) => ids.find((id) => new RegExp(`/assets/${id}-[\\w-]{8}\\.js$`).test(url)) ?? null
-const SLUG_OF = (id) => /slug: '([^']+)'/.exec(fs.readFileSync(path.join(posts, `${id}.ts`), 'utf8'))[1]
+const SLUG_OF = (id) => /slug: '([^']+)'/.exec(fs.readFileSync(files.get(id), 'utf8'))[1]
 /** The file of figures a request asks for, if it asks for one: assets/figures-<name>-<hash>.js */
 const figuresOf = (url) => /\/assets\/figures-([\w-]+)-[\w-]{8}\.js$/.exec(url)?.[1] ?? null
 

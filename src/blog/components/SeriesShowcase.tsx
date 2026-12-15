@@ -4,7 +4,7 @@ import { FadeIn } from '../../components/ui/FadeIn'
 import { SectionOpening } from '../../components/ui/SectionOpening'
 import { blogPosts } from 'virtual:blog-posts'
 import { SHOWCASED_SERIES, progressLabel, seriesParts } from '../content/series'
-import { selectBlogTab } from '../hooks/blogTab'
+import { selectBlogTab } from '../blogTab'
 import { useReadSnapshot } from '../readState'
 import { ReadMark } from './ReadMark'
 

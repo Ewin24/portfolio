@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { Minus, Square, X, CircleHelp } from 'lucide-react'
 import { useWindowManager, type ResizeDir } from './WindowManager'
-import { useTheme } from '../../theme/ThemeContext'
+import { useTheme } from '../../context/ThemeContext'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { AppId } from './registry'
 

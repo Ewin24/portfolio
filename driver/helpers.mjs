@@ -17,6 +17,12 @@ export const VIEWPORTS = [
 
 export const LOCALES = ['es', 'en']
 
+/** Every .ts file under a folder of src/blog, by name without extension, whatever folder it is in. */
+export function blogFiles(dir) {
+  const root = path.join(__dirname, '..', 'src', 'blog', dir)
+  return new Map(fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.ts')).map((f) => [path.basename(f, '.ts'), path.join(root, f)]))
+}
+
 /**
  * All 6 apps in the XP desktop registry, in z-order/display order (spec M0).
  */

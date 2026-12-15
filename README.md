@@ -95,13 +95,14 @@ GitHub las corre en cada pull request, menos la comparación por píxeles (`news
 | Carpeta | Contenido |
 |---------|-----------|
 | `src/content/` | Experiencia, formación, casos de estudio y stack |
-| `src/blog/content/posts/` | Un archivo por artículo; `posts.ts` es el índice |
+| `src/blog/content/posts/` | Un archivo por artículo, en la carpeta de su grupo: `articles`, `essays`, `oss` y una por curso o guía; `posts.ts` es el índice |
 | `src/blog/figures/` | Figuras de los artículos (tiene su propio README) |
 | `src/components/` | Secciones de la página y escritorio XP (`xp/`) |
 | `src/styles/` | `base.css` (periódico), `xp.css` y un archivo por función |
 | `build/` | Plugins de Vite: lista de artículos sin su texto (`posts.ts`), y contenido para buscadores, sitemap, feed y páginas para compartir (`seo.ts`) |
-| `driver/` | Pruebas de navegador |
+| `driver/` | Pruebas de navegador; `lesson/` revisa una lección de curso |
 | `scripts/` | Generador del CV |
+| `docs/` | Guía de estilo para escribir los artículos |
 
 ## Lo que busco
 
