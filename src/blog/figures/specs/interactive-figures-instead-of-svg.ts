@@ -3,7 +3,7 @@ import type { FlowFigure } from '../renderers/flow'
 import type { FigureSet } from '../types'
 
 // Measured on this branch against main with `npm run build`: JS plus CSS in
-// dist/assets, gzip, summed. Recorded in odd/tasks/interactive-figures.md (L9).
+// dist/assets, gzip, summed.
 const costBytes: BarsFigure = {
   type: 'bars',
   columns: [
