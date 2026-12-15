@@ -53,10 +53,6 @@ function BlogRouter() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [targetPost, nav.tick])
 
-  // AnimatePresence key: unique per route so transitions work
-  const viewKey =
-    nav.currentRoute === 'article' ? `article-${nav.selectedSlug}` : nav.currentRoute
-
   const renderView = (): ReactNode => {
     if (nav.currentRoute === 'article') {
       // Only render BlogArticle when we have the post resolved
@@ -83,7 +79,9 @@ function BlogRouter() {
 
       <AnimatePresence mode="sync">
         <motion.div
-          key={viewKey}
+          // One key for every article: BlogArticle swaps them itself. A key per article
+          // kept the one that leaves on the page for good, invisible and above the new one.
+          key={nav.currentRoute}
           initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: reduceMotion ? 0 : -10 }}

@@ -12,6 +12,8 @@ import { BASE_URL, VIEWPORTS, newPage, openBrowser } from './helpers.mjs'
 
 const SLUG = 'getdate-vs-sysdatetime-reloj-que-retrocede'
 const TITLE = 'GETDATE()'
+/** An article whose text links to other articles. */
+const LINKING_SLUG = 'la-memoria-de-un-agente-es-curaduria'
 
 const failures = []
 let checks = 0
@@ -85,6 +87,35 @@ async function run() {
         await page.waitForTimeout(4000)
         const read = await page.evaluate(() => localStorage.getItem('portfolio-read-posts') ?? '')
         check('the article left behind is not marked read by going Back', !read.includes(moved.slug), read)
+      } finally { await ctx.close() }
+    }
+
+    // A link in the text of an article to another one changes the hash. The
+    // other article must take its place: once, at the top, with nothing above.
+    {
+      const { ctx, page } = await newPage(browser, VIEWPORTS[2], 'en')
+      const onScreen = () => page.evaluate(() => ({
+        titles: [...document.querySelectorAll('.blog-full h1')].map((h) => h.textContent),
+        top: Math.round(document.querySelector('.blog-full h1:last-of-type')?.getBoundingClientRect().top ?? -1),
+        scrollY: Math.round(scrollY),
+        hash: location.hash,
+      }))
+      try {
+        await page.goto(`${BASE_URL}#blog/article/${LINKING_SLUG}`, { waitUntil: 'networkidle' })
+        await page.waitForSelector('.blog-full .blog-article-body')
+        const from = await onScreen()
+        const link = page.locator('.blog-article-body a[href^="#blog/article/"]').first()
+        const href = await link.getAttribute('href')
+        await link.click()
+        await page.waitForFunction((t) => [...document.querySelectorAll('.blog-full h1')].some((h) => h.textContent !== t), from.titles[0], { timeout: 10_000 }).catch(() => {})
+        await page.waitForTimeout(2000)
+        const to = await onScreen()
+        check('a link between articles opens the other one', to.hash === href && to.titles.every((t) => t !== from.titles[0]), JSON.stringify(to))
+        check('and leaves one article on the page, at its top', to.titles.length === 1 && to.scrollY === 0 && to.top < 720, JSON.stringify(to))
+        await page.goBack()
+        await page.waitForTimeout(2000)
+        const back = await onScreen()
+        check('browser Back after that link shows the first article, once', back.titles.join() === from.titles[0], JSON.stringify(back))
       } finally { await ctx.close() }
     }
   } finally {
