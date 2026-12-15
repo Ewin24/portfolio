@@ -41,7 +41,7 @@
          the light newspaper flash first. Deliberately inline and
          dependency-free: the React bundle resolves far too late to prevent
          that flash. The storage key and the rules are mirrored from
-         src/theme/ThemeContext.tsx: a stored 'xp', 'dark' or 'newspaper' is
+         src/context/ThemeContext.tsx: a stored 'xp', 'dark' or 'newspaper' is
          the visitor's choice and always wins; with any other value (nothing
          stored, or a stale 'book') the dark variant follows
          prefers-color-scheme. The light newspaper is the bare document. -->
@@ -218,17 +218,6 @@
   </head>
   <body>
     <div id="root"></div>
-
-    <!-- Pre-rendered avatar with alt text for crawlers (hidden visually) -->
-    <img
-      src="https://avatars.githubusercontent.com/Ewin24"
-      alt="Edwin Trigos — Software Architect and Full Stack Developer based in Bucaramanga, Colombia. Specialist in .NET, Clean Architecture, and fintech systems."
-      title="Edwin Trigos — Software Architect & Full Stack Developer"
-      width="460"
-      height="460"
-      style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"
-      loading="lazy"
-    />
 
     <!-- noscript content for non-JS crawlers (SEO, accessibility, AI discovery) -->
     <noscript>

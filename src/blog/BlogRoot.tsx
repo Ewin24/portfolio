@@ -9,7 +9,7 @@ import { BlogArticle } from './components/BlogArticle'
 import { BlogFilters } from './components/BlogFilters'
 import { BlogSearch } from './components/BlogSearch'
 import { BlogTabs } from './components/BlogTabs'
-import { rememberedTab } from './hooks/blogTab'
+import { rememberedTab } from './blogTab'
 import { TAB_CATEGORY } from './types'
 
 // ─── Inner Router ────────────────────────────────────────────────────────────

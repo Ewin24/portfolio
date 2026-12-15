@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, useMemo, useCallback, type ReactNode } from 'react'
 import { TAB_CATEGORY, tabOf, type PostMeta, type BlogFilter, type BlogRoute } from '../types'
-import { onBlogTab, rememberTab, rememberedTab } from '../hooks/blogTab'
+import { onBlogTab, rememberTab, rememberedTab } from '../blogTab'
 import { blogPosts } from 'virtual:blog-posts'
 import { applyBlogFilters } from '../hooks/useBlogFilters'
 import { useReadSnapshot } from '../readState'

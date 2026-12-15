@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { BookOpen } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
-import { useTheme } from '../../theme/ThemeContext'
+import { useTheme } from '../../context/ThemeContext'
 
 /**
  * Reading mode for the article page: hides the site chrome, narrows the

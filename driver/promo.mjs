@@ -11,8 +11,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { BASE_URL, VIEWPORTS, newPage, openBrowser } from './helpers.mjs'
+import { BASE_URL, VIEWPORTS, blogFiles, newPage, openBrowser } from './helpers.mjs'
 
 const failures = []
 let checks = 0
@@ -28,10 +27,8 @@ function check(name, cond, extra = '') {
  * modules, and the page is what is under test, so it must not be the oracle.
  */
 function sourcePosts() {
-  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'blog', 'content')
-  const files = [path.join(dir, 'posts.ts'), ...fs.readdirSync(path.join(dir, 'posts')).map((f) => path.join(dir, 'posts', f))]
   const posts = []
-  for (const file of files) {
+  for (const file of blogFiles('content/posts').values()) {
     const src = fs.readFileSync(file, 'utf8')
     for (const m of src.matchAll(/\bslug: '([^']+)',[\s\S]*?\btags: \[([^\]]*)\][\s\S]*?\bcategory: '([^']+)'/g)) {
       posts.push({ slug: m[1], tags: [...m[2].matchAll(/'([^']+)'/g)].map((t) => t[1]), category: m[3] })

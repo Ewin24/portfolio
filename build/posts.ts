@@ -1,21 +1,30 @@
 import type { Plugin } from 'vite'
-import { existsSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { blogPosts } from '../src/blog/content/posts'
 import type { LeadFigure, PostMeta } from '../src/blog/types'
 
 const MODULE = 'virtual:blog-posts'
 
+/** The .ts files under a folder of src/blog, by name, whatever folder they are in. */
+const filesIn = (dir: string) => {
+  const root = path.resolve(__dirname, '../src/blog', dir)
+  return new Map(readdirSync(root, { recursive: true, encoding: 'utf8' })
+    .filter((f) => f.endsWith('.ts')).map((f) => [path.basename(f, '.ts'), path.join(root, f)]))
+}
+const texts = filesIn('content/posts')
+const figures = filesIn('figures/specs')
+
 // The app loads an article's text by file name (src/blog/content/body.ts).
 for (const p of blogPosts) {
-  if (!existsSync(path.resolve(__dirname, `../src/blog/content/posts/${p.id}.ts`))) {
-    throw new Error(`${p.id}: the post's file must be named src/blog/content/posts/${p.id}.ts`)
+  if (!texts.has(p.id)) {
+    throw new Error(`${p.id}: the post's file must be named ${p.id}.ts, in a folder of src/blog/content/posts/`)
   }
   // Its figures too (src/blog/figures/registry.ts): one described elsewhere would show only its alt text.
-  const specs = path.resolve(__dirname, `../src/blog/figures/specs/${p.id}.ts`)
-  const described = existsSync(specs) ? readFileSync(specs, 'utf8') : ''
+  const specs = figures.get(p.id)
+  const described = specs ? readFileSync(specs, 'utf8') : ''
   for (const [, id] of (p.content + p.contentEn).matchAll(/\(figure\/([\w-]+)/g)) {
-    if (!described.includes(`'${id}'`)) throw new Error(`${p.id}: figure "${id}" must be described in src/blog/figures/specs/${p.id}.ts`)
+    if (!described.includes(`'${id}'`)) throw new Error(`${p.id}: figure "${id}" must be described in ${p.id}.ts, in a folder of src/blog/figures/specs/`)
   }
 }
 

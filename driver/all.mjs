@@ -14,8 +14,8 @@ import { preview } from 'vite'
 
 const AT_ONCE = 4
 const dir = path.dirname(fileURLToPath(import.meta.url))
-// Not tests of the site: the shared code, this file, and the checker of one lesson.
-const NOT_TESTS = ['helpers', 'all', 'lesson']
+// Not tests of the site: the shared code and this file.
+const NOT_TESTS = ['helpers', 'all']
 const list = (flag) => {
   const at = process.argv.indexOf(flag)
   return at < 0 ? null : (process.argv[at + 1] ?? '').split(',').filter(Boolean)

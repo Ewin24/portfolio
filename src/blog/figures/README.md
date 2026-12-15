@@ -11,14 +11,14 @@ src/blog/figures/
   registry.ts       discovers renderers/ and specs/, downloads a description file, resolves an id
   Figure.tsx        the shell: frame, player, narration, data table, fallback
   renderers/<type>.tsx   one file per figure type
-  specs/<article>.ts     one file per article, descriptions keyed by figure id
+  specs/<group>/<article>.ts   one file per article, in the same folder as its text
 src/styles/figures/base.css    the shell, the reveal kinds, and bars, flow, matrix
 src/styles/figures/<batch>.css the styles of the renderers added later (line,
                                ladder, layers + segments, compare + tracks,
                                course: tree + decision + screen);
                                a new type gets its own file, imported from
                                src/index.css after figures/base.css
-driver/figures*.mjs            the checks (npm run test:figures runs them all)
+driver/figures*.mjs            the checks (npm test -- --only figures,figures-line,… runs them)
 ```
 
 ## Placing a figure in an article
@@ -35,7 +35,7 @@ also what the reader gets when the figure cannot draw (unknown id, a type with
 no renderer, a step out of range, a renderer that throws). Any other image path
 is still a plain image.
 
-The figure must be described in `specs/<article id>.ts`: an article downloads its
+The figure must be described in `specs/<group>/<article id>.ts`: an article downloads its
 own file and no other. The build stops when it is not there.
 
 Honesty rules, unchanged: a conceptual figure says so in its caption ("Esquema
@@ -50,7 +50,8 @@ blog front uses it for the lead article. A renderer needs nothing extra for it.
 
 ## A description
 
-One file per article in `specs/`, named like the article's post file. Its
+One file per article in `specs/`, named like the article's post file and in a folder
+of the same name. Its
 default export is an object keyed by figure id. Start each id with the
 article's name, so it is unique across the site.
 
@@ -66,9 +67,9 @@ article's name, so it is unique across the site.
   axes, then cells, the emphasised one last; path A, its loop, then path B.
 
 ```ts
-// specs/context-is-a-budget.ts
-import type { BarsFigure } from '../renderers/bars'
-import type { FigureSet } from '../types'
+// specs/essays/context-is-a-budget.ts
+import type { BarsFigure } from '../../renderers/bars'
+import type { FigureSet } from '../../types'
 
 const cache: BarsFigure = {
   type: 'bars',
@@ -209,8 +210,8 @@ data table; the alt-text fallback.
   `verdict` adds a cross or a tick, and the title still says the difference in
   words. `tone: 'faint'` is unreadable on purpose, to show that mistake.
 
-`node driver/lesson.mjs <file>` checks and photographs every figure of one
-description file against the dev server (`driver/lesson-gallery.html`).
+`node driver/lesson/lesson.mjs <file>` checks and photographs every figure of one
+description file against the dev server (`driver/lesson/lesson-gallery.html`).
 
 ## Limits of the three first renderers
 

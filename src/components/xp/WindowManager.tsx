@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { useTheme } from '../../theme/ThemeContext'
+import { useTheme } from '../../context/ThemeContext'
 import type { AppEntry, AppId } from './registry'
 
 /** Height of the fixed taskbar in px — the drag clamp subtracts it (spec). */

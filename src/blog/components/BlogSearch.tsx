@@ -6,7 +6,7 @@ import { useTranslation } from '../../hooks/useTranslation'
 import { useBlogContext } from '../context/BlogContext'
 import { EmptyState } from './EmptyState'
 import { useReadSnapshot } from '../readState'
-import { formatPostDate } from '../hooks/postDate'
+import { formatPostDate } from '../content/postDate'
 import type { PostMeta } from '../types'
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
