@@ -8,6 +8,150 @@ Technologies: .NET 8+, C#, SQL Server, Dapper, Clean Architecture, React 19, Typ
 
 ## Blog — Technical Architecture Articles
 
+### Front, lección 1: de qué piezas está hecha una pantalla y cómo se llama cada una en Laravel y en Blazor
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-front-1-piezas
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (Front-End in Large Apps, lesson 1 of 8) | **English title**: Front End, Lesson 1: What a Screen Is Made Of, and What Each Piece Is Called in Laravel and in Blazor
+
+First lesson of a course on keeping the front end of a large application in order. You learn to look at a screen and say what is layout, what is page, what is component, and which file each one goes in, in Laravel and in Blazor. With diagrams, code and a solved exercise.
+
+---
+
+### Front, lección 2: en qué carpeta va cada vista de una aplicación Laravel grande
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-front-2-laravel-carpetas
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (Front-End in Large Apps, lesson 2 of 8) | **English title**: Front End, Lesson 2: Which Folder Each View Goes In, in a Large Laravel App
+
+How to lay out Laravel views so the URL tells you which file to open. One folder per feature, general components kept apart from the ones that know the business, and what the controller should hand over so the view runs no queries.
+
+---
+
+### Front, lección 3: cómo partir una vista Blade que se volvió demasiado larga
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-front-3-laravel-partir-vistas
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (Front-End in Large Apps, lesson 3 of 8) | **English title**: Front End, Lesson 3: How to Split a Blade View That Has Grown Too Long
+
+We take an order detail page written as a single file and turn it into a page that reads like a table of contents. Along the way you see when to use a layout with slots, an include, an anonymous component or one with a class, and when it is better not to split.
+
+---
+
+### Front, lección 4: en qué carpeta va cada componente de Blazor y cuándo pasa a Shared
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-front-4-blazor-carpetas
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (Front-End in Large Apps, lesson 4 of 8) | **English title**: Front End, Lesson 4: Which Folder Each Blazor Component Goes In, and When It Moves to Shared
+
+Learn to place any component of a Blazor app: what goes in Layout, what sits next to its page, and when something moves to Shared. You also learn how many files each one needs, where its namespace comes from and when a class library pays off. It ends with an exercise where you sort out a mixed-up folder.
+
+---
+
+### Front, lección 5: cómo partir un componente de Blazor que creció demasiado
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-front-5-blazor-partir-componentes
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (Front-End in Large Apps, lesson 5 of 8) | **English title**: Front End, Lesson 5: How to Split a Blazor Component That Has Grown Too Much
+
+Take an orders page that does everything and split it into four pieces: the page, the filters, the table and the status badge. You learn who keeps each piece of data, how it goes down and how the news comes back up, and what Blazor Server draws again when someone presses a button.
+
+---
+
+### Front, lección 6: qué importar, en qué archivo y cuándo lo descarga el navegador
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-front-6-importar
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (Front-End in Large Apps, lesson 6 of 8) | **English title**: Front End, Lesson 6: What to Import, in Which File, and When the Browser Downloads It
+
+Every stylesheet, script and library has a place where it is imported and a moment when it downloads. In this lesson you learn to decide both, in Laravel with Vite and in Blazor with App.razor, _Imports.razor and JavaScript modules.
+
+---
+
+### Front, lección 7: dónde va cada estilo, en la etiqueta, en un componente o en una hoja
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-front-7-estilos
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (Front-End in Large Apps, lesson 7 of 8) | **English title**: Front End, Lesson 7: Where Each Style Goes, in the Tag, in a Component or in a Stylesheet
+
+Is it better to use the framework’s classes in the tag or to write a stylesheet? Start with the classes, move to a component when they repeat, and keep the stylesheet for what classes cannot reach. Here is the reason for each step, in Laravel and in Blazor.
+
+---
+
+### Front, lección 8: cómo partir una vista gigante sin romperla y qué revisar en el código de una pantalla
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-front-8-vista-gigante
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (Front-End in Large Apps, lesson 8 of 8) | **English title**: Front End, Lesson 8: How to Take a Giant View Apart Without Breaking It, and What to Check in a Screen's Code
+
+Last lesson of the course. You take a view thousands of lines long and split it in a safe order: first you write down what it does today, then you move the script and the styles out, and the pieces with state go last. One commit per step, in Laravel and in Blazor, with a checklist for reviewing the code of any screen.
+
+---
+
+### UI/UX, lección 1: antes de dibujar la pantalla, averigua qué viene a hacer la persona
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-uiux-1-tarea
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (UI/UX for Developers, lesson 1 of 8) | **English title**: UI/UX, Lesson 1: Before You Draw the Screen, Find Out What the Person Came to Do
+
+First lesson of a UI/UX course for people who program and were never taught design. You will see the same orders screen made twice, once from the table and once from the task, and the method that gets you to the second one.
+
+---
+
+### UI/UX, lección 2: cómo lograr que lo importante se vea primero
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-uiux-2-jerarquia
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (UI/UX for Developers, lesson 2 of 8) | **English title**: UI/UX, Lesson 2: How to Make the Important Things Show First
+
+You take an order detail screen where everything weighs the same and put it in order one decision at a time: size, weight, position and space. You end up with a short spacing scale, a single main action and a test you do by squinting.
+
+---
+
+### UI/UX, lección 3: cómo elegir la letra y los colores para que se puedan leer
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-uiux-3-letra-color
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (UI/UX for Developers, lesson 3 of 8) | **English title**: UI/UX, Lesson 3: How to Choose Type and Colors People Can Read
+
+Five text sizes, six colors with names that say what they are for, and a way to measure whether the text can be read. With values ready for Tailwind CSS 4 and MudBlazor, in light and dark mode, and a status badge that makes sense without seeing its color.
+
+---
+
+### UI/UX, lección 4: formularios que piden menos y explican mejor cuando algo falla
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-uiux-4-formularios
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (UI/UX for Developers, lesson 4 of 8) | **English title**: UI/UX, Lesson 4: Forms That Ask for Less and Explain Better When Something Fails
+
+You take a ten-field form that people keep filling in wrong and repair it piece by piece: what to ask, in what order, with which control and when to say something is wrong. You end up with a reusable field in Laravel, its equivalent in Blazor and error messages that say what to do.
+
+---
+
+### UI/UX, lección 5: cómo hacer que la gente encuentre lo que busca en una tabla con muchos datos
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-uiux-5-tablas
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (UI/UX for Developers, lesson 5 of 8) | **English title**: UI/UX, Lesson 5: How to Help People Find What They Need in a Table With a Lot of Data
+
+You take a table with every column in the database and turn it into a work tool. You decide which columns stay, how numbers line up, where the filter lives and what happens on a phone, with the code in Laravel and in MudBlazor.
+
+---
+
+### UI/UX, lección 6: qué muestra la pantalla mientras carga, cuando falla y cuando no hay nada
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-uiux-6-estados
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (UI/UX for Developers, lesson 6 of 8) | **English title**: UI/UX, Lesson 6: What the Screen Shows While It Loads, When It Fails and When There Is Nothing
+
+We usually draw the screen with data and leave the other four to chance. In this lesson you decide what people see while it loads, when it fails, when there are no rows and when only a part arrives. Also when to ask for confirmation and when to offer undo.
+
+---
+
+### UI/UX, lección 7: cómo armar un menú por tareas y volver a la lista sin perder el filtro
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-uiux-7-navegacion
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (UI/UX for Developers, lesson 7 of 8) | **English title**: UI/UX, Lesson 7: How to Build a Menu Around Tasks and Go Back to the List Without Losing the Filter
+
+Seventh lesson of the UI/UX course for developers. How to group the menu by what people do, how to show them where they are, when to use a tab, a page or a dialog, and how to keep the filter in the address in Laravel and in Blazor.
+
+---
+
+### UI/UX, lección 8: cómo revisar una pantalla, primero con el teclado y después con una persona
+https://portfolio.edwintrigos.workers.dev/#blog/article/curso-uiux-8-revisar
+
+**Published**: 2026-12-15 | **Language**: ES/EN | **Type**: Course (UI/UX for Developers, lesson 8 of 8) | **English title**: UI/UX, Lesson 8: How to Review a Screen, First With the Keyboard and Then With a Person
+
+The last lesson of the course. You will use a screen without touching the mouse, give every control a name and review it twice: alone, with a checklist in order, and for five minutes with someone trying to do one task. At the end you choose what to fix first.
+
+---
+
 ### API en .NET, parte 1: la estructura en 4 capas y qué va en cada una
 https://portfolio.edwintrigos.workers.dev/#blog/article/guia-dotnet-api-1-estructura
 

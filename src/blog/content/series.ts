@@ -46,6 +46,22 @@ export const SERIES: Series[] = [
       en: 'A five-part guide to Blazor Server on the same application layer as the API: structure, pages that repeat, tabs, authentication and growth.',
     },
   },
+  {
+    id: 'Front-End in Large Apps',
+    name: { es: 'El front en aplicaciones grandes', en: 'Front End in Large Applications' },
+    description: {
+      es: 'Un curso en ocho lecciones, con Laravel y Blazor: dónde vive cada vista, cómo partirla, qué importar, dónde va cada estilo y cómo desarmar una vista gigante.',
+      en: 'A course in eight lessons, with Laravel and Blazor: where each view lives, how to split it, what to import, where each style goes and how to take a giant view apart.',
+    },
+  },
+  {
+    id: 'UI/UX for Developers',
+    name: { es: 'UI/UX para quien programa', en: 'UI/UX for Developers' },
+    description: {
+      es: 'Un curso en ocho lecciones para quien programa pantallas y nunca estudió diseño: la tarea, la jerarquía, la letra y el color, formularios, tablas, estados, navegación y revisión.',
+      en: 'A course in eight lessons for people who program screens and never studied design: the task, hierarchy, type and color, forms, tables, states, navigation and review.',
+    },
+  },
 ]
 
 /** The series the home page showcases. */

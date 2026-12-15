@@ -29,6 +29,22 @@ import { blazor2LessCode } from './posts/blazor-2-less-code'
 import { blazor3StateTabs } from './posts/blazor-3-state-tabs'
 import { blazor4Auth } from './posts/blazor-4-auth'
 import { blazor5Growing } from './posts/blazor-5-growing'
+import { front1Map } from './posts/front-1-map'
+import { front2LaravelFolders } from './posts/front-2-laravel-folders'
+import { front3LaravelSplitViews } from './posts/front-3-laravel-split-views'
+import { front4BlazorFolders } from './posts/front-4-blazor-folders'
+import { front5BlazorSplitComponents } from './posts/front-5-blazor-split-components'
+import { front6Imports } from './posts/front-6-imports'
+import { front7Styles } from './posts/front-7-styles'
+import { front8GiantView } from './posts/front-8-giant-view'
+import { uiux1Task } from './posts/uiux-1-task'
+import { uiux2Hierarchy } from './posts/uiux-2-hierarchy'
+import { uiux3TypeColor } from './posts/uiux-3-type-color'
+import { uiux4Forms } from './posts/uiux-4-forms'
+import { uiux5Tables } from './posts/uiux-5-tables'
+import { uiux6States } from './posts/uiux-6-states'
+import { uiux7Navigation } from './posts/uiux-7-navigation'
+import { uiux8Review } from './posts/uiux-8-review'
 
 function calcReadingTime(text: string): number {
   const words = text.split(/\s+/).length
@@ -4709,6 +4725,23 @@ Before touching anything I ran the full suite as a baseline, and after restoring
   inMemoryTestsLieAboutTransactions,
   asyncLocalDoesNotFlowBack,
   interactiveFiguresInsteadOfSvg,
+  // Courses (series): one file each under ./posts/, in reading order
+  front1Map,
+  front2LaravelFolders,
+  front3LaravelSplitViews,
+  front4BlazorFolders,
+  front5BlazorSplitComponents,
+  front6Imports,
+  front7Styles,
+  front8GiantView,
+  uiux1Task,
+  uiux2Hierarchy,
+  uiux3TypeColor,
+  uiux4Forms,
+  uiux5Tables,
+  uiux6States,
+  uiux7Navigation,
+  uiux8Review,
   // Guides (series): one file each under ./posts/, in reading order
   dotnetApi1Structure,
   dotnetApi2LessCode,
