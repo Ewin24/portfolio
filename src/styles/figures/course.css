@@ -1,5 +1,5 @@
 /* Styles of the figure types made for the courses: tree, decision, screen.
-   Imported unlayered from src/index.css, after figures.css. */
+   Imported unlayered from src/index.css, after figures/base.css. */
 
 .fig :is(ul, ol).fig-tree-list,
 .fig .fig-screen-legend {
