@@ -42,7 +42,7 @@
 }
 
 /* The narrower, centred column: wide enough for the measure of the prose
-   (--measure in index.css) at the default text size. */
+   (--measure in base.css) at the default text size. */
 [data-reading='on'] .blog-full #blog article:has(> .blog-article-body) {
   max-width: 44rem;
 }

@@ -155,7 +155,7 @@ export function BlogFilters() {
       )}
 
       {/* Filter controls row. Rows sit 44px apart so the hit areas of the
-          chips (.hit-44 in index.css) never overlap. */}
+          chips (.hit-44 in base.css) never overlap. */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
         {/* Unread: composes with every other filter */}
         <button

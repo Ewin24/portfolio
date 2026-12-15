@@ -1,0 +1,643 @@
+/* ─── Design Tokens — Pixel Art Newspaper ─────────────────────────────── */
+@theme {
+  /* Tipografía */
+  --font-headline: 'Playfair Display', Georgia, serif;
+  --font-mono:     'IBM Plex Mono', 'Courier New', monospace;
+  --font-sans:     'Space Grotesk', system-ui, sans-serif;
+
+  /* Paleta Periódico Clásico */
+  --color-paper:       #FAFAF5;   /* Fondo papel */
+  --color-paper-dark:  #F0EFE8;   /* Fondo alternado */
+  --color-ink:         #1A1A1A;   /* Texto principal */
+  --color-ink-light:   #4A4A4A;   /* Texto secundario */
+  --color-ink-muted:   #6B6B6B;   /* Texto muted — 5.09:1 on paper, 4.62:1 on paper-dark */
+  --color-rule:        #1A1A1A;   /* Color de bordes/líneas */
+  --color-rule-light:  #D0CFC8;   /* Bordes sutiles */
+  --color-accent:      #C41E1E;   /* Rojo periódico — para highlights */
+  --color-accent-dark: #8B1313;   /* Rojo oscuro */
+
+  /* Text that sits ON an ink-filled surface (solid buttons, badges, skip link).
+     It is NOT the same role as --color-paper: a theme may make the page
+     surface translucent so a background layer shows through, and this text
+     still has to stay legible against solid ink. */
+  --color-on-ink:      #FAFAF5;
+
+  /* Pixel Shadows */
+  --shadow-pixel-sm:  2px 2px 0px #1A1A1A;
+  --shadow-pixel:     4px 4px 0px #1A1A1A;
+  --shadow-pixel-lg:  6px 6px 0px #1A1A1A;
+  --shadow-pixel-xl:  8px 8px 0px #1A1A1A;
+
+  /* ── Shape & motion language ───────────────────────────────────────────
+     Colour alone does not carry an aesthetic. These tokens hold the traits
+     that actually distinguish one theme from another — corner softness,
+     page texture, and how fast the interface answers a gesture — so an
+     alternate theme can restate them without touching a single component. */
+  --radius-surface:   0px;      /* card / panel corners */
+  --radius-pill:      0px;      /* tags, badges, small controls */
+  /* Paper tooth: a stitched 180px noise tile thresholded into sparse
+     warm-ink specks (capped at 6% alpha) and cream specks. Transparent
+     between specks, so it lays over whatever paper colour sits beneath. */
+  --texture-body:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .18 0 0 0 0 .12 7 0 0 0 -4.3'/%3E%3C/filter%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 0 7 0 0 -4.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23d)' opacity='.06'/%3E%3Crect width='180' height='180' filter='url(%23c)' opacity='.5'/%3E%3C/svg%3E");
+  --ease-surface:     cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-surface: 75ms;     /* the pixel press is deliberately instant */
+  --duration-chapter: 900ms;    /* cross-chapter colour drift */
+}
+
+/* ─── Base ─────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    /* Textura sutil de papel — token, so an alternate theme can drop it */
+    background-image: var(--texture-body);
+  }
+
+  /* The page wrappers paint opaque paper over body, so they carry the
+     tooth themselves. XP sets --texture-body to none. */
+  .paper-grain {
+    background-image: var(--texture-body);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-headline);
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+  }
+
+  /* Editorial rag: balanced headings, no orphaned last words in body copy. */
+  :root:not([data-theme='xp']) :is(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+
+  :root:not([data-theme='xp']) p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: white;
+  }
+
+  /* Keyboard focus — the design language is borders, so the focus ring is one too.
+     Only :focus-visible, so mouse clicks do not paint a ring.
+
+     One rule covers every control: outline-offset draws the ring on the
+     surface *around* the element, and that surface is always paper here —
+     even for the solid ink buttons. Accent red reads against paper, so a
+     per-component override would only make the ring disappear. */
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-paper-dark);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+}
+
+/* ─── Components ──────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Pixel Button */
+  .px-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 2px solid var(--color-ink);
+    box-shadow: var(--shadow-pixel-sm);
+    cursor: pointer;
+    transition: box-shadow 75ms ease, transform 75ms ease;
+    text-decoration: none;
+  }
+
+  .px-btn:hover,
+  .px-btn:active {
+    box-shadow: none;
+    transform: translate(2px, 2px);
+  }
+
+  .px-btn-outline {
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .px-btn-outline:hover {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+
+  /* Pixel Card — the one card recipe. `.px-card` is the static surface
+     (rule border + pixel shadow); `.px-card-interactive` adds the press for
+     cards that are links or buttons. A shadow-pixel-* utility resizes the
+     shadow; `.px-card-sm` also shrinks the press to match it. */
+  .px-card {
+    --card-press: 4px;
+    border: 2px solid var(--color-rule);
+    box-shadow: var(--shadow-pixel);
+  }
+
+  .px-card-sm {
+    --card-press: 2px;
+    box-shadow: var(--shadow-pixel-sm);
+  }
+
+  .px-card-interactive {
+    cursor: pointer;
+    transition: box-shadow 75ms ease, translate 75ms ease;
+  }
+
+  .px-card-interactive:hover,
+  .px-card-interactive:active {
+    box-shadow: none;
+    translate: var(--card-press) var(--card-press);
+  }
+
+  /* Quiet card — a ruled cell, not a lifted block. A section keeps the pixel
+     shadow on its one lead item; every other block is set like a newspaper
+     column: an ink rule on top, hairlines around, no shadow. An interactive
+     one answers by inking its frame and turning the top rule accent, since
+     there is no shadow to press. XP restyles .px-card itself and is left to. */
+  :root:not([data-theme='xp']) .px-card-quiet {
+    --card-press: 0px;
+    border: 1px solid var(--color-rule-light);
+    border-top: 2px solid var(--color-rule);
+    box-shadow: none;
+  }
+
+  :root:not([data-theme='xp']) .px-card-quiet.px-card-interactive {
+    transition: border-color 75ms ease;
+  }
+
+  :root:not([data-theme='xp']) .px-card-quiet.px-card-interactive:is(:hover, :active) {
+    border-color: var(--color-rule);
+    border-top-color: var(--color-accent);
+  }
+
+  /* Hit area — a compact control keeps its look and answers over 44px of
+     height. Rows of these need a 44px pitch, or the areas overlap. */
+  .hit-44,
+  :is(a, button).skill-tag {
+    position: relative;
+  }
+
+  .hit-44::after,
+  :is(a, button).skill-tag::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 2.75rem;
+    translate: 0 -50%;
+  }
+
+  /* Kicker — pequeño label encima del headline */
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+
+  /* Drop cap — a boxed capital about three lines tall: ink border, a thin
+     inner frame, and a small accent square tucked into the inner corner.
+     ::first-letter takes no ::before/::after, so the frame is an inset
+     shadow and the square a background. */
+  .drop-cap::first-letter,
+  :root:not([data-theme='xp']) .blog-article-body > p:first-of-type::first-letter {
+    font-family: var(--font-headline);
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+    float: left;
+    margin: 0.3rem 0.75rem 0 0;
+    padding: 0.3rem 0.6rem 0.2rem;
+    border: 2px solid var(--color-rule);
+    box-shadow: inset 0 0 0 3px var(--color-paper), inset 0 0 0 4px var(--color-rule);
+    background: linear-gradient(var(--color-accent) 0 0) no-repeat right 6px bottom 6px / 7px 7px;
+  }
+
+  /* Pull quote — ruled above and below, a rotated accent square on the top rule. */
+  .pull-quote,
+  :root:not([data-theme='xp']) .blog-article-body blockquote {
+    position: relative;
+    margin-top: 2rem;
+    padding: 1.25rem 0 1rem;
+    border-block: 2px solid var(--color-rule);
+    font-family: var(--font-headline);
+    font-style: italic;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    color: var(--color-ink);
+    text-align: center;
+  }
+
+  .pull-quote::before,
+  :root:not([data-theme='xp']) .blog-article-body blockquote::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    background: var(--color-accent);
+    rotate: 45deg;
+  }
+
+  /* Article prose — the full-page blog article. Measure, code blocks and
+     tables apply in every theme; the newspaper ornaments (drop cap, ruled
+     h2, square bullets, pull-quote blockquote) are scoped to it. */
+  .blog-article-body {
+    /* The column: figures, code blocks and tables fill it. `ch` is the width
+       of the digit 0, which Space Grotesk draws about a third wider than its
+       average letter, so 70ch of column holds some 90 characters of prose. */
+    max-width: 70ch;
+    /* The measure of running text, in em so it follows the text size (reading
+       mode changes it): about 70 characters per line. */
+    --measure: 36em;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-ink-light);
+  }
+
+  @media (min-width: 768px) {
+    .blog-article-body { font-size: 1.0625rem; }
+  }
+
+  .blog-article-body > * + * { margin-top: 1.25rem; }
+  .blog-article-body > :is(p, ul, ol) { max-width: var(--measure); }
+  .blog-article-body h2 {
+    margin-top: 3rem;
+    font-family: var(--font-headline);
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+  .blog-article-body h3 {
+    margin-top: 2rem;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .blog-article-body strong { font-weight: 700; color: var(--color-ink); }
+  .blog-article-body a { color: var(--color-accent); text-decoration: underline; }
+  .blog-article-body a:hover { color: var(--color-accent-dark); }
+  .blog-article-body :is(ul, ol) { padding-left: 1.5rem; }
+  .blog-article-body ul { list-style: square; }
+  .blog-article-body ol { list-style: decimal; }
+  .blog-article-body li + li { margin-top: 0.4rem; }
+  .blog-article-body hr { margin-block: 2rem; border-top: 4px solid var(--color-rule); }
+
+  .blog-article-body :not(pre) > code {
+    padding: 0.1em 0.3em;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--color-paper-dark);
+    border: 1px solid var(--color-rule-light);
+  }
+
+  /* Code block — scrolls sideways, never wraps, so alignment survives. The
+     language strip is sticky so it stays put while the code scrolls. */
+  .blog-article-body pre {
+    margin-block: 1.75rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    background: var(--color-paper-dark);
+    border: 2px solid var(--color-rule);
+    box-shadow: var(--shadow-pixel-sm);
+  }
+  .blog-article-body pre code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding: 1rem 1.25rem;
+    white-space: pre;
+  }
+  .blog-article-body pre[data-lang]::before {
+    content: attr(data-lang);
+    position: sticky;
+    left: 0;
+    display: block;
+    padding: 0.3rem 1.25rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    border-bottom: 1px solid var(--color-rule-light);
+  }
+
+  /* Tables — the wrapper scrolls on narrow screens, the table keeps its
+     semantics. Ink rules top and bottom, light rules between rows. */
+  .blog-article-body .table-wrap {
+    margin-block: 1.75rem;
+    overflow-x: auto;
+    border-block: 2px solid var(--color-rule);
+  }
+  .blog-article-body table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.45; }
+  .blog-article-body :is(th, td) { padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  .blog-article-body th {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .blog-article-body tbody tr + tr { border-top: 1px solid var(--color-rule-light); }
+
+  /* Figures — a framed chart or diagram with a mono caption underneath. */
+  .blog-article-body figure { margin-block: 2rem; }
+  .blog-article-body figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--color-rule);
+    box-shadow: var(--shadow-pixel-sm);
+  }
+  .blog-article-body figcaption {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  :root:not([data-theme='xp']) .blog-article-body h2 {
+    padding-top: 0.9rem;
+    border-top: 2px solid var(--color-rule);
+  }
+  :root:not([data-theme='xp']) .blog-article-body ul { list-style: none; padding-left: 1.4rem; }
+  :root:not([data-theme='xp']) .blog-article-body ul > li { position: relative; }
+  :root:not([data-theme='xp']) .blog-article-body ul > li::before {
+    content: '';
+    position: absolute;
+    top: 0.65em;
+    left: -1.1rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--color-accent);
+  }
+
+  /* Ink stamp — a worn rubber stamp on current roles. The #ink-wear SVG
+     filter lives once in Experience.tsx. */
+  .ink-stamp {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    border: 2px solid currentColor;
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+    rotate: -8deg;
+    mix-blend-mode: multiply;
+    filter: url(#ink-wear);
+  }
+
+  /* Reading progress — fills along the bottom edge of its positioned parent. */
+  .reading-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--color-accent);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  /* Section rhythm — every other section sits on a full-bleed paper-dark
+     band (border-image paints past the max-w-7xl box without extra DOM).
+     Cards with no fill of their own get paper so they keep their edge. */
+  :root:not([data-theme='xp']) #main :is(#skills, #education, #blog) {
+    border-image: conic-gradient(var(--color-paper-dark) 0 0) fill 0 / / 0 100vw;
+  }
+
+  :where(:root:not([data-theme='xp']) #main :is(#skills, #education, #blog)) .px-card:not([class*='bg-']) {
+    background-color: var(--color-paper);
+  }
+
+  /* Skill tag */
+  .skill-tag {
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    border: 2px solid var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    transition: background 75ms ease, color 75ms ease;
+  }
+
+  .skill-tag:hover {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+
+  /* Skip link — hidden until focused, so keyboard users can jump past the
+     eight header nav links straight to the content. */
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 100;
+    padding: 0.625rem 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 2px solid var(--color-ink);
+    box-shadow: var(--shadow-pixel-sm);
+    text-decoration: none;
+    /* Off-screen rather than display:none, so it stays focusable */
+    transform: translateY(-200%);
+    transition: transform 100ms ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* Nav link */
+  .nav-link {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-light);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-accent);
+  }
+
+  /* The section in view: ink text over an accent rule, so it does not rely
+     on colour alone and stays apart from the accent hover. */
+  .nav-link[aria-current] {
+    color: var(--color-ink);
+    box-shadow: 0 2px 0 var(--color-accent);
+  }
+}
+
+/* ─── Utilities ────────────────────────────────────────────────────────── */
+@layer utilities {
+  .font-headline { font-family: var(--font-headline); }
+  .font-mono     { font-family: var(--font-mono); }
+  .font-sans     { font-family: var(--font-sans); }
+
+  .text-ink       { color: var(--color-ink); }
+  .text-ink-light { color: var(--color-ink-light); }
+  .text-ink-muted { color: var(--color-ink-muted); }
+  .text-accent    { color: var(--color-accent); }
+  .text-paper     { color: var(--color-on-ink); }
+
+  .bg-paper      { background-color: var(--color-paper); }
+  .bg-paper-dark { background-color: var(--color-paper-dark); }
+  .bg-ink        { background-color: var(--color-ink); }
+  .bg-accent     { background-color: var(--color-accent); }
+
+  /* Structural rules read --color-rule, never --color-ink. They look identical
+     in the newspaper theme, but they are different roles: ink is text, rule is
+     the line that separates. A theme that wants to dissolve its borders has to
+     be able to do it without touching the text colour. */
+  .border-rule      { border-color: var(--color-rule); }
+  .border-ink       { border-color: var(--color-ink); }
+  .border-ink-muted { border-color: var(--color-ink-muted); }
+  .border-rule-light{ border-color: var(--color-rule-light); }
+
+  .shadow-pixel-sm { box-shadow: var(--shadow-pixel-sm); }
+  .shadow-pixel    { box-shadow: var(--shadow-pixel); }
+
+  /* A border on an ink-filled surface. `border-white/30` only worked because
+     the newspaper's ink is near-black; when a theme inverts ink to cream the
+     white border vanishes into it. */
+  .border-on-ink {
+    border-color: color-mix(in srgb, var(--color-on-ink) 32%, transparent);
+  }
+}
+
+/* ─── Case-study card shell — 2-track row alignment ──────────────────────
+   The card is restructured to exactly 2 children (header, body+footer
+   shell), so a subgrid with 2 implicit tracks aligns the same landmark
+   across every card in a row without a fixed child count to keep in sync
+   with the breakpoint. Flex column is the baseline for every browser and
+   in both themes: unaligned cards are a defect in either publication, and
+   "the book must not regress" means it must not get worse, not that it must
+   never change. Subgrid stays progressive enhancement via @supports. */
+@layer components {
+  .card-shell-outer,
+  .card-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+}
+
+@supports (grid-template-rows: subgrid) {
+  :is(.card-shell, .card-shell-outer) {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    height: auto;
+  }
+}
+
+/* ─── Lead case study — column span only ───────────────────────────────────
+   Gated in JS (theme !== 'book'), never applied in the book theme, so this
+   class carries only measure — no colour, radius, blur or shadow token that
+   would need a separate identity guard. No base rule: below 768px the grid
+   itself is single-column, and an unconditional span would force a second
+   implicit column, breaking "every card shares left/width" on mobile. */
+@media (min-width: 768px) {
+  .lead-track {
+    grid-column: span 2 / span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lead-track {
+    grid-column: span 3 / span 3;
+  }
+}
+
+/* ─── Third-party brand colour ─────────────────────────────────────────────
+   Technology brand colours (React blue, AWS orange, .NET purple) are fixed
+   by their owners and were tuned in Skills.tsx to clear 3:1 against paper
+   specifically. They cannot also be responsible for contrast against a sky
+   that changes ten times down the page.
+
+   So they stop sitting on the page surface. The element carries the brand
+   colour as --tech and the theme decides what surface it lands on: a faint
+   tint of itself on paper, a lit chip in Book. Same markup, contrast
+   preserved in both.                                                       */
+@layer components {
+  .tech-chip {
+    background-color: color-mix(in srgb, var(--tech) 9%, transparent);
+  }
+
+  /* Selected state — the tint deepens against the ink fill it sits on. */
+  .tech-chip-strong {
+    background-color: color-mix(in srgb, var(--tech) 19%, transparent);
+  }
+
+  .tech-dot {
+    background-color: var(--tech);
+  }
+}

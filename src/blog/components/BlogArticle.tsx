@@ -55,7 +55,7 @@ const SETTLE_MS = 1500
 
 /**
  * Full article view with micromark rendering, prev/next navigation and
- * scroll restoration (fixes bug #3). Prose styles live in index.css.
+ * scroll restoration (fixes bug #3). Prose styles live in base.css.
  */
 export function BlogArticle() {
   const { lang } = useTranslation()
@@ -284,7 +284,7 @@ export function BlogArticle() {
         {/* Sections, progress and time left; nothing for an article with fewer than two sections */}
         <ArticleContents key={`contents-${post.id}-${lang}`} sections={sections} minutes={post.readingTime} />
 
-        {/* Body — micromark HTML, styled by .blog-article-body in index.css */}
+        {/* Body — micromark HTML, styled by .blog-article-body in base.css */}
         <ArticleBody key={`${post.id}-${lang}`} html={html} />
         {/* Directly after the body: reaching it is reaching the end. */}
         <div ref={sentinelRef} data-read-sentinel aria-hidden="true" />
