@@ -61,6 +61,20 @@
   border-bottom: 1px solid var(--color-rule-light);
 }
 
+/* On small windows the page hides its sideways overflow, which makes <body> a
+   scroll container and keeps anything in it from sticking. Clipping does not. */
+html[data-reading='on'],
+[data-reading='on'] body {
+  overflow-x: clip;
+}
+
+/* Centred like the column, so changing the width never moves a button from
+   under the pointer. */
+[data-reading='on'] .blog-full .reading-toolbar > * { margin-inline: auto; }
+
+/* Only while ReadingModeToggle measures a change. */
+[data-reading-shift] .blog-full * { transition-property: none !important; }
+
 /* Text size steps. */
 [data-reading='on'] .blog-full .blog-article-body {
   max-width: none;
@@ -70,3 +84,10 @@
 [data-reading='on'][data-reading-size='1'] .blog-full .blog-article-body { font-size: 1rem; }
 [data-reading='on'][data-reading-size='2'] .blog-full .blog-article-body { font-size: 1.1875rem; }
 [data-reading='on'][data-reading-size='3'] .blog-full .blog-article-body { font-size: 1.375rem; }
+
+/* Column width steps. The middle one is the column above. The wide one also
+   lets the lines of prose run longer, still in em: a small text does not end
+   up with endless lines. */
+[data-reading='on'][data-reading-width='1'] .blog-full #blog article:has(> .blog-article-body) { max-width: 34rem; }
+[data-reading='on'][data-reading-width='3'] .blog-full #blog article:has(> .blog-article-body) { max-width: 60rem; }
+[data-reading='on'][data-reading-width='3'] .blog-full .blog-article-body { --measure: 50em; }
