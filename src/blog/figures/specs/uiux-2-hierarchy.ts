@@ -36,14 +36,22 @@ const size: ScreenFigure = {
   ],
 }
 
-const pair = (label: { es: string; en: string }, value: { es: string; en: string } | string, mark?: number): ScreenBlock => ({
+const pair = (loud: boolean, label: { es: string; en: string }, value: { es: string; en: string } | string, mark?: number): ScreenBlock => ({
   kind: 'row',
   widths: [1, 2],
   blocks: [
-    { kind: 'text', tone: 'muted', text: label, mark },
+    { kind: 'text', ...(loud ? { strong: true } : { tone: 'muted' }), text: label, mark },
     { kind: 'text', strong: true, text: value },
   ],
 })
+
+/** The same rows in both versions: only the weight of the label changes. */
+const data = (loud: boolean): ScreenBlock[] => [
+  pair(loud, { es: 'Cliente', en: 'Customer' }, 'Ana Ruiz', loud ? undefined : 1),
+  pair(loud, { es: 'Creado', en: 'Created' }, { es: '12/12/2026', en: '2026-12-12' }),
+  pair(loud, { es: 'Estado', en: 'Status' }, confirmed),
+  pair(loud, { es: 'Total', en: 'Total' }, '$184.00'),
+]
 
 const actions = (main: 'primary' | 'secondary', step: number, mark?: number): ScreenBlock[] => [
   {
@@ -71,7 +79,7 @@ const weight: ScreenFigure = {
       title: { es: 'Todo en negrita y relleno', en: 'Everything bold and filled' },
       verdict: 'bad',
       step: 1,
-      blocks: [{ kind: 'heading', size: 'lg', text: order }, ...facts, ...actions('primary', 1)],
+      blocks: [{ kind: 'heading', size: 'lg', text: order }, ...data(true), ...actions('primary', 1)],
     },
     {
       title: { es: 'Pesa el dato y pesa una acción', en: 'The value and one action carry weight' },
@@ -79,10 +87,7 @@ const weight: ScreenFigure = {
       step: 2,
       blocks: [
         { kind: 'heading', size: 'lg', text: order },
-        pair({ es: 'Cliente', en: 'Customer' }, 'Ana Ruiz', 1),
-        pair({ es: 'Creado', en: 'Created' }, { es: '12/12/2026', en: '2026-12-12' }),
-        pair({ es: 'Estado', en: 'Status' }, confirmed),
-        pair({ es: 'Total', en: 'Total' }, '$184.00'),
+        ...data(false),
         ...actions('secondary', 3, 2),
       ],
     },

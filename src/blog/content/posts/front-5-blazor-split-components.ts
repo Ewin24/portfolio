@@ -182,7 +182,7 @@ public partial class OrdersPage
 
     private async Task LoadAsync()
     {
-        try { _loading = true; _orders = await OrderService.SearchAsync(_filter); }
+        try { _loading = true; _orders = await OrderService.ListAsync(_filter); }
         finally { _loading = false; }
     }
     private async Task ConfirmAsync(OrderDto order)
@@ -205,7 +205,7 @@ En Blazor Server los componentes corren en el servidor. Cada vez que uno se dibu
 
 La regla tiene [dos partes](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/rendering?view=aspnetcore-10.0#rendering-conventions-for-componentbase). El componente que atiende un evento se dibuja de nuevo. Después se dibujan sus hijos, salvo los que solo reciben tipos simples, como \`int\`, \`string\` o un \`enum\`, y con el mismo valor de antes. Una lista, un \`record\` o un \`RenderFragment\` no cuentan como simples. Blazor no puede saber si cambiaron por dentro y dibuja por si acaso.
 
-Lo comprobé contando cuántas veces se dibuja cada pieza del ejemplo:
+Esto es lo que pasa en el ejemplo si cuentas cuántas veces se dibuja cada pieza:
 
 ![Tabla de tres acciones. Escribir en el filtro dibuja solo OrderFilters. Pulsar Search dibuja la página, los filtros y la tabla. Confirmar un pedido dibuja además la etiqueta de ese pedido y no las demás.](figure/front-5-blazor-split-components-render "Qué se dibuja de nuevo con cada acción, comprobado en .NET 10 con dos pedidos.")
 
@@ -213,7 +213,7 @@ De ahí sale un consejo práctico: si una pieza se repite muchas veces, pásale 
 
 **8. Una clave en las listas que dibujas tú**
 
-Cuando un \`@foreach\` dibuja componentes y la lista cambia, Blazor empareja los de antes y los de ahora por posición. Si borras el primero, el segundo hereda su lugar, con el foco y lo que tuviera a medias. Con \`@key="line.Id"\` los empareja por su dato. Usa el identificador, nunca el índice, que es otra vez la posición. \`MudTable\` ya lo hace con sus filas, así que la clave solo te toca en tus propios bucles.
+Cuando un \`@foreach\` dibuja componentes y la lista cambia, Blazor empareja los de antes y los de ahora por posición. Si borras el primero, el segundo hereda su lugar, con el foco y lo que tuviera a medias. Con \`@key="line.Id"\` los empareja por su dato. Usa el identificador, nunca el índice, que es otra vez la posición. \`MudTable\` ya les pone una clave a sus filas, así que la clave solo te toca en tus propios bucles.
 
 **9. Valores en cascada, pocos**
 
@@ -466,7 +466,7 @@ public partial class OrdersPage
 
     private async Task LoadAsync()
     {
-        try { _loading = true; _orders = await OrderService.SearchAsync(_filter); }
+        try { _loading = true; _orders = await OrderService.ListAsync(_filter); }
         finally { _loading = false; }
     }
     private async Task ConfirmAsync(OrderDto order)
@@ -489,7 +489,7 @@ In Blazor Server, components run on the server. Every time one is drawn, the ser
 
 The rule has [two parts](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/rendering?view=aspnetcore-10.0#rendering-conventions-for-componentbase). The component that handles an event is drawn again. Then its children are drawn, except the ones that only receive simple types, such as \`int\`, \`string\` or an \`enum\`, with the same value as before. A list, a \`record\` or a \`RenderFragment\` does not count as simple. Blazor cannot tell whether it changed inside, so it draws just in case.
 
-I checked it by counting how many times each piece of the example is drawn:
+This is what happens in the example if you count how many times each piece is drawn:
 
 ![Table with three actions. Typing in the filter draws only OrderFilters. Pressing Search draws the page, the filters and the table. Confirming an order also draws the badge of that order and not the others.](figure/front-5-blazor-split-components-render "What is drawn again after each action, checked on .NET 10 with two orders.")
 
@@ -497,7 +497,7 @@ One practical piece of advice comes out of this: when a piece repeats many times
 
 **8. A key in the lists you draw yourself**
 
-When a \`@foreach\` draws components and the list changes, Blazor matches the old ones and the new ones by position. Delete the first one, and the second inherits its place, along with the focus and anything half done. With \`@key="line.Id"\` it matches them by their data. Use the identifier, never the index, which is the position all over again. \`MudTable\` already does this with its rows, so the key is only your job in your own loops.
+When a \`@foreach\` draws components and the list changes, Blazor matches the old ones and the new ones by position. Delete the first one, and the second inherits its place, along with the focus and anything half done. With \`@key="line.Id"\` it matches them by their data. Use the identifier, never the index, which is the position all over again. \`MudTable\` already gives its rows a key, so the key is only your job in your own loops.
 
 **9. Cascading values, only a few**
 

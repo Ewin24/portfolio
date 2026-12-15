@@ -36,9 +36,7 @@ Este es el cambio que vamos a hacer. El dibujo omite la extensión \`.blade.php\
 
 ![Dos árboles de carpetas. A la izquierda, todo dentro de layouts con nombres como new_orders_v2 y una carpeta con el nombre de una persona. A la derecha, components con layouts, ui y orders, y una carpeta orders con index, show y partials.](figure/front-2-laravel-folders-before-after "Los mismos archivos, antes y después de ordenarlos.")
 
-**Los pasos**
-
-**1. Una carpeta por funcionalidad, con la misma palabra que la ruta**
+**Paso 1. Una carpeta por funcionalidad, con la misma palabra que la ruta**
 
 Una funcionalidad es algo que el negocio nombra: pedidos, clientes, productos. Cada una tiene su carpeta dentro de \`resources/views\`, y la carpeta se llama igual que el primer tramo de la URL. Si la ruta es \`/orders\`, la carpeta es \`orders/\`.
 
@@ -52,7 +50,7 @@ El punto en \`view('orders.show')\` es la barra de la carpeta. Por eso [la docum
 
 Cuando hay una zona de administración, decide por la URL. Si existe \`/admin/orders\` con su propio controlador, sus vistas van en \`admin/orders/\`. Si la URL es la misma y solo cambian los permisos, es la misma vista con algunos botones ocultos.
 
-**2. Separa lo que conoce el negocio de lo que no**
+**Paso 2. Separa lo que conoce el negocio de lo que no**
 
 Las piezas que se repiten van en \`components/\`, y ahí la primera división es la más importante. En \`components/ui\` está lo que serviría igual en una aplicación de hospitales: un botón, un campo, una etiqueta de color. En \`components/orders\` está lo que sabe qué es un pedido.
 
@@ -77,9 +75,9 @@ La decisión de que un pedido cancelado se vea en rojo está en este archivo y e
 
 Una pieza que usan varias funcionalidades va con el concepto que muestra, sin importar quién la use más. Una tarjeta de cliente que aparece dentro de un pedido vive en \`components/customers\`.
 
-**3. Deja los pedazos de una página junto a la página**
+**Paso 3. Deja los pedazos de una página junto a la página**
 
-Un parcial es un trozo de una página que se sacó a otro archivo para poder leerla. Los filtros de la lista de pedidos no le sirven a nadie más, así que viven en \`orders/partials/filters.blade.php\`. El formulario que comparten \`create\` y \`edit\` también va ahí, en \`orders/partials/form.blade.php\`.
+Un parcial es un trozo de una página que se sacó a otro archivo para poder leerla. Los filtros de la lista de pedidos no le sirven a nadie más, así que viven en \`orders/partials/filters.blade.php\`. El formulario que comparten \`create\` y \`edit\` también va ahí, en \`orders/partials/form.blade.php\`, porque son dos páginas de la misma carpeta y cambian juntas.
 
 ![Tabla que compara components/ui, components/orders y orders/partials según qué saben del negocio, de dónde sacan sus datos, quién los usa y un ejemplo.](figure/front-2-laravel-folders-places "Tres lugares para una pieza y lo que cambia entre ellos.")
 
@@ -89,17 +87,17 @@ Estas son las preguntas, en orden, para un archivo nuevo:
 
 ![Preguntas en orden. Si lo devuelve una ruta, va en la carpeta de la funcionalidad. Si envuelve páginas completas, en components/layouts. Si serviría en una aplicación sin pedidos, en components/ui. Si lo usan pantallas de varias carpetas o se repite en una página, en components/orders. Si no, en orders/partials.](figure/front-2-laravel-folders-where "Dónde va un archivo nuevo.")
 
-**4. Nombra por lo que es**
+**Paso 4. Nombra por lo que es**
 
 Un buen nombre sobrevive a un cambio de diseño. \`filters\` sigue siendo cierto si mañana los filtros pasan a la izquierda, y \`top-bar\` deja de serlo. Deja fuera las versiones, las fechas y las personas, porque de eso se encarga Git. Usa minúsculas con guiones en todos los archivos: las etiquetas de los componentes ya se escriben así, y \`status-badge.blade.php\` se convierte en \`<x-orders.status-badge>\` sin traducir nada.
 
-**5. Anida poco**
+**Paso 5. Anida poco**
 
 Para las páginas alcanza con dos niveles: la funcionalidad y \`partials/\`. Agrega un nivel cuando la URL también lo tiene. Las notas de un pedido, con rutas \`/orders/{order}/notes\`, pueden vivir en \`orders/notes/\`. No crees carpetas para ordenar tres archivos, porque cada nivel alarga todos los nombres que escribes en \`view()\` y en \`@include\`.
 
 La señal para dividir es otra: abres \`partials/\` y no sabes a qué página pertenece cada archivo. Muchas veces eso indica que hay una funcionalidad escondida que merece su propia carpeta.
 
-**6. El mismo orden dentro de cada página**
+**Paso 6. El mismo orden dentro de cada página**
 
 Cuando todas las páginas siguen el mismo orden, encuentras las cosas sin leer. Empieza con un comentario que dice qué recibe la vista. Después va el layout con el título, el encabezado con la acción principal, los filtros, el contenido y la paginación. Al final quedan los diálogos y los scripts de esa página. Es el orden en que se ve la pantalla, con lo invisible al final.
 
@@ -132,7 +130,7 @@ Así queda \`orders/index.blade.php\`, sin estilos para que se vea la estructura
 
 El comentario de la primera línea es barato y evita un viaje al controlador. Mantenlo al día como parte del cambio, porque uno viejo engaña. De los estilos se ocupa la [lección 7](#blog/article/curso-front-7-estilos), y de cómo cargar el script de una página, la [lección 6](#blog/article/curso-front-6-importar).
 
-**7. El controlador entrega todo listo**
+**Paso 7. El controlador entrega todo listo**
 
 La vista recibe datos ya buscados, ya filtrados y con un nombre claro. Ese es el trabajo del controlador:
 
@@ -169,7 +167,7 @@ public function canBeConfirmed(): bool
 
 La vista escribe \`@if ($order->canBeConfirmed())\`, y la acción que confirma llama al mismo método antes de guardar. Esa segunda llamada es obligatoria, porque ocultar un botón no impide que alguien envíe la petición. Lo que sí le toca a la vista es recorrer listas, dar formato a fechas y decidir si muestra un bloque vacío.
 
-**8. Datos que necesitan todas las páginas**
+**Paso 8. Datos que necesitan todas las páginas**
 
 El menú muestra cuántos pedidos están en borrador. Ningún controlador debería acordarse de eso. Para ese caso existe el [view composer](https://laravel.com/docs/13.x/views#view-composers), una clase que Laravel ejecuta cada vez que va a dibujar una vista determinada:
 
@@ -267,15 +265,13 @@ return view('layouts.new_orders_v2', compact('data'));
 return view('layouts.ana.order_detail', compact('order'));
 \`\`\`
 
-All three lines open screens about orders, and each follows a different rule. This costs you time at very specific moments. Someone reports an error on \`/orders/1042\` and the URL does not tell you which file to open. You find two similar files and fix the one nobody uses any more. You want to delete one and do not dare, because the name does not say whether a route still opens it.
+All three lines open screens about orders, and each follows a different rule. This costs you time at very specific moments. Someone reports an error on \`/orders/1042\` and the URL does not tell you which file to open. You find two similar files and fix the one nobody uses anymore. You want to delete one and do not dare, because the name does not say whether a route still opens it.
 
 This is the change we are going to make. The drawing leaves out the \`.blade.php\` extension.
 
 ![Two folder trees. On the left, everything inside layouts with names like new_orders_v2 and a folder named after a person. On the right, components with layouts, ui and orders, and an orders folder with index, show and partials.](figure/front-2-laravel-folders-before-after "The same files, before and after sorting them out.")
 
-**The steps**
-
-**1. One folder per feature, with the same word as the route**
+**Step 1. One folder per feature, with the same word as the route**
 
 A feature is something the business has a name for: orders, customers, products. Each one gets a folder inside \`resources/views\`, and the folder is named like the first segment of the URL. If the route is \`/orders\`, the folder is \`orders/\`.
 
@@ -289,7 +285,7 @@ The dot in \`view('orders.show')\` is the folder slash. That is why [the documen
 
 When there is an admin area, let the URL decide. If \`/admin/orders\` exists with its own controller, its views go in \`admin/orders/\`. If the URL is the same and only the permissions change, it is the same view with a few buttons hidden.
 
-**2. Separate what knows the business from what does not**
+**Step 2. Separate what knows the business from what does not**
 
 Pieces that repeat go in \`components/\`, and the first split in there is the one that matters most. \`components/ui\` holds what would work just as well in a hospital application: a button, a field, a colored label. \`components/orders\` holds what knows what an order is.
 
@@ -314,9 +310,9 @@ The decision to show a cancelled order in red lives in this file and nowhere els
 
 A piece used by several features goes with the concept it shows, no matter who uses it most. A customer card that appears inside an order lives in \`components/customers\`.
 
-**3. Keep the parts of a page next to the page**
+**Step 3. Keep the parts of a page next to the page**
 
-A partial is a chunk of a page that was moved to another file so the page could be read. The filters of the order list are of no use to anyone else, so they live in \`orders/partials/filters.blade.php\`. The form that \`create\` and \`edit\` share goes there too, in \`orders/partials/form.blade.php\`.
+A partial is a chunk of a page that was moved to another file so the page could be read. The filters of the order list are of no use to anyone else, so they live in \`orders/partials/filters.blade.php\`. The form that \`create\` and \`edit\` share goes there too, in \`orders/partials/form.blade.php\`, because they are two pages of the same folder and they change together.
 
 ![A table comparing components/ui, components/orders and orders/partials by what they know about the business, where their data comes from, who uses them and an example.](figure/front-2-laravel-folders-places "Three places for a piece and what changes between them.")
 
@@ -326,17 +322,17 @@ These are the questions to ask, in order, for a new file:
 
 ![Questions in order. If a route returns it, it goes in the feature folder. If it wraps whole pages, in components/layouts. If it would work in an application without orders, in components/ui. If screens from several folders use it or it repeats within a page, in components/orders. Otherwise, in orders/partials.](figure/front-2-laravel-folders-where "Where a new file goes.")
 
-**4. Name it for what it is**
+**Step 4. Name it for what it is**
 
 A good name survives a redesign. \`filters\` is still true if the filters move to the left tomorrow, and \`top-bar\` is not. Leave out versions, dates and people, because Git keeps track of those. Use lowercase with hyphens for every file: component tags are already written that way, and \`status-badge.blade.php\` becomes \`<x-orders.status-badge>\` with nothing to translate.
 
-**5. Keep nesting shallow**
+**Step 5. Keep nesting shallow**
 
 Two levels are enough for pages: the feature and \`partials/\`. Add a level when the URL has it too. The notes of an order, with routes under \`/orders/{order}/notes\`, can live in \`orders/notes/\`. Do not create folders to tidy up three files, because every level makes all the names you type in \`view()\` and \`@include\` longer.
 
 The signal to split is a different one: you open \`partials/\` and cannot tell which page each file belongs to. Often that means there is a hidden feature that deserves its own folder.
 
-**6. The same order inside every page**
+**Step 6. The same order inside every page**
 
 When every page follows the same order, you find things without reading. Start with a comment that says what the view receives. Then comes the layout with the title, the header with the main action, the filters, the content and the pagination. Dialogs and the scripts of that page go at the end. It is the order in which the screen is seen, with the invisible parts last.
 
@@ -369,7 +365,7 @@ This is \`orders/index.blade.php\`, with the styles left out so the structure sh
 
 The comment on the first line is cheap and saves a trip to the controller. Keep it up to date as part of the change, because an old one misleads. [Lesson 7](#blog/article/curso-front-7-estilos) deals with styles, and [lesson 6](#blog/article/curso-front-6-importar) with how to load the script of a page.
 
-**7. The controller hands over everything ready**
+**Step 7. The controller hands over everything ready**
 
 The view receives data that has already been fetched and filtered, under a clear name. That is the controller's job:
 
@@ -406,7 +402,7 @@ public function canBeConfirmed(): bool
 
 The view writes \`@if ($order->canBeConfirmed())\`, and the action that confirms the order calls the same method before saving. That second call is mandatory, because hiding a button does not stop anyone from sending the request. What does belong in the view is looping over lists, formatting dates and deciding whether to show an empty block.
 
-**8. Data that every page needs**
+**Step 8. Data that every page needs**
 
 The menu shows how many orders are still drafts. No controller should have to remember that. This is what a [view composer](https://laravel.com/docs/13.x/views#view-composers) is for, a class that Laravel runs every time it is about to draw a given view:
 

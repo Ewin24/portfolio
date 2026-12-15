@@ -300,7 +300,7 @@ const exercise: ScreenFigure = {
             { kind: 'text', text: { es: '2 lámparas, 1 mesa', en: '2 lamps, 1 table' } },
           ],
         },
-        { kind: 'text', text: { es: 'Pedido 1018, enviado el 2 de diciembre', en: 'Order 1018, shipped on 2 December' }, tone: 'muted' },
+        { kind: 'text', text: { es: 'Pedido 1018, enviado el 2 de diciembre', en: 'Order 1018, shipped on December 2' }, tone: 'muted' },
         { kind: 'button', text: { es: 'Ver o cambiar los datos del cliente', en: 'See or change customer details' }, look: 'link', mark: 3 },
       ],
     },

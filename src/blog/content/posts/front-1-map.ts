@@ -17,7 +17,7 @@ export const front1Map: Omit<BlogPost, 'readingTime'> = {
     'First lesson of a course on keeping the front end of a large application in order. You learn to look at a screen and say what is layout, what is page, what is component, and which file each one goes in, in Laravel and in Blazor. With diagrams, code and a solved exercise.',
   content: `Esta es la primera de ocho lecciones sobre cómo ordenar el front de una aplicación grande, en Laravel y en Blazor. Al terminarla vas a poder mirar cualquier pantalla de tu proyecto y decir de qué piezas está hecha, cómo se llama cada una y en qué archivo debería vivir.
 
-El curso es para ti si ya escribes código y tus vistas crecieron más de lo que te gustaría. Doy por hecho que sabes hacer una página que muestra datos en uno de los dos. Del otro no necesitas saber nada: cada ejemplo va en los dos, y puedes saltarte el que no uses.
+El curso es para ti si ya escribes código y tus vistas crecieron más de lo que te gustaría. Doy por hecho que sabes hacer una página que muestra datos en uno de los dos. Del otro no necesitas saber nada: los ejemplos van separados, y puedes saltarte los que no uses.
 
 **Las ocho lecciones**
 
@@ -66,7 +66,7 @@ El otro costo está dentro del archivo. Quien viene a cambiar una columna tiene 
 
 Los dos costos se evitan dándole un nombre a cada parte y un solo sitio a cada nombre. Empecemos por los nombres.
 
-**Paso 1: siete palabras para hablar de una pantalla**
+**Paso 1. Siete palabras para hablar de una pantalla**
 
 Olvida el código por un momento y mira la pantalla como la ve quien la usa.
 
@@ -84,7 +84,7 @@ Estas son las palabras que usa el resto del curso:
 
 Dos de esas palabras significan otra cosa dentro de los frameworks. Blade tiene una directiva \`@section\` y Blazor tiene un componente \`SectionContent\`, y los dos mandan contenido a un hueco del layout. En C#, una clase \`partial\` es una clase repartida en varios archivos. Este curso usa las palabras como las define la lista.
 
-**Paso 2: la misma pantalla en Laravel y en Blazor**
+**Paso 2. La misma pantalla en Laravel y en Blazor**
 
 Las piezas son las mismas en los dos. Cambia el archivo donde cae cada una.
 
@@ -124,14 +124,14 @@ En Blazor, la página es un componente con una directiva \`@page\`:
 
 <PageHeader Title="Orders" />
 
-<OrderFilters Status="_status" StatusChanged="LoadAsync" />
+<OrderFilters @bind-Filter="_filter" @bind-Filter:after="LoadAsync" />
 
-<OrdersTable Orders="_orders" OnConfirm="ConfirmAsync" />
+<OrdersTable Orders="_orders" Loading="_loading" />
 \`\`\`
 
-El layout no aparece porque la aplicación tiene uno por defecto, definido en \`Routes.razor\`. Es el sitio que [recomienda Microsoft](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/layouts?view=aspnetcore-10.0). El código C# que carga los pedidos está en un archivo hermano, \`OrdersPage.razor.cs\`.
+El layout no aparece porque la aplicación tiene uno por defecto, definido en \`Routes.razor\`. Es el sitio que [recomienda Microsoft](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/layouts?view=aspnetcore-10.0). El código C# que carga los pedidos está en un archivo hermano, \`OrdersPage.razor.cs\`. \`@bind-Filter\` recibe el filtro que elige el usuario y vuelve a cargar los pedidos, y la lección 5 explica cómo.
 
-En Laravel la tabla se quedó dentro de la página, y en Blazor tiene su propio componente. La de Blazor responde a clics sin recargar, así que trae código suyo. La de Laravel tiene tres columnas y un enlace, y se lee bien donde está. Si crece, tendrá su archivo.
+En Laravel la tabla se quedó dentro de la página, y en Blazor tiene su propio componente. La de Blazor va a tener botones que responden sin recargar, así que trae código suyo. La de Laravel tiene tres columnas y un enlace, y se lee bien donde está. Si crece, tendrá su archivo.
 
 Guarda esta tabla, porque las demás lecciones la dan por sabida. Las rutas de Laravel salen de \`resources/\` y las de Blazor de \`Components/\`, salvo \`wwwroot/\`, que está en la raíz del proyecto.
 
@@ -144,11 +144,11 @@ Guarda esta tabla, porque las demás lecciones la dan por sabida. Las rutas de L
 | Componente de pedidos | \`views/components/orders/status-badge.blade.php\` | \`Pages/Orders/OrderStatusBadge.razor\` |
 | Componente general | \`views/components/ui/button.blade.php\` | \`MudButton\` de MudBlazor, o \`Shared/PageHeader.razor\` |
 | Estilos | Clases de Tailwind y \`css/app.css\` | Tema de MudBlazor, \`.razor.css\` y \`wwwroot/app.css\` |
-| Script | \`js/pages/orders/index.js\` | Casi siempre C#. Si hace falta JavaScript, \`wwwroot/js/\` |
+| Script | \`js/pages/orders/index.js\` | Casi siempre C#. Si hace falta JavaScript, un \`.razor.js\` junto al componente |
 
 Blazor no tiene una pieza aparte para los parciales. Ahí, toda parte que sale a su archivo es un componente.
 
-**Paso 3: decide qué es cada trozo**
+**Paso 3. Decide qué es cada trozo**
 
 Con los nombres claros, la duda de todos los días es qué hacer con un trozo concreto. Hazte estas preguntas en orden y quédate con el primer sí.
 
@@ -160,7 +160,7 @@ La última salida se olvida con facilidad. Tres líneas que se usan una vez se l
 
 Para los componentes falta saber la carpeta. Pregúntate si el archivo nombra algo del negocio. \`status-badge\` sabe qué estados tiene un pedido, así que vive con los pedidos. \`button\` no sabe de pedidos ni de clientes, así que vive en \`ui\`. En Blazor, lo que es de una parte de la aplicación vive junto a su página, y pasa a \`Shared/\` cuando una segunda parte lo usa.
 
-**Paso 4: decide quién sabe de quién**
+**Paso 4. Decide quién sabe de quién**
 
 En este curso, una pieza sabe de otra cuando su código la nombra. La página nombra a la tabla, así que sabe de ella. La regla es que ese conocimiento va en una sola dirección, de la pieza más concreta a la más general.
 
@@ -254,7 +254,7 @@ Reserva unos 15 minutos. Esta es la pantalla de un cliente, con seis partes nume
 | 1. Menú | Layout | \`components/layouts/app\` | \`Layout/NavMenu\` |
 | 2. Título | Componente general | \`components/ui/page-header\` | \`Shared/PageHeader\` |
 | 3. Datos | Sección dentro de un panel general | \`customers/show\` con \`ui/panel\` | \`CustomerDetailPage\` con \`MudPaper\` |
-| 4. Sus pedidos | Sección | \`customers/show\` | \`Pages/Customers/CustomerOrders\` |
+| 4. Sus pedidos | Sección | \`customers/show\` | \`Pages/Customers/CustomerOrdersTable\` |
 | 5. Estado | Componente de pedidos | \`components/orders/status-badge\` | \`OrderStatusBadge\`, que pasa a \`Shared/\` |
 | 6. Botón | Componente general | \`components/ui/button\` | \`MudButton\` |
 
@@ -293,7 +293,7 @@ Abre una pantalla de tu proyecto y responde:
 En [la lección 2](#blog/article/curso-front-2-laravel-carpetas) le damos una carpeta a cada vista de Laravel. Si trabajas con Blazor, sigue en [la lección 4](#blog/article/curso-front-4-blazor-carpetas).`,
   contentEn: `This is the first of eight lessons on keeping the front end of a large application in order, in Laravel and in Blazor. By the end of it you will be able to look at any screen in your project and say what pieces it is made of, what each one is called, and which file it should live in.
 
-The course is for you if you already write code and your views have grown more than you would like. I assume you can build a page that shows data in one of the two. You need to know nothing about the other: every example comes in both, and you can skip the one you do not use.
+The course is for you if you already write code and your views have grown more than you would like. I assume you can build a page that shows data in one of the two. You need to know nothing about the other: the examples are kept apart, and you can skip the ones you do not use.
 
 **The eight lessons**
 
@@ -342,7 +342,7 @@ The other cost is inside the file. Whoever comes to change a column has to read 
 
 You avoid both costs by giving each part a name, and each name a single place. Let's start with the names.
 
-**Step 1: seven words for talking about a screen**
+**Step 1. Seven words for talking about a screen**
 
 Forget the code for a moment and look at the screen the way its user sees it.
 
@@ -360,7 +360,7 @@ These are the words the rest of the course uses:
 
 Two of those words mean something else inside the frameworks. Blade has a \`@section\` directive and Blazor has a \`SectionContent\` component, and both send content to a gap in the layout. In C#, a \`partial\` class is a class spread over several files. This course uses the words as the list defines them.
 
-**Step 2: the same screen in Laravel and in Blazor**
+**Step 2. The same screen in Laravel and in Blazor**
 
 The pieces are the same in both. What changes is the file each one lands in.
 
@@ -400,14 +400,14 @@ In Blazor, the page is a component with a \`@page\` directive:
 
 <PageHeader Title="Orders" />
 
-<OrderFilters Status="_status" StatusChanged="LoadAsync" />
+<OrderFilters @bind-Filter="_filter" @bind-Filter:after="LoadAsync" />
 
-<OrdersTable Orders="_orders" OnConfirm="ConfirmAsync" />
+<OrdersTable Orders="_orders" Loading="_loading" />
 \`\`\`
 
-The layout is not mentioned because the application has a default one, set in \`Routes.razor\`. That is the place [Microsoft recommends](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/layouts?view=aspnetcore-10.0). The C# code that loads the orders is in a sibling file, \`OrdersPage.razor.cs\`.
+The layout is not mentioned because the application has a default one, set in \`Routes.razor\`. That is the place [Microsoft recommends](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/layouts?view=aspnetcore-10.0). The C# code that loads the orders is in a sibling file, \`OrdersPage.razor.cs\`. \`@bind-Filter\` receives the filter the user picks and loads the orders again, and lesson 5 explains how.
 
-In Laravel the table stayed inside the page, and in Blazor it has its own component. The Blazor one answers clicks without reloading, so it brings code of its own. The Laravel one has three columns and a link, and it reads well where it is. If it grows, it will get its file.
+In Laravel the table stayed inside the page, and in Blazor it has its own component. The Blazor one will have buttons that respond without reloading, so it brings code of its own. The Laravel one has three columns and a link, and it reads well where it is. If it grows, it will get its file.
 
 Keep this table, because the other lessons take it as known. Laravel paths start at \`resources/\` and Blazor paths at \`Components/\`, except \`wwwroot/\`, which sits at the root of the project.
 
@@ -420,11 +420,11 @@ Keep this table, because the other lessons take it as known. Laravel paths start
 | Orders component | \`views/components/orders/status-badge.blade.php\` | \`Pages/Orders/OrderStatusBadge.razor\` |
 | General component | \`views/components/ui/button.blade.php\` | \`MudButton\` from MudBlazor, or \`Shared/PageHeader.razor\` |
 | Styles | Tailwind classes and \`css/app.css\` | MudBlazor theme, \`.razor.css\` and \`wwwroot/app.css\` |
-| Script | \`js/pages/orders/index.js\` | Almost always C#. If JavaScript is needed, \`wwwroot/js/\` |
+| Script | \`js/pages/orders/index.js\` | Almost always C#. If JavaScript is needed, a \`.razor.js\` next to the component |
 
 Blazor has no separate piece for partials. There, every part that moves to its own file is a component.
 
-**Step 3: decide what each chunk is**
+**Step 3. Decide what each chunk is**
 
 With the names settled, the everyday question is what to do with one particular chunk. Ask these questions in order and stop at the first yes.
 
@@ -436,7 +436,7 @@ The last exit is easy to forget. Three lines used once read better in place than
 
 For components you still need the folder. Ask whether the file names anything from the business. \`status-badge\` knows which statuses an order has, so it lives with the orders. \`button\` knows nothing about orders or customers, so it lives in \`ui\`. In Blazor, whatever belongs to one part of the application lives next to its page, and it moves to \`Shared/\` when a second part uses it.
 
-**Step 4: decide who knows about whom**
+**Step 4. Decide who knows about whom**
 
 In this course, a piece knows about another one when its code names it. The page names the table, so it knows about the table. The rule is that this knowledge runs in one direction, from the most specific piece to the most general.
 
@@ -530,7 +530,7 @@ Set aside about 15 minutes. This is a customer's screen, with six numbered parts
 | 1. Menu | Layout | \`components/layouts/app\` | \`Layout/NavMenu\` |
 | 2. Title | General component | \`components/ui/page-header\` | \`Shared/PageHeader\` |
 | 3. Data | Section inside a general panel | \`customers/show\` with \`ui/panel\` | \`CustomerDetailPage\` with \`MudPaper\` |
-| 4. Their orders | Section | \`customers/show\` | \`Pages/Customers/CustomerOrders\` |
+| 4. Their orders | Section | \`customers/show\` | \`Pages/Customers/CustomerOrdersTable\` |
 | 5. Status | Orders component | \`components/orders/status-badge\` | \`OrderStatusBadge\`, which moves to \`Shared/\` |
 | 6. Button | General component | \`components/ui/button\` | \`MudButton\` |
 

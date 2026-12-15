@@ -163,7 +163,7 @@ const order: ScreenFigure = {
       step: 1,
       blocks: [
         { kind: 'row', align: 'between', mark: 1, blocks: [{ kind: 'heading', text: 'Orders', size: 'lg' }, { kind: 'button', text: 'New order', look: 'primary' }] },
-        { kind: 'row', align: 'start', mark: 2, step: 2, blocks: [{ kind: 'field', label: 'Status', value: 'Draft', select: true }, { kind: 'button', text: 'Filter' }] },
+        { kind: 'row', align: 'start', mark: 2, step: 2, blocks: [{ kind: 'field', label: 'Status', value: 'Draft', select: true }, { kind: 'button', text: 'Apply' }] },
         { kind: 'table', mark: 3, step: 3, head: ['Order', 'Customer', 'Status'], rows: [['1042', 'Ana Ruiz', 'Draft'], ['1043', 'Luis Paz', 'Draft']] },
         { kind: 'row', align: 'end', mark: 4, step: 3, blocks: [{ kind: 'button', text: 'Previous', disabled: true }, { kind: 'button', text: 'Next' }] },
         { kind: 'region', mark: 5, step: 4, tone: 'muted', label: { es: 'diálogos y scripts de la página', en: 'dialogs and scripts of the page' } },

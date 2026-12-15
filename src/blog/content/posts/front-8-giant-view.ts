@@ -42,6 +42,7 @@ Luego convierte en prueba lo que puedas. En Laravel, pide la página y revisa lo
 \`\`\`php
 public function test_the_orders_screen_keeps_what_it_shows(): void
 {
+    $this->withoutVite();
     $this->actingAs(User::factory()->create());
     $ana = Customer::factory()->create(['name' => 'Ana Ruiz']);
     Order::factory()->for($ana)->create(['id' => 1042, 'status' => 'Confirmed']);
@@ -56,7 +57,7 @@ public function test_the_orders_screen_keeps_what_it_shows(): void
 }
 \`\`\`
 
-La última línea parece un detalle y es la que más protege. El script busca el filtro por ese atributo, así que si alguien lo pierde al mover, la prueba avisa.
+Con \`withoutVite()\` la prueba no necesita los archivos compilados. La última línea parece un detalle y es la que más protege. El script busca el filtro por ese atributo, así que si alguien lo pierde al mover, la prueba avisa.
 
 En Blazor se hace igual con bUnit, una librería que no es de Microsoft pero que [su documentación propone](https://learn.microsoft.com/en-us/aspnet/core/blazor/test?view=aspnetcore-10.0) para probar componentes:
 
@@ -99,7 +100,12 @@ El primero es Blade dentro del script. \`const url = "{{ route('orders.index') }
 \`\`\`blade
 {{-- resources/views/orders/index.blade.php --}}
 <div data-orders-page data-list-url="{{ route('orders.index') }}">
-    @include('orders.partials.filters')
+    <select name="status" aria-label="Status">
+        <option value="">All</option>
+        @foreach ($statuses as $status)
+            <option @selected(request('status') === $status)>{{ $status }}</option>
+        @endforeach
+    </select>
 </div>
 
 // resources/js/pages/orders/index.js
@@ -111,6 +117,8 @@ page.querySelector('[name="status"]').addEventListener('change', (event) => {
     window.location.assign(url);
 });
 \`\`\`
+
+Agrega el archivo a las entradas de Vite y cárgalo con \`@push\`, como en la [lección 6](#blog/article/curso-front-6-importar).
 
 El segundo son los \`onclick="cancelOrder()"\`. Vite carga tu archivo como módulo, y lo que se declara en un módulo [no se ve desde afuera](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules). El botón deja de encontrar la función. Cambia cada uno por un \`addEventListener\`.
 
@@ -130,25 +138,32 @@ En Blazor el corte es directo a un componente, \`OrdersTable\`, con \`Orders\` c
 
 **5. Saca lo que tiene estado**
 
-Antes de mover los filtros, decide quién guarda el valor elegido. Empieza por dejarlo en la página, porque la tabla también depende de él. El componente recibe el valor y avisa cuando cambia:
+Antes de mover los filtros, decide quién guarda cada valor. El filtro aplicado se queda en la página, porque la tabla también depende de él. Lo que se está escribiendo es del componente, que avisa cuando alguien pulsa Search. Es la pieza de la [lección 5](#blog/article/curso-front-5-blazor-partir-componentes):
 
 \`\`\`razor
 @* Components/Pages/Orders/OrderFilters.razor *@
-<MudSelect T="OrderStatus?" Label="Status" Clearable="true"
-           Value="Status" ValueChanged="StatusChanged">
-    @foreach (OrderStatus? status in Enum.GetValues<OrderStatus>())
+<MudTextField @bind-Value="_customer" Label="Customer" />
+<MudSelect T="OrderStatus?" @bind-Value="_status" Label="Status" Clearable="true">
+    @foreach (var status in Enum.GetValues<OrderStatus>())
     {
         <MudSelectItem T="OrderStatus?" Value="status">@status</MudSelectItem>
     }
 </MudSelect>
+<MudButton OnClick="SearchAsync">Search</MudButton>
 
 @code {
-    [Parameter] public OrderStatus? Status { get; set; }
-    [Parameter] public EventCallback<OrderStatus?> StatusChanged { get; set; }
+    [Parameter, EditorRequired] public OrderFilter Filter { get; set; } = default!;
+    [Parameter] public EventCallback<OrderFilter> FilterChanged { get; set; }
+    private string _customer = "";
+    private OrderStatus? _status;
+
+    protected override void OnInitialized() => (_customer, _status) = Filter;
+
+    private Task SearchAsync() => FilterChanged.InvokeAsync(new(_customer, _status));
 }
 \`\`\`
 
-El error aquí es que el hijo escriba en su propio parámetro. Cuando la página se vuelve a pintar, [el valor del hijo se pierde](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/overwriting-parameters?view=aspnetcore-10.0).
+El error aquí es que el hijo escriba en su propio parámetro. Cuando la página se vuelve a pintar, [el valor del hijo se pierde](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/overwriting-parameters?view=aspnetcore-10.0). Por eso \`OrderFilters\` trabaja con sus propios campos.
 
 En Laravel el estado de los filtros vive en la dirección, como \`?status=Confirmed\`. El parcial lo lee con \`request('status')\` y la página no tiene que guardar nada. El diálogo sale al final, con el botón que lo abre y el script que los une, todo en el mismo commit.
 
@@ -166,33 +181,14 @@ Cuando terminas, la página dice qué hay y en qué orden:
         @include('orders.partials.table')
         @include('orders.partials.cancel-dialog')
     </div>
+
+    @push('scripts')
+        @vite('resources/js/pages/orders/index.js')
+    @endpush
 </x-layouts.app>
 \`\`\`
 
-En Blazor, el marcado queda como el de la lección 1. El archivo de C# conserva los datos y las acciones:
-
-\`\`\`csharp
-// Components/Pages/Orders/OrdersPage.razor.cs
-public partial class OrdersPage
-{
-    [Inject] private IOrderService OrderService { get; set; } = default!;
-    private IReadOnlyList<OrderDto> _orders = [];
-    private OrderStatus? _status;
-
-    protected override Task OnInitializedAsync() => LoadAsync(null);
-
-    private async Task LoadAsync(OrderStatus? status)
-    {
-        _status = status;
-        _orders = await OrderService.ListAsync(status);
-    }
-    private async Task ConfirmAsync(OrderDto order)
-    {
-        await OrderService.ConfirmAsync(order.Id);
-        await LoadAsync(_status);
-    }
-}
-\`\`\`
+En Blazor, la página queda como la del paso 6 de la lección 5. El marcado nombra las piezas, y \`OrdersPage.razor.cs\` conserva los pedidos, el filtro aplicado y las acciones.
 
 **Cómo notar que rompiste algo**
 
@@ -290,7 +286,7 @@ for (const form of document.querySelectorAll('form[data-confirm]')) {
 }
 \`\`\`
 
-El texto viaja en el atributo y el módulo escucha el envío. La fila sale antes que el buscador porque solo pinta. Con una vista de este tamaño también es válido parar en el tercer commit.
+El texto viaja en el atributo y el módulo escucha el envío. El archivo nuevo también va en las entradas de Vite. Cuando otra pantalla pida confirmación, ese código pasa a \`app.js\`, como en la lección 6. La fila sale antes que el buscador porque solo pinta. Con una vista de este tamaño también es válido parar en el tercer commit.
 
 **Repaso y cierre**
 
@@ -330,6 +326,7 @@ Then turn what you can into a test. In Laravel, request the page and check what 
 \`\`\`php
 public function test_the_orders_screen_keeps_what_it_shows(): void
 {
+    $this->withoutVite();
     $this->actingAs(User::factory()->create());
     $ana = Customer::factory()->create(['name' => 'Ana Ruiz']);
     Order::factory()->for($ana)->create(['id' => 1042, 'status' => 'Confirmed']);
@@ -344,7 +341,7 @@ public function test_the_orders_screen_keeps_what_it_shows(): void
 }
 \`\`\`
 
-The last line looks like a detail and it protects you the most. The script finds the filter by that attribute, so if somebody loses it while moving code, the test says so.
+With \`withoutVite()\` the test does not need the built files. The last line looks like a detail and it protects you the most. The script finds the filter by that attribute, so if somebody loses it while moving code, the test says so.
 
 In Blazor you do the same with bUnit, a library that does not come from Microsoft but that [its documentation suggests](https://learn.microsoft.com/en-us/aspnet/core/blazor/test?view=aspnetcore-10.0) for testing components:
 
@@ -387,7 +384,12 @@ The first is Blade inside the script. \`const url = "{{ route('orders.index') }}
 \`\`\`blade
 {{-- resources/views/orders/index.blade.php --}}
 <div data-orders-page data-list-url="{{ route('orders.index') }}">
-    @include('orders.partials.filters')
+    <select name="status" aria-label="Status">
+        <option value="">All</option>
+        @foreach ($statuses as $status)
+            <option @selected(request('status') === $status)>{{ $status }}</option>
+        @endforeach
+    </select>
 </div>
 
 // resources/js/pages/orders/index.js
@@ -399,6 +401,8 @@ page.querySelector('[name="status"]').addEventListener('change', (event) => {
     window.location.assign(url);
 });
 \`\`\`
+
+Add the file to the Vite entries and load it with \`@push\`, as in [lesson 6](#blog/article/curso-front-6-importar).
 
 The second is every \`onclick="cancelOrder()"\`. Vite loads your file as a module, and what you declare in a module [is not visible from outside](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules). The button can no longer find the function. Replace each one with an \`addEventListener\`.
 
@@ -418,25 +422,32 @@ In Blazor you cut straight to a component, \`OrdersTable\`, with \`Orders\` as a
 
 **5. Move out what holds state**
 
-Before moving the filters, decide who keeps the chosen value. Start by leaving it in the page, because the table depends on it too. The component receives the value and reports when it changes:
+Before moving the filters, decide who keeps each value. The applied filter stays in the page, because the table depends on it too. What is being typed belongs to the component, which reports when someone presses Search. It is the piece from [lesson 5](#blog/article/curso-front-5-blazor-partir-componentes):
 
 \`\`\`razor
 @* Components/Pages/Orders/OrderFilters.razor *@
-<MudSelect T="OrderStatus?" Label="Status" Clearable="true"
-           Value="Status" ValueChanged="StatusChanged">
-    @foreach (OrderStatus? status in Enum.GetValues<OrderStatus>())
+<MudTextField @bind-Value="_customer" Label="Customer" />
+<MudSelect T="OrderStatus?" @bind-Value="_status" Label="Status" Clearable="true">
+    @foreach (var status in Enum.GetValues<OrderStatus>())
     {
         <MudSelectItem T="OrderStatus?" Value="status">@status</MudSelectItem>
     }
 </MudSelect>
+<MudButton OnClick="SearchAsync">Search</MudButton>
 
 @code {
-    [Parameter] public OrderStatus? Status { get; set; }
-    [Parameter] public EventCallback<OrderStatus?> StatusChanged { get; set; }
+    [Parameter, EditorRequired] public OrderFilter Filter { get; set; } = default!;
+    [Parameter] public EventCallback<OrderFilter> FilterChanged { get; set; }
+    private string _customer = "";
+    private OrderStatus? _status;
+
+    protected override void OnInitialized() => (_customer, _status) = Filter;
+
+    private Task SearchAsync() => FilterChanged.InvokeAsync(new(_customer, _status));
 }
 \`\`\`
 
-The mistake here is letting the child write to its own parameter. When the page renders again, [the child's value is lost](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/overwriting-parameters?view=aspnetcore-10.0).
+The mistake here is letting the child write to its own parameter. When the page renders again, [the child's value is lost](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/overwriting-parameters?view=aspnetcore-10.0). That is why \`OrderFilters\` works on its own fields.
 
 In Laravel the state of the filters lives in the address, as in \`?status=Confirmed\`. The partial reads it with \`request('status')\` and the page has nothing to keep. The dialog comes out last, with the button that opens it and the script that joins them, all in the same commit.
 
@@ -454,33 +465,14 @@ When you finish, the page says what is there and in what order:
         @include('orders.partials.table')
         @include('orders.partials.cancel-dialog')
     </div>
+
+    @push('scripts')
+        @vite('resources/js/pages/orders/index.js')
+    @endpush
 </x-layouts.app>
 \`\`\`
 
-In Blazor, the markup ends up like the one in lesson 1. The C# file keeps the data and the actions:
-
-\`\`\`csharp
-// Components/Pages/Orders/OrdersPage.razor.cs
-public partial class OrdersPage
-{
-    [Inject] private IOrderService OrderService { get; set; } = default!;
-    private IReadOnlyList<OrderDto> _orders = [];
-    private OrderStatus? _status;
-
-    protected override Task OnInitializedAsync() => LoadAsync(null);
-
-    private async Task LoadAsync(OrderStatus? status)
-    {
-        _status = status;
-        _orders = await OrderService.ListAsync(status);
-    }
-    private async Task ConfirmAsync(OrderDto order)
-    {
-        await OrderService.ConfirmAsync(order.Id);
-        await LoadAsync(_status);
-    }
-}
-\`\`\`
+In Blazor, the page ends up like the one in step 6 of lesson 5. The markup names the pieces, and \`OrdersPage.razor.cs\` keeps the orders, the applied filter and the actions.
 
 **How to notice you broke something**
 
@@ -578,7 +570,7 @@ for (const form of document.querySelectorAll('form[data-confirm]')) {
 }
 \`\`\`
 
-The text travels in the attribute and the module listens for the submit. The row comes out before the search form because it only displays. With a view this size, stopping at the third commit is also a valid answer.
+The text travels in the attribute and the module listens for the submit. The new file goes in the Vite entries too. When another screen asks for confirmation, that code moves to \`app.js\`, as in lesson 6. The row comes out before the search form because it only displays. With a view this size, stopping at the third commit is also a valid answer.
 
 **Review and wrap-up**
 

@@ -50,11 +50,9 @@ Antes de escribir código, marca los pedazos sobre la pantalla. Cada número es 
 
 ![Maqueta del detalle del pedido 1042 con cuatro números: el encabezado con los botones, los datos del cliente, la tabla de líneas y el historial.](figure/front-3-laravel-split-views-screen "Los pedazos se ven en la pantalla antes que en el código. Esquema conceptual.")
 
-**Los pasos**
+**Paso 1. Escribe el layout como un componente**
 
-**1. Empieza por el layout**
-
-El layout es lo que rodea a todas las páginas. Escríbelo como un componente, en \`components/layouts/app.blade.php\`:
+El layout es lo que rodea a todas las páginas. Vive en \`components/layouts/app.blade.php\`:
 
 \`\`\`blade
 {{-- resources/views/components/layouts/app.blade.php --}}
@@ -82,7 +80,7 @@ Vas a encontrar la otra forma en muchos proyectos: \`@extends('layouts.app')\` c
 
 Si tu aplicación ya usa \`@extends\`, no la conviertas entera para empezar a partir vistas. Dentro de una \`@section\` puedes usar todos los componentes de esta lección. Lo que conviene evitar es tener dos layouts que deben verse igual, uno de cada tipo. Cada cambio del menú se hace dos veces, y un día se olvida uno.
 
-**2. Elige entre incluir y crear un componente**
+**Paso 2. Elige entre incluir y crear un componente**
 
 \`@include\` trae otro archivo y [le deja ver todas las variables](https://laravel.com/docs/13.x/blade#including-subviews) de la vista que lo llama. Un componente solo ve lo que le pasas en la etiqueta. De esa diferencia salen casi todas las demás:
 
@@ -92,7 +90,7 @@ Ver todo es cómodo el primer día. El costo llega cuando alguien cambia el nomb
 
 La regla por defecto es esta. Si el pedazo pertenece a una sola página, usa \`@include\`. En cuanto lo necesita un segundo lugar, conviértelo en componente y declara lo que recibe. La excepción es el formulario que comparten \`create\` y \`edit\`, porque las dos páginas cambian juntas. Cuando quieras un parcial que no herede nada, existe \`@includeIsolated\`, aunque en ese punto un componente suele quedar más claro.
 
-**3. Declara lo que el componente recibe**
+**Paso 3. Declara lo que el componente recibe**
 
 Estos son los dos componentes que necesita el encabezado de la página:
 
@@ -128,7 +126,7 @@ Sumar clases no resuelve choques. Si pasas \`class="bg-danger"\` a un botón que
 
 Por último, \`$actions\` es un slot con nombre. La página lo llena con \`<x-slot:actions>\`, y el \`@isset\` permite que otra página no lo mande.
 
-**4. Deja la clase para cuando haya algo que calcular**
+**Paso 4. Deja la clase para cuando haya algo que calcular**
 
 Los componentes anteriores son anónimos: un archivo y nada más. Un componente también puede tener una clase de PHP, que se crea con \`php artisan make:component Orders/LinesTable\`. La tabla de líneas la aprovecha, porque muestra la columna de descuento solo si alguna línea tiene uno:
 
@@ -161,7 +159,7 @@ Empieza siempre con un componente anónimo. Si un día necesitas la clase, la ag
 
 ![Preguntas en orden. Si se lee bien dentro de la página y solo se usa ahí, se queda. Si lo usa una sola página, parcial con include. Si calcula algo para mostrarse, componente con clase. Si no, componente anónimo.](figure/front-3-laravel-split-views-which "Qué hacer con cada pedazo.")
 
-**5. Scripts que viajan con su componente**
+**Paso 5. Scripts que viajan con su componente**
 
 A veces una pieza necesita un poco de JavaScript. \`@push\` lo manda a una pila con nombre, y el \`@stack('scripts')\` del layout la imprime. Si la pieza se repite, \`@once\` evita que el script salga una vez por cada copia:
 
@@ -183,7 +181,7 @@ A veces una pieza necesita un poco de JavaScript. \`@push\` lo manda a una pila 
 @endonce
 \`\`\`
 
-Sin \`@once\`, una página con diez botones de copiar registraría el mismo evento diez veces. \`@pushOnce\` hace las dos cosas en una sola directiva.
+Sin \`@once\`, una página con diez botones de copiar registraría el mismo evento diez veces. \`@pushOnce\` hace las dos cosas en una sola directiva. Esto sirve para unas pocas líneas. Un script más largo va en su propio archivo, como explica la lección 6.
 
 El lugar del \`@stack\` importa. [La pila imprime lo que ya se agregó en ese momento](https://laravel.com/docs/13.x/blade#stacks), y lo que llegue después se pierde sin error. Este es el orden en que se ejecuta todo:
 
@@ -191,7 +189,7 @@ El lugar del \`@stack\` importa. [La pila imprime lo que ya se agregó en ese mo
 
 La página va primero, así que lo que agregan sus componentes siempre llega. El riesgo está en los componentes del propio layout. Un aviso dibujado debajo del \`@stack\` pierde su script. Por eso la pila va al final de \`body\`.
 
-**6. El resultado: una página que se lee como un índice**
+**Paso 6. El resultado: una página que se lee como un índice**
 
 Con las piezas listas, \`orders/show\` queda así:
 
@@ -221,13 +219,13 @@ Cada línea dice qué hay en la pantalla, en el mismo orden. Para cambiar el his
 
 Haz el corte en este orden: primero los botones y etiquetas que ya se repiten, después los bloques grandes, y el layout cuando la página ya sea corta. Mueve un pedazo, recarga, compara y guarda el cambio en Git. Si mueves y mejoras a la vez, no vas a saber cuál de las dos cosas rompió la página.
 
-**7. Componentes dentro de un bucle**
+**Paso 7. Componentes dentro de un bucle**
 
 Cada uso de un componente dibuja una vista. Una tabla de cincuenta filas con dos componentes por fila dibuja cien. Antes de preocuparte por eso, revisa si alguna fila hace una consulta, porque cada consulta es un viaje a la base de datos. Carga las relaciones en el controlador, como en la lección 2.
 
 Si mediste y el dibujo pesa, pasa la lista completa a un solo componente y deja el \`@foreach\` adentro. \`lines-table\` ya funciona así. Otra opción es mostrar menos filas por página.
 
-**8. Cuándo dejar de partir**
+**Paso 8. Cuándo dejar de partir**
 
 Una página hecha de treinta archivos también es difícil de leer. Un pedazo es demasiado pequeño cuando no le encuentras un nombre mejor que su etiqueta, como \`title-text\`. También cuando recibe casi tantos datos como líneas tiene, o cuando siempre terminas abriéndolo para entender la página. En esos casos devuélvelo a su lugar.
 
@@ -334,11 +332,9 @@ Before you write code, mark the pieces on the screen. Each number is a candidate
 
 ![A mock-up of the detail page of order 1042 with four numbers: the header with the buttons, the customer data, the lines table and the history.](figure/front-3-laravel-split-views-screen "You can see the pieces on the screen before you see them in the code. Conceptual sketch.")
 
-**The steps**
+**Step 1. Write the layout as a component**
 
-**1. Start with the layout**
-
-The layout is what surrounds every page. Write it as a component, in \`components/layouts/app.blade.php\`:
+The layout is what surrounds every page. It lives in \`components/layouts/app.blade.php\`:
 
 \`\`\`blade
 {{-- resources/views/components/layouts/app.blade.php --}}
@@ -366,7 +362,7 @@ You will find the other form in many projects: \`@extends('layouts.app')\` with 
 
 If your application already uses \`@extends\`, do not convert all of it before you start splitting views. Every component in this lesson works inside a \`@section\`. What you should avoid is keeping two layouts that must look the same, one of each kind. Every change to the menu is made twice, and one day somebody forgets the second.
 
-**2. Choose between including and creating a component**
+**Step 2. Choose between including and creating a component**
 
 \`@include\` brings in another file and [lets it see every variable](https://laravel.com/docs/13.x/blade#including-subviews) of the view that calls it. A component only sees what you pass in the tag. Nearly all the other differences follow from that one:
 
@@ -376,7 +372,7 @@ Seeing everything is comfortable on the first day. The cost arrives when someone
 
 The default rule is this. If the piece belongs to a single page, use \`@include\`. As soon as a second place needs it, turn it into a component and declare what it receives. The exception is the form shared by \`create\` and \`edit\`, because those two pages change together. When you want a partial that inherits nothing there is \`@includeIsolated\`, although by then a component is usually clearer.
 
-**3. Declare what the component receives**
+**Step 3. Declare what the component receives**
 
 These are the two components the page header needs:
 
@@ -402,7 +398,7 @@ These are the two components the page header needs:
 </header>
 \`\`\`
 
-\`@props\` is the list of what the component understands. \`'variant' => 'secondary'\` has a default value. \`'title'\` has none, so it is required: if you forget it, PHP complains about a variable that does not exist. That works in your favour, because you find out as soon as you open the page that made the mistake.
+\`@props\` is the list of what the component understands. \`'variant' => 'secondary'\` has a default value. \`'title'\` has none, so it is required: if you forget it, PHP complains about a variable that does not exist. That works in your favor, because you find out as soon as you open the page that made the mistake.
 
 Everything that is not in \`@props\` stays in \`$attributes\`, and that is how \`id\`, \`type\`, \`disabled\` or a \`data-\` attribute travel. If you do not print \`$attributes\`, they are lost without warning. It is an easy mistake to make in your first component.
 
@@ -412,7 +408,7 @@ Adding classes does not settle conflicts. If you pass \`class="bg-danger"\` to a
 
 Finally, \`$actions\` is a named slot. The page fills it with \`<x-slot:actions>\`, and the \`@isset\` lets another page leave it out.
 
-**4. Save the class for when there is something to work out**
+**Step 4. Save the class for when there is something to work out**
 
 The components so far are anonymous: one file and nothing else. A component can also have a PHP class, which you create with \`php artisan make:component Orders/LinesTable\`. The lines table makes good use of it, because it shows the discount column only if some line has one:
 
@@ -445,7 +441,7 @@ Always start with an anonymous component. If one day you need the class, you add
 
 ![Questions in order. If it reads well inside the page and is only used there, it stays. If a single page uses it, a partial with include. If it works something out in order to be shown, a component with a class. Otherwise, an anonymous component.](figure/front-3-laravel-split-views-which "What to do with each piece.")
 
-**5. Scripts that travel with their component**
+**Step 5. Scripts that travel with their component**
 
 Sometimes a piece needs a bit of JavaScript. \`@push\` sends it to a named stack, and the \`@stack('scripts')\` in the layout prints it. If the piece repeats, \`@once\` keeps the script from coming out once per copy:
 
@@ -467,7 +463,7 @@ Sometimes a piece needs a bit of JavaScript. \`@push\` sends it to a named stack
 @endonce
 \`\`\`
 
-Without \`@once\`, a page with ten copy buttons would register the same event ten times. \`@pushOnce\` does both things in a single directive.
+Without \`@once\`, a page with ten copy buttons would register the same event ten times. \`@pushOnce\` does both things in a single directive. This is fine for a few lines. A longer script goes in a file of its own, as lesson 6 explains.
 
 Where you put \`@stack\` matters. [The stack prints what has been added up to that moment](https://laravel.com/docs/13.x/blade#stacks), and whatever arrives later is lost with no error. This is the order in which everything runs:
 
@@ -475,7 +471,7 @@ Where you put \`@stack\` matters. [The stack prints what has been added up to th
 
 The page goes first, so what its components add always arrives. The risk is in the components of the layout itself. A notice drawn below the \`@stack\` loses its script. That is why the stack goes at the end of \`body\`.
 
-**6. The result: a page that reads like a table of contents**
+**Step 6. The result: a page that reads like a table of contents**
 
 With the pieces ready, \`orders/show\` looks like this:
 
@@ -505,13 +501,13 @@ Each line says what is on the screen, in the same order. To change the history y
 
 Make the cut in this order: first the buttons and badges that already repeat, then the large blocks, and the layout once the page is short. Move one piece, reload, compare and commit. If you move and improve at the same time, you will not know which of the two broke the page.
 
-**7. Components inside a loop**
+**Step 7. Components inside a loop**
 
 Each use of a component draws a view. A table of fifty rows with two components per row draws a hundred. Before you worry about that, check whether any row runs a query, because each query is a trip to the database. Load the relationships in the controller, as in lesson 2.
 
 If you have measured and the drawing is heavy, pass the whole list to a single component and keep the \`@foreach\` inside. \`lines-table\` already works that way. Another option is to show fewer rows per page.
 
-**8. When to stop splitting**
+**Step 8. When to stop splitting**
 
 A page made of thirty files is hard to read too. A piece is too small when you cannot find a better name for it than its tag, such as \`title-text\`. The same goes when it receives almost as many values as it has lines, or when you always end up opening it to understand the page. In those cases put it back where it was.
 

@@ -25,7 +25,7 @@ El menú de una aplicación interna suele crecer solo. Cada módulo nuevo agrega
 
 ![Dos menús. El primero lista maestro de clientes, pedidos, líneas de pedido, productos, estados, usuarios y parámetros. El segundo tiene tres grupos. Cada día reúne enviar pedidos, tomar un pedido y pedidos. Consultar y corregir reúne clientes y productos. Administración tiene usuarios.](figure/uiux-7-navigation-menu "La misma aplicación, ordenada por tablas y por tareas. Esquema conceptual.")
 
-**1. Agrupa por lo que la gente hace**
+**Paso 1. Agrupa por lo que la gente hace**
 
 Recupera las tareas de la [lección 1](#blog/article/curso-uiux-1-tarea), con quién las hace y cada cuánto. Junta las que hace la misma persona en el mismo rato. Lo diario va arriba y siempre desplegado. Lo que se usa una vez al mes puede ir en un grupo cerrado.
 
@@ -35,7 +35,7 @@ Para probar tu agrupación no necesitas código. Escribe cada pantalla en una ta
 
 Muestra a cada quien solo lo que puede usar, y comprueba el permiso también en el servidor, porque esconder una entrada no protege la página. Con cuatro o cinco entradas en total, sáltate los grupos.
 
-**2. Usa las palabras de quien trabaja ahí**
+**Paso 2. Usa las palabras de quien trabaja ahí**
 
 - Escribe lo que la gente dice en voz alta. Si dicen «la guía», no pongas «documento de transporte».
 - Usa un verbo para las tareas, «Enviar pedidos», y un sustantivo para los lugares donde se busca algo, «Clientes».
@@ -43,7 +43,7 @@ Muestra a cada quien solo lo que puede usar, y comprueba el permiso también en 
 - Llama a la pantalla igual en el menú, en su título y en el botón que lleva a ella. Si pulso «Enviar pedidos» y llego a «Despachos», dudo de haber acertado.
 - Acompaña cada icono con su texto. Un icono solo obliga a adivinar.
 
-**3. Que se vea dónde está**
+**Paso 3. Que se vea dónde está**
 
 Mucha gente no entra por el inicio. Entra por un enlace que le mandó alguien. La página tiene que decir dónde está sin que la persona recuerde cómo llegó.
 
@@ -92,9 +92,9 @@ Aquí hay un error escondido. \`NavLink\` [compara por prefijo](https://learn.mi
 
 El título de la página va también en la pestaña del navegador, con lo concreto delante: «Pedido 1042 · Pedidos». Quien tiene seis pestañas abiertas solo ve las primeras letras.
 
-La miga de pan, esa ruta de enlaces encima del título, sirve cuando hay varios niveles. En una aplicación de un solo nivel ocupa sitio y no ayuda. [GOV.UK](https://design-system.service.gov.uk/components/breadcrumbs/) la termina en el nivel de arriba, porque la página actual ya está en el título. Empieza por ahí.
+La miga de pan, esa ruta de enlaces encima del título, sirve cuando hay varios niveles. En una aplicación de un solo nivel ocupa sitio y no ayuda. [GOV.UK](https://design-system.service.gov.uk/components/breadcrumbs/) la termina en el nivel de arriba y deja fuera la página actual, que ya se lee en el título. Empieza por ahí.
 
-**4. Pestaña, página o diálogo**
+**Paso 4. Pestaña, página o diálogo**
 
 Cada vez que agregas algo hay que decidir dónde se abre. Hazte estas preguntas en orden:
 
@@ -104,25 +104,25 @@ Las pestañas esconden contenido. La [guía de GOV.UK](https://design-system.ser
 
 El diálogo no tiene dirección. No se puede enviar por mensaje, se pierde al refrescar, y el botón de atrás del navegador saca a la persona de la página entera. Si dentro de un diálogo necesitas abrir otro, lo que tienes es una página.
 
-**5. Que se pueda volver con el filtro puesto**
+**Paso 5. Que se pueda volver con el filtro puesto**
 
 Este es el caso que más paciencia gasta. Alguien filtra los pedidos confirmados, abre uno, vuelve y encuentra la lista entera. Con veinte pedidos por revisar, filtra veinte veces.
 
 ![Dos recorridos. En el primero el filtro vive en la memoria de la pantalla y al volver del pedido 1042 la lista muestra todos. En el segundo el filtro vive en la dirección, el detalle lo lleva consigo y al volver la lista sigue en confirmados.](figure/uiux-7-navigation-back "Dónde vive el filtro decide qué se encuentra al volver. Esquema conceptual.")
 
-La solución es escribir en la dirección lo que define la lista: el filtro, el orden y la página. De paso, la lista filtrada se puede guardar en favoritos o enviar a un compañero. En Laravel basta con que el formulario de filtros use \`method="GET"\` y que los enlaces de paginación conserven la consulta:
+La solución es la de la [lección 5](#blog/article/curso-uiux-5-tablas): escribir en la dirección lo que define la lista, que es el filtro, el orden y la página. En Laravel basta con que el formulario de filtros use \`method="GET"\` y que los enlaces de paginación conserven la consulta. Este es aquel controlador, solo con el filtro de estado:
 
 \`\`\`php
 // app/Http/Controllers/OrderController.php
 public function index(Request $request): View
 {
-    $status = $request->enum('status', OrderStatus::class);
+    $status = $request->query('status');
 
     $orders = Order::query()
         ->with('customer')
         ->when($status, fn ($query) => $query->where('status', $status))
         ->latest()
-        ->paginate(20)
+        ->paginate(25)
         ->withQueryString();
 
     return view('orders.index', ['orders' => $orders, 'status' => $status]);
@@ -143,7 +143,7 @@ Con esto ya funciona el botón de atrás del navegador. Falta el enlace «Volver
 </a>
 \`\`\`
 
-Vas a estar tentado de usar \`url()->previous()\`. Falla en cuanto la persona edita el pedido, porque la página anterior pasa a ser el formulario.
+Si tu lista también busca u ordena, agrega \`q\`, \`sort\` y \`direction\` en los dos enlaces. Vas a estar tentado de usar \`url()->previous()\`. Falla en cuanto la persona edita el pedido, porque la página anterior pasa a ser el formulario.
 
 En Blazor, \`[SupplyParameterFromQuery]\` lee el valor de la dirección y \`GetUriWithQueryParameter\` lo escribe:
 
@@ -175,13 +175,13 @@ La carga va en \`OnParametersSetAsync\`. Al cambiar el filtro el componente sigu
 
 Hay otro modelo, el de [la parte 3 de la guía de Blazor](#blog/article/guia-blazor-3-estado-pestanas): pantallas abiertas en pestañas propias, vivas en la memoria del servidor. Conserva incluso los formularios a medias, y a cambio pierde las direcciones y todo se borra al refrescar. Empieza con direcciones. Cambia si tu gente trabaja con varias pantallas a medio llenar a la vez.
 
-**6. Que los enlaces sean enlaces**
+**Paso 6. Que los enlaces sean enlaces**
 
 Un enlace lleva a un lugar y un botón hace algo. Si lleva a un lugar, usa \`<a href>\`. El navegador le da gratis abrir en otra pestaña, copiar la dirección y llegar con el teclado. Un \`<div>\` con un clic pierde todo eso.
 
 En MudBlazor es fácil caer sin darse cuenta. \`MudNavLink\` con \`Href\` dibuja un enlace, y con \`OnClick\` dibuja un \`<div>\`, según su código en las versiones 8 y 9. En las tablas pasa algo parecido: si toda la fila se puede pulsar, pon además un enlace de verdad en el número del pedido.
 
-**7. Un buscador cuando el menú no alcanza**
+**Paso 7. Un buscador cuando el menú no alcanza**
 
 El menú sirve a quien sabe qué quiere hacer. Quien llega con un número en la mano quiere escribirlo. Cuando tengas más de una docena de pantallas o miles de registros, pon un solo campo en la cabecera de todas las páginas:
 
@@ -192,7 +192,7 @@ El menú sirve a quien sabe qué quiere hacer. Quien llega con un número en la 
 
 El buscador acompaña al menú y no lo reemplaza. Quien no sabe cómo se llama algo tampoco sabe qué escribir.
 
-**8. En el teléfono**
+**Paso 8. En el teléfono**
 
 El menú de hamburguesa es el recurso habitual, y lo que queda dentro se usa menos. En [las pruebas de Nielsen Norman Group](https://www.nngroup.com/articles/hamburger-menus/), esconder la navegación hizo más lentas las tareas, tanto en escritorio como en móvil. Su recomendación para móvil es mostrar los enlaces cuando son cuatro o menos, y esconder una parte cuando son más.
 
@@ -251,7 +251,7 @@ The menu of an internal application tends to grow by itself. Every new module ad
 
 ![Two menus. The first lists customer master, orders, order lines, products, statuses, users and parameters. The second has three groups. Every day holds ship orders, take an order and orders. Look up and correct holds customers and products. Administration holds users.](figure/uiux-7-navigation-menu "The same application, arranged by table and by task. Conceptual sketch.")
 
-**1. Group by what people do**
+**Step 1. Group by what people do**
 
 Go back to the tasks from [lesson 1](#blog/article/curso-uiux-1-tarea), with who does them and how often. Put together the ones that the same person does in the same stretch of time. Daily work goes at the top and is always expanded. Something used once a month can sit in a closed group.
 
@@ -261,7 +261,7 @@ You do not need code to test your grouping. Write each screen on a card, ask two
 
 Show each person only what they can use, and check the permission on the server too, because hiding an entry does not protect the page. With four or five entries in total, skip the groups.
 
-**2. Use the words of the people who work there**
+**Step 2. Use the words of the people who work there**
 
 - Write what people say out loud. If they say "the label", do not write "transport document".
 - Use a verb for tasks, "Ship orders", and a noun for places where people look something up, "Customers".
@@ -269,7 +269,7 @@ Show each person only what they can use, and check the permission on the server 
 - Call the screen the same thing in the menu, in its title and on the button that leads to it. If I press "Ship orders" and land on "Dispatches", I wonder whether I went to the right place.
 - Put text next to every icon. An icon alone makes people guess.
 
-**3. Show people where they are**
+**Step 3. Show people where they are**
 
 Many people do not come in through the home page. They come in through a link that someone sent them. The page has to say where it is without relying on the person remembering how they got there.
 
@@ -318,9 +318,9 @@ There is a mistake hidden in there. \`NavLink\` [matches by prefix](https://lear
 
 The page title also goes in the browser tab, with the specific part first: "Order 1042 · Orders". Someone with six tabs open only sees the first few letters.
 
-The breadcrumb, that trail of links above the title, helps when there are several levels. In an application with a single level it takes up room and helps nobody. [GOV.UK](https://design-system.service.gov.uk/components/breadcrumbs/) ends it at the level above, because the current page is already in the title. Start with that.
+The breadcrumb, that trail of links above the title, helps when there are several levels. In an application with a single level it takes up room and helps nobody. [GOV.UK](https://design-system.service.gov.uk/components/breadcrumbs/) ends it at the level above and leaves out the current page, which is already in the title. Start with that.
 
-**4. Tab, page or dialog**
+**Step 4. Tab, page or dialog**
 
 Every time you add something you have to decide where it opens. Ask these questions in order:
 
@@ -330,25 +330,25 @@ Tabs hide content. The [GOV.UK guidance](https://design-system.service.gov.uk/co
 
 A dialog has no address. It cannot be sent in a message, it is lost on refresh, and the browser's back button takes the person out of the whole page. If you need to open a second dialog from inside the first, what you have is a page.
 
-**5. Let people come back with the filter still on**
+**Step 5. Let people come back with the filter still on**
 
 This is the one that wears people's patience down. Someone filters the confirmed orders, opens one, comes back and finds the whole list. With twenty orders to check, they filter twenty times.
 
 ![Two paths. In the first the filter lives in the memory of the screen, and coming back from order 1042 the list shows every order. In the second the filter lives in the address, the detail page carries it along, and on the way back the list still shows confirmed orders.](figure/uiux-7-navigation-back "Where the filter lives decides what people find when they come back. Conceptual sketch.")
 
-The fix is to write in the address whatever defines the list: the filter, the sort order and the page. As a bonus, the filtered list can be bookmarked or sent to a colleague. In Laravel it is enough for the filter form to use \`method="GET"\` and for the pagination links to keep the query:
+The fix is the one from [lesson 5](#blog/article/curso-uiux-5-tablas): write in the address whatever defines the list, which is the filter, the sort order and the page. In Laravel it is enough for the filter form to use \`method="GET"\` and for the pagination links to keep the query. This is that controller with only the status filter:
 
 \`\`\`php
 // app/Http/Controllers/OrderController.php
 public function index(Request $request): View
 {
-    $status = $request->enum('status', OrderStatus::class);
+    $status = $request->query('status');
 
     $orders = Order::query()
         ->with('customer')
         ->when($status, fn ($query) => $query->where('status', $status))
         ->latest()
-        ->paginate(20)
+        ->paginate(25)
         ->withQueryString();
 
     return view('orders.index', ['orders' => $orders, 'status' => $status]);
@@ -369,7 +369,7 @@ That already makes the browser's back button work. What is missing is the "Back 
 </a>
 \`\`\`
 
-You will be tempted to use \`url()->previous()\`. It fails as soon as the person edits the order, because the previous page is now the form.
+If your list also searches or sorts, add \`q\`, \`sort\` and \`direction\` to both links. You will be tempted to use \`url()->previous()\`. It fails as soon as the person edits the order, because the previous page is now the form.
 
 In Blazor, \`[SupplyParameterFromQuery]\` reads the value from the address and \`GetUriWithQueryParameter\` writes it:
 
@@ -401,13 +401,13 @@ The loading goes in \`OnParametersSetAsync\`. When the filter changes the compon
 
 There is another model, the one in [part 3 of the Blazor guide](#blog/article/guia-blazor-3-estado-pestanas): screens open in the application's own tabs, alive in the server's memory. It keeps even half-filled forms, and in exchange it gives up addresses and loses everything on refresh. Start with addresses. Switch if your people work with several half-filled screens at once.
 
-**6. Make links real links**
+**Step 6. Make links real links**
 
 A link takes you to a place and a button does something. If it goes to a place, use \`<a href>\`. The browser then gives you opening in another tab, copying the address and keyboard access for free. A \`<div>\` with a click handler loses all of that.
 
 In MudBlazor it is easy to fall into this without noticing. \`MudNavLink\` with \`Href\` renders a link, and with \`OnClick\` it renders a \`<div>\`, according to its source code in versions 8 and 9. Something similar happens in tables: if the whole row can be clicked, also put a real link on the order number.
 
-**7. A search box when the menu is not enough**
+**Step 7. A search box when the menu is not enough**
 
 The menu serves people who know what they want to do. Someone who arrives with a number in hand wants to type it. When you have more than a dozen screens or thousands of records, put a single field in the header of every page:
 
@@ -418,7 +418,7 @@ The menu serves people who know what they want to do. Someone who arrives with a
 
 Search works alongside the menu and does not replace it. A person who does not know what something is called does not know what to type either.
 
-**8. On the phone**
+**Step 8. On the phone**
 
 The hamburger menu is the usual answer, and whatever goes inside it gets used less. In [Nielsen Norman Group's tests](https://www.nngroup.com/articles/hamburger-menus/), hiding the navigation made tasks slower on both desktop and mobile. Their recommendation for mobile is to show the links when there are four or fewer, and to hide some of them when there are more.
 

@@ -27,7 +27,7 @@ Luis Paz toma pedidos por teléfono, con la orden de compra del cliente sobre la
 
 Funciona si lo llenas tú, que sabes qué guarda cada campo. Luis va del papel a la pantalla y de la pantalla al papel, y en cada vuelta tiene que volver a ubicarse.
 
-**1. Pregunta menos**
+**Paso 1. Pregunta menos**
 
 Antes de mover un solo campo, recorre la lista y pregunta quién usa ese dato después y para qué. Con esa respuesta, cada campo termina en uno de estos sitios:
 
@@ -38,19 +38,19 @@ Antes de mover un solo campo, recorre la lista y pregunta quién usa ese dato de
 
 El error habitual es dejar un campo "por si acaso" y marcarlo opcional. Un campo opcional también se lee, y también hay que decidir si se llena.
 
-**2. Una columna, en el orden del papel**
+**Paso 2. Una columna, en el orden del papel**
 
 Pon los campos uno debajo del otro. En las pruebas de Baymard, los formularios de una columna tuvieron [menos campos saltados y menos errores](https://baymard.com/blog/avoid-multi-column-forms) que los de varias. La misma investigación da la excepción: dos o tres campos pueden compartir línea si forman un solo dato, como ciudad y código postal.
 
 El orden sale de la situación real. Si la persona copia de un papel, sigue el papel de arriba abajo. Si está hablando con un cliente, sigue la conversación: primero quién es, luego qué quiere, al final cuándo y cómo paga. Pídele a alguien que te deje ver cómo lo hace antes de decidirlo tú.
 
-**3. Cada campo con su etiqueta arriba**
+**Paso 3. Cada campo con su etiqueta arriba**
 
 El texto de ejemplo dentro de la caja (el \`placeholder\`) parece ahorrar espacio. El problema llega cuando alguien escribe, porque el texto desaparece. Luis quiere revisar lo que puso y ya no sabe qué era cada cosa.
 
 ![Dos versiones de los mismos tres campos. En la primera, los que ya tienen datos no dicen qué son. En la segunda, cada campo conserva su etiqueta encima.](figure/uiux-4-forms-label "Los mismos datos, con y sin etiqueta. Esquema conceptual.")
 
-La guía de formularios de la W3C lo dice sin rodeos: el \`placeholder\` [no reemplaza a la etiqueta](https://www.w3.org/WAI/tutorials/forms/instructions/). Además recuerda que los lectores de pantalla no lo tratan como tal.
+La guía de formularios del W3C lo dice sin rodeos: el \`placeholder\` [no reemplaza a la etiqueta](https://www.w3.org/WAI/tutorials/forms/instructions/). Además recuerda que los lectores de pantalla no lo tratan como tal.
 
 Hay cuatro datos más que la persona necesita antes de escribir, cuando todavía puede evitar el error:
 
@@ -59,7 +59,7 @@ Hay cuatro datos más que la persona necesita antes de escribir, cuando todavía
 - **Si puede saltarlo.** Escribe "(opcional)" en la etiqueta. Un asterisco obliga a buscar qué significa.
 - **Cuánto se espera que escriba.** El ancho lo sugiere. Una caja de siete dígitos tan ancha como la del correo hace dudar.
 
-**4. El control que deja ver las opciones**
+**Paso 4. El control que deja ver las opciones**
 
 Una lista desplegable ocupa poco y esconde todo. Para elegir entre tres formas de pago hay que abrirla, leer, elegir y comprobar que quedó bien. Con botones de opción se ve todo y basta un toque.
 
@@ -73,16 +73,16 @@ Todo lo anterior cabe en un componente. Así la etiqueta, la ayuda y el error qu
 
 \`\`\`blade
 {{-- resources/views/components/ui/field.blade.php --}}
-@props(['name', 'label', 'type' => 'text', 'value' => null, 'hint' => null, 'optional' => false])
+@props(['name', 'label', 'value' => '', 'hint' => null, 'optional' => false])
 
 @php($describedBy = trim(($hint ? "$name-hint " : '') . ($errors->has($name) ? "$name-error" : '')))
 
 <div class="mb-5">
     <label for="{{ $name }}" class="block font-medium">{{ $label }}{{ $optional ? ' (optional)' : '' }}</label>
-    <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" value="{{ old($name, $value) }}"
+    <input id="{{ $name }}" name="{{ $name }}" value="{{ old($name, $value) }}"
         @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
         @error($name) aria-invalid="true" @enderror
-        {{ $attributes->class(['rounded border px-3 py-2', $errors->has($name) ? 'border-danger' : 'border-border']) }}>
+        {{ $attributes->class(['rounded border px-3 py-2', $errors->has($name) ? 'border-danger' : 'border-border'])->merge(['type' => 'text']) }}>
     @if ($hint)
         <p id="{{ $name }}-hint" class="text-sm text-text-muted">{{ $hint }}</p>
     @endif
@@ -92,9 +92,11 @@ Todo lo anterior cabe en un componente. Así la etiqueta, la ayuda y el error qu
 </div>
 \`\`\`
 
-\`for\` une la etiqueta con la caja, así que tocar el texto lleva al campo. \`aria-describedby\` hace que un lector de pantalla lea la ayuda y el error después de la etiqueta. \`old()\` devuelve lo que la persona había escrito. Laravel [guarda esos datos en la sesión](https://laravel.com/docs/12.x/validation#repopulating-forms) cuando la validación falla, pero solo aparecen si los pides.
+Es el \`ui/field\` de la [lección 3 del curso de front](#blog/article/curso-front-3-laravel-partir-vistas), con la ayuda, \`optional\` y los atributos \`aria\` agregados. El ancho ya no va adentro, porque ahora lo decide cada campo.
 
-**5. Avisa a tiempo, ni antes ni tarde**
+\`for\` une la etiqueta con la caja, así que tocar el texto lleva al campo. \`aria-describedby\` hace que un lector de pantalla lea la ayuda y el error después de la etiqueta. \`old()\` devuelve lo que la persona había escrito. Laravel [guarda esos datos en la sesión](https://laravel.com/docs/13.x/validation#repopulating-forms) cuando la validación falla, pero solo aparecen si los pides.
+
+**Paso 5. Avisa a tiempo, ni antes ni tarde**
 
 Un mensaje rojo que dice "correo no válido" cuando la persona va por la segunda letra la regaña por no haber terminado. Nielsen Norman Group recomienda [esperar a que salga del campo](https://www.nngroup.com/articles/errors-forms-design-guidelines/). El sistema de diseño de GOV.UK es más estricto y pide [validar solo al enviar](https://design-system.service.gov.uk/patterns/validation/).
 
@@ -102,7 +104,7 @@ Empieza por validar al guardar. En Laravel es lo que ya tienes, y el servidor de
 
 ![Tres momentos: al llenar se revisa el formato cuando la persona sale del campo, al guardar se revisa todo en el servidor y al corregir el mensaje se va.](figure/uiux-4-forms-when "Cuándo se revisa cada cosa.")
 
-**6. El mensaje dice qué pasó y qué hacer**
+**Paso 6. El mensaje dice qué pasó y qué hacer**
 
 "Datos inválidos" obliga a adivinar. Un buen mensaje se escribe como una instrucción, va junto al campo y usa las mismas palabras que la etiqueta. Y lo que ya estaba bien sigue escrito.
 
@@ -156,7 +158,7 @@ Si el formulario no cabe en una pantalla, el error puede quedar fuera de la vist
 </form>
 \`\`\`
 
-Con \`autofocus\` y \`tabindex="-1"\`, el foco llega al resumen cuando la página vuelve con errores. \`novalidate\` apaga los avisos del navegador para que solo hablen los tuyos. El botón dice "Save order", que es lo que va a pasar. "Enviar" o "Aceptar" no contestan nada. Y un detalle que te va a morder en las líneas del pedido: un campo \`lines[0][quantity]\` tiene el error en \`lines.0.quantity\`, así que ahí el \`id\` hay que armarlo aparte.
+Con \`autofocus\` y \`tabindex="-1"\`, el foco llega al resumen cuando la página vuelve con errores. \`novalidate\` apaga los avisos del navegador para que solo hablen los tuyos. El botón dice "Save order", que es lo que va a pasar. "Enviar" o "Aceptar" no contestan nada. Y un detalle que te va a dar problemas en las líneas del pedido: un campo \`lines[0][quantity]\` tiene el error en \`lines.0.quantity\`, así que ahí el \`id\` hay que armarlo aparte.
 
 **La misma idea en Blazor**
 
@@ -183,7 +185,7 @@ Dos cosas que conviene saber de esta librería. Sin \`ShrinkLabel\`, la etiqueta
 
 Aquí la validación no borra lo escrito, porque vive en \`_form\`. Lo que sí lo borra es tu código, si cierra el diálogo o limpia el modelo antes de saber que se guardó.
 
-**7. Si es largo, por pasos**
+**Paso 7. Si es largo, por pasos**
 
 Primero vuelve al paso 1 y quita campos. Si después de eso siguen siendo muchos y tratan temas distintos, sepáralos: un tema por pantalla.
 
@@ -273,7 +275,7 @@ Luis Paz takes orders over the phone, with the customer's purchase order on his 
 
 It works when you fill it in, because you know what each field stores. Luis goes from the paper to the screen and back to the paper, and on every trip he has to find his place again.
 
-**1. Ask for less**
+**Step 1. Ask for less**
 
 Before you move a single field, go down the list and ask who uses that value later, and what for. The answer sends each field to one of these places:
 
@@ -284,13 +286,13 @@ Before you move a single field, go down the list and ask who uses that value lat
 
 The usual mistake is to keep a field "just in case" and mark it optional. An optional field still has to be read, and someone still has to decide whether to fill it in.
 
-**2. One column, in the order of the paper**
+**Step 2. One column, in the order of the paper**
 
 Put the fields one under another. In Baymard's testing, single-column forms had [fewer skipped fields and fewer errors](https://baymard.com/blog/avoid-multi-column-forms) than forms with several columns. The same research gives the exception: two or three fields can share a line when they make up one piece of data, such as city and postal code.
 
 The order comes from the real situation. If the person is copying from paper, follow the paper from top to bottom. If they are talking to a customer, follow the conversation: who it is, then what they want, and at the end when and how they pay. Ask someone to let you watch before you decide it yourself.
 
-**3. Every field with its label above**
+**Step 3. Every field with its label above**
 
 Sample text inside the box (the \`placeholder\`) looks like a way to save space. The trouble starts when someone types, because the text goes away. Luis wants to check what he entered and can no longer tell what each thing was.
 
@@ -305,7 +307,7 @@ There are four more things people need before they type, while they can still av
 - **Whether they can skip it.** Write "(optional)" in the label. An asterisk sends people looking for what it means.
 - **How much they are expected to type.** The width suggests it. A box for seven digits that is as wide as the email box raises doubts.
 
-**4. The control that shows the options**
+**Step 4. The control that shows the options**
 
 A drop-down list takes little room and hides everything. To pick one of three payment methods you have to open it, read, choose and check that it stuck. With radio buttons you see everything and one tap is enough.
 
@@ -319,16 +321,16 @@ Everything so far fits in one component. The label, the hint and the error stay 
 
 \`\`\`blade
 {{-- resources/views/components/ui/field.blade.php --}}
-@props(['name', 'label', 'type' => 'text', 'value' => null, 'hint' => null, 'optional' => false])
+@props(['name', 'label', 'value' => '', 'hint' => null, 'optional' => false])
 
 @php($describedBy = trim(($hint ? "$name-hint " : '') . ($errors->has($name) ? "$name-error" : '')))
 
 <div class="mb-5">
     <label for="{{ $name }}" class="block font-medium">{{ $label }}{{ $optional ? ' (optional)' : '' }}</label>
-    <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" value="{{ old($name, $value) }}"
+    <input id="{{ $name }}" name="{{ $name }}" value="{{ old($name, $value) }}"
         @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
         @error($name) aria-invalid="true" @enderror
-        {{ $attributes->class(['rounded border px-3 py-2', $errors->has($name) ? 'border-danger' : 'border-border']) }}>
+        {{ $attributes->class(['rounded border px-3 py-2', $errors->has($name) ? 'border-danger' : 'border-border'])->merge(['type' => 'text']) }}>
     @if ($hint)
         <p id="{{ $name }}-hint" class="text-sm text-text-muted">{{ $hint }}</p>
     @endif
@@ -338,9 +340,11 @@ Everything so far fits in one component. The label, the hint and the error stay 
 </div>
 \`\`\`
 
-\`for\` ties the label to the box, so tapping the text takes you to the field. \`aria-describedby\` makes a screen reader read the hint and the error after the label. \`old()\` gives back what the person had typed. Laravel [keeps that input in the session](https://laravel.com/docs/12.x/validation#repopulating-forms) when validation fails, but it only shows up if you ask for it.
+It is the \`ui/field\` from [lesson 3 of the front-end course](#blog/article/curso-front-3-laravel-partir-vistas), with the hint, \`optional\` and the \`aria\` attributes added. The width is no longer inside, because each field now decides its own.
 
-**5. Speak up at the right moment**
+\`for\` ties the label to the box, so tapping the text takes you to the field. \`aria-describedby\` makes a screen reader read the hint and the error after the label. \`old()\` gives back what the person had typed. Laravel [keeps that input in the session](https://laravel.com/docs/13.x/validation#repopulating-forms) when validation fails, but it only shows up if you ask for it.
+
+**Step 5. Speak up at the right moment**
 
 A red "invalid email" when someone is on the second letter tells them off for not having finished. Nielsen Norman Group recommends [waiting until they leave the field](https://www.nngroup.com/articles/errors-forms-design-guidelines/). The GOV.UK design system is stricter and asks you to [validate only on submit](https://design-system.service.gov.uk/patterns/validation/).
 
@@ -348,7 +352,7 @@ Start by validating on save. In Laravel that is what you already have, and the s
 
 ![Three moments: while filling in, the format is checked when the person leaves the field. On saving, everything is checked on the server. On fixing, the message goes away.](figure/uiux-4-forms-when "When each thing gets checked.")
 
-**6. The message says what happened and what to do**
+**Step 6. The message says what happened and what to do**
 
 "Invalid data" leaves people guessing. A good message is written as an instruction, sits next to the field and uses the same words as the label. And whatever was already right is still filled in.
 
@@ -429,7 +433,7 @@ Two things are worth knowing about this library. Without \`ShrinkLabel\`, the la
 
 Validation does not erase what was typed here, because it lives in \`_form\`. What does erase it is your own code, if it closes the dialog or resets the model before knowing that the save worked.
 
-**7. If it is long, use steps**
+**Step 7. If it is long, use steps**
 
 Go back to step 1 first and remove fields. If there are still many after that, and they deal with different subjects, split them: one subject per screen.
 

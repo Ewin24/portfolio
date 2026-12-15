@@ -57,7 +57,7 @@ Casi nadie lo escribe tan literal, pero el resultado suele parecerse: una column
 
 La segunda pantalla usa los mismos datos. Cambió la pregunta de la que partió: qué tiene que hacer hoy esta persona. El resto de la lección es el camino para llegar a ella.
 
-**1. Qué es la UI y qué es la UX**
+**Paso 1. Qué es la UI y qué es la UX**
 
 La UI, la interfaz de usuario, es lo que la persona ve y toca: los textos, los botones, la tabla. La UX, la experiencia de usuario, es todo lo que le pasa mientras intenta lograr algo, también lo que ocurre fuera de la pantalla. Nielsen Norman Group [la define](https://www.nngroup.com/articles/definition-user-experience/) como todos los aspectos de la relación de una persona con la empresa, sus servicios y sus productos, y trata la interfaz como una parte de eso.
 
@@ -67,7 +67,7 @@ Un ejemplo. El botón «Marcar como enviado» tiene buen tamaño, se lee y dice 
 
 Para encontrar ese papel hay que conocer la tarea. Por eso el curso empieza aquí, y los colores llegan en la lección 3.
 
-**2. Quién, para qué, cada cuánto y con qué en la mano**
+**Paso 2. Quién, para qué, cada cuánto y con qué en la mano**
 
 Antes de dibujar, contesta cuatro preguntas. Cada respuesta cambia algo de la pantalla:
 
@@ -89,7 +89,7 @@ Worst case: an order marked as shipped that is still on the shelf
 
 La última línea es fácil de olvidar: qué es lo peor que puede pasar si la persona se equivoca. La vas a usar en el paso 5. Y si no sabes llenar una línea, no la inventes. Escribe la duda, que en el paso 7 la resuelves.
 
-**3. Escribe la tarea en una frase**
+**Paso 3. Escribe la tarea en una frase**
 
 Junta las respuestas en una frase con el formato que usa [el manual de servicios de GOV.UK](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs), «necesito… para…»:
 
@@ -99,7 +99,7 @@ El error típico es meter la solución en la frase: «necesito un filtro por est
 
 Cuando te salgan dos frases que no tienen que ver entre sí, tienes dos pantallas. Facturar y despachar usan el mismo pedido, pero las hace gente distinta, en momentos distintos.
 
-**4. Parte la tarea en pasos y anota qué necesita cada uno**
+**Paso 4. Parte la tarea en pasos y anota qué necesita cada uno**
 
 Ahora escribe lo que la persona hace, en orden, incluidos los pasos que ocurren lejos de la pantalla. Esto tiene nombre, [análisis de tareas](https://www.nngroup.com/articles/task-analysis/), y en un equipo de diseño es un trabajo formal. Para una pantalla te basta con una lista de tres a seis pasos y, al lado de cada uno, los datos que pide.
 
@@ -124,7 +124,7 @@ public function index(): View
 
 El \`<=\` sale de la tarea. Si ayer quedó un pedido sin enviar, hoy tiene que ser el primero de la lista. Con \`=\` desaparecería, y nadie lo notaría hasta que llamara el cliente.
 
-**5. Decide qué va delante y qué se queda fuera**
+**Paso 5. Decide qué va delante y qué se queda fuera**
 
 Tienes los datos de cada paso y unas cuantas columnas que sobran. Pasa cada dato por estas preguntas, en orden:
 
@@ -138,7 +138,7 @@ Con las acciones hace falta una segunda pregunta: qué cuesta equivocarse. Agreg
 
 Fíjate en que la acción diaria y delicada no se esconde ni se llena de preguntas. Se pone junto a los datos que permiten acertar. Cuándo conviene pedir confirmación y cuándo ofrecer deshacer es tema de la [lección 6](#blog/article/curso-uiux-6-estados).
 
-**6. Ahora sí, dibuja**
+**Paso 6. Ahora sí, dibuja**
 
 Con la lista de datos en la mano, el dibujo es corto. Hazlo en papel, en cinco minutos, y en el orden de los pasos. Después escribe la vista:
 
@@ -166,7 +166,7 @@ Compárala con la primera. El título dice la tarea. El estado no aparece porque
 
 Hay pantallas que sí deben parecerse a la tabla: las de administración que usas tú o tu equipo, donde la tarea es justamente ver y corregir registros. Ahí una lista genérica ahorra trabajo y no confunde a nadie.
 
-**7. Averígualo sin un equipo de investigación**
+**Paso 7. Averígualo sin un equipo de investigación**
 
 Todo lo anterior depende de que la ficha diga la verdad. La forma más barata de comprobarlo es sentarte media hora al lado de una persona que haga ese trabajo y mirar:
 
@@ -275,7 +275,7 @@ Hardly anyone writes it that literally, but the result often looks like it: one 
 
 The second screen uses the same data. What changed is the question it started from, which is what this person has to do today. The rest of the lesson is how to get there.
 
-**1. What UI is and what UX is**
+**Step 1. What UI is and what UX is**
 
 UI, the user interface, is what a person sees and touches: the text, the buttons, the table. UX, the user experience, is everything that happens to them while they try to get something done, including what happens away from the screen. Nielsen Norman Group [defines it](https://www.nngroup.com/articles/definition-user-experience/) as all aspects of a person's interaction with the company, its services and its products, and treats the interface as one part of that.
 
@@ -285,7 +285,7 @@ Here is an example. The "Mark as shipped" button is a good size, it is readable 
 
 To find that piece of paper you have to know the task. That is why the course starts here, and colors wait until lesson 3.
 
-**2. Who, what for, how often and with what in hand**
+**Step 2. Who, what for, how often and with what in hand**
 
 Before you draw anything, answer four questions. Each answer changes something on the screen:
 
@@ -307,7 +307,7 @@ Worst case: an order marked as shipped that is still on the shelf
 
 The last line is easy to forget: the worst thing that can happen if the person gets it wrong. You will use it in step 5. And if you cannot fill in a line, do not make it up. Write down the doubt, and step 7 will help you settle it.
 
-**3. Write the task as one sentence**
+**Step 3. Write the task as one sentence**
 
 Put the answers together in one sentence, in the format used by [the GOV.UK service manual](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs), "I need to… so that…":
 
@@ -317,7 +317,7 @@ The usual mistake is to put the solution in the sentence: "I need a status filte
 
 When you end up with two sentences that have nothing to do with each other, you have two screens. Invoicing and dispatch use the same order, but different people do them at different times.
 
-**4. Split the task into steps and note what each one needs**
+**Step 4. Split the task into steps and note what each one needs**
 
 Now write down what the person does, in order, including the steps that happen away from the screen. This has a name, [task analysis](https://www.nngroup.com/articles/task-analysis/), and in a design team it is formal work. For one screen, a list of three to six steps is enough, with the data each one needs beside it.
 
@@ -342,7 +342,7 @@ public function index(): View
 
 The \`<=\` comes from the task. If an order was left behind yesterday, today it has to be first on the list. With \`=\` it would disappear, and nobody would notice until the customer called.
 
-**5. Decide what goes in front and what is left out**
+**Step 5. Decide what goes in front and what is left out**
 
 You have the data for each step, and a few columns left over. Take each piece of data through these questions, in order:
 
@@ -352,11 +352,11 @@ The basic rule is that whatever people use frequently is visible from the start.
 
 Actions need a second question, which is what a mistake costs. Adding a note and marking an order as shipped both happen every day, but a note can be corrected in a second. An order marked by mistake stays on the shelf and nobody goes looking for it.
 
-![Grid with two criteria, how often it is done and what a mistake costs. Export goes in a menu, adding a note goes in front, cancelling an order is set apart with a warning, and marking as shipped goes in front beside the data to check.](figure/uiux-1-task-front "Frequency and consequence decide where each action goes. Conceptual sketch.")
+![Grid with two criteria, how often it is done and what a mistake costs. Export goes in a menu, adding a note goes in front, canceling an order is set apart with a warning, and marking as shipped goes in front beside the data to check.](figure/uiux-1-task-front "Frequency and consequence decide where each action goes. Conceptual sketch.")
 
 Notice that the daily, delicate action is not hidden, and it is not wrapped in questions either. It sits beside the data that helps people get it right. When to ask for confirmation and when to offer an undo is covered in [lesson 6](#blog/article/curso-uiux-6-estados).
 
-**6. Now draw it**
+**Step 6. Now draw it**
 
 With the list of data in front of you, the drawing is short work. Do it on paper, in five minutes, in the order of the steps. Then write the view:
 
@@ -384,7 +384,7 @@ Compare it with the first one. The title names the task. The status is missing b
 
 Some screens should look like the table: the admin ones that you or your team use, where the task really is to look at records and correct them. A generic list saves work there and confuses nobody.
 
-**7. Find out without a research team**
+**Step 7. Find out without a research team**
 
 All of this depends on the card telling the truth. The cheapest way to check is to sit for half an hour beside someone who does that job, and watch:
 

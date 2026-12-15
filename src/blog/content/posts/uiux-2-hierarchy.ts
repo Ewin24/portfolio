@@ -53,7 +53,7 @@ Antes de tocar una clase, anota qué debe ver la persona primero, segundo y terc
 
 A ese orden se le llama jerarquía visual. Tienes tres herramientas para construirlo: tamaño, peso y posición. Aplícalas de una en una, porque si cambias las tres a la vez no sabrás cuál resolvió el problema.
 
-**1. Tamaño: lo primero es lo más grande**
+**Paso 1. Tamaño: lo primero es lo más grande**
 
 Lo grande se ve antes. Sube el número del pedido y deja lo demás como estaba.
 
@@ -61,7 +61,7 @@ Lo grande se ve antes. Sube el número del pedido y deja lo demás como estaba.
 
 El error que viene ahora es agrandar también el cliente, el estado y el total, porque todos importan. Con cuatro cosas grandes vuelves al principio. Nielsen Norman Group recomienda [no pasar de tres tamaños](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/): pequeño, mediano y grande. Empieza con uno grande por pantalla.
 
-**2. Peso: resalta el dato y baja la etiqueta**
+**Paso 2. Peso: resalta el dato y baja la etiqueta**
 
 El peso es cuánta tinta tiene algo: negrita contra normal, texto oscuro contra gris, botón relleno contra botón con borde. La negrita solo se nota si lo de al lado no la lleva.
 
@@ -69,15 +69,15 @@ La persona busca "Ana Ruiz". La palabra "Cliente" solo le dice qué está leyend
 
 ![Dos versiones del mismo pedido con el título ya grande. En la primera, etiquetas y datos van en negrita y los cuatro botones están rellenos. En la segunda, las etiquetas son grises y solo el botón Marcar como enviado está relleno.](figure/uiux-2-hierarchy-weight "Solo cambia el peso, en los datos y en los botones. Esquema conceptual.")
 
-**3. Una acción principal por pantalla**
+**Paso 3. Una acción principal por pantalla**
 
 Los botones siguen la misma regla. Uno relleno dice "esto es lo que viniste a hacer". Cuatro rellenos obligan a leer los cuatro. La guía del [sistema de diseño de GOV.UK](https://design-system.service.gov.uk/components/button/) lo explica así: más de una acción principal le quita fuerza a cada una y hace más difícil saber qué sigue.
 
 Deja relleno el botón de la tarea y pasa los otros a \`secondary\`. "Cancelar pedido" también va ahí, aunque sea delicado. El rojo se lo pones al botón del diálogo que pide confirmar, donde la persona ya está decidiendo.
 
-¿Y si dos acciones parecen igual de importantes? Mira el estado del pedido. Un borrador pide "Confirmar" y uno confirmado pide "Marcar como enviado". Casi siempre la acción principal cambia con el estado, y cada momento tiene una sola. Hay pantallas sin ninguna, como un reporte de solo lectura, y no necesitan que les inventes una.
+¿Y si dos acciones parecen igual de importantes? Mira el estado del pedido. Un borrador pide "Confirmar" y uno confirmado pide "Marcar como enviado". Casi siempre la acción principal cambia con el estado, y cada momento tiene una sola. Hay pantallas sin ninguna, como un reporte de solo lectura, y no necesitan que les inventes una. Y hay listas de trabajo, como la de envíos de la lección 1, donde la misma acción se repite en cada pedido. Ahí cada pedido es un bloque aparte, con su único botón relleno.
 
-**4. Posición: lo que decide va arriba**
+**Paso 4. Posición: lo que decide va arriba**
 
 En un idioma que se lee de izquierda a derecha, la vista suele empezar arriba a la izquierda. Ahí va lo que identifica la pantalla. El estado va pegado al número porque los dos se leen juntos, y la acción va en la misma franja, para que nadie tenga que desplazarse hasta encontrarla.
 
@@ -85,7 +85,7 @@ En un idioma que se lee de izquierda a derecha, la vista suele empezar arriba a 
 
 En un formulario cambia: la persona llena de arriba abajo y termina abajo, así que el botón va después del último campo.
 
-**5. Espacio: pocas medidas y siempre las mismas**
+**Paso 5. Espacio: pocas medidas y siempre las mismas**
 
 Si cada margen se decide a ojo, terminas con 13, 15 y 18 píxeles en la misma pantalla. Nadie sabría decir qué está mal, pero se ve desordenado. Elige una escala corta y no uses nada que esté fuera de ella. Cuatro pasos alcanzan para empezar:
 
@@ -118,7 +118,9 @@ Con las cuatro decisiones, la pantalla queda así:
 </dl>
 \`\`\`
 
-**6. Agrupa con espacio antes que con cajas**
+Para acortar el código faltan la fecha de creación y los otros tres botones. Van al final: la fecha junto a las notas, y los botones en \`secondary\`.
+
+**Paso 6. Agrupa con espacio antes que con cajas**
 
 Cuando algo se ve revuelto, el impulso es ponerle un borde a cada grupo. Cada borde es otra línea que el ojo tiene que procesar. Prueba primero quitando las cajas y separando más los grupos.
 
@@ -128,11 +130,11 @@ Un borde agrupa con mucha fuerza, incluso más que la cercanía. Por eso [convie
 
 ![Tres preguntas en orden. Si basta con separar más, solo espacio. Si son filas parecidas y juntas, una línea fina. Si el bloque se abre, se mueve o se elige entero, una caja. Si nada aplica, se revisa el grupo.](figure/uiux-2-hierarchy-decision "Qué usar para separar dos cosas, de menos a más.")
 
-**7. Alinea todo a pocos bordes**
+**Paso 7. Alinea todo a pocos bordes**
 
 Traza con la mente una línea vertical en cada punto donde empieza un texto. En una pantalla ordenada salen dos o tres. Si salen siete, el ojo salta en cada renglón. Haz que título, tabla y notas arranquen en la misma línea, y que los importes terminen en la misma línea a la derecha. El centrado déjalo para mensajes cortos y solos, como una lista vacía. En una columna de datos, cada renglón centrado empieza en un sitio distinto.
 
-**8. Densidad: cuánto cabe para quien la usa todo el día**
+**Paso 8. Densidad: cuánto cabe para quien la usa todo el día**
 
 Quien entra una vez al mes agradece el aire. Quien compara pedidos toda la jornada prefiere ver más filas sin desplazarse. Para esa persona baja el relleno de las filas y deja igual el tamaño del texto y la separación entre grupos.
 
@@ -149,11 +151,11 @@ En MudBlazor es un parámetro, \`Dense\`. En la versión 8 el relleno vertical d
     <MudTable Items="Order.Lines" Dense="true" Elevation="0">
         <HeaderContent>
             <MudTh>Product</MudTh>
-            <MudTh Class="text-right">Quantity</MudTh>
+            <MudTh Style="text-align: right">Quantity</MudTh>
         </HeaderContent>
         <RowTemplate>
             <MudTd>@context.ProductName</MudTd>
-            <MudTd Class="text-right">@context.Quantity</MudTd>
+            <MudTd Style="text-align: right">@context.Quantity</MudTd>
         </RowTemplate>
     </MudTable>
 </MudStack>
@@ -161,7 +163,7 @@ En MudBlazor es un parámetro, \`Dense\`. En la versión 8 el relleno vertical d
 
 El límite está en lo que se pulsa. WCAG 2.2 pide, en el nivel AA, que cada objetivo mida [al menos 24 por 24 píxeles](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) o tenga suficiente espacio alrededor. Si tu tabla compacta lleva iconos de acción en cada fila, revisa eso primero.
 
-**9. La prueba de entrecerrar los ojos**
+**Paso 9. La prueba de entrecerrar los ojos**
 
 Aléjate de la pantalla y entrecierra los ojos hasta que no puedas leer. Lo que todavía distingues es tu jerarquía real. En el pedido deberías ver una mancha grande arriba a la izquierda, un botón oscuro a la derecha y un bloque de líneas debajo. Compáralo con la lista que escribiste al principio. Si lo primero que resalta es el logo o un aviso viejo, baja su peso antes de subir el de lo demás.
 
@@ -254,7 +256,7 @@ Before you touch a class, note what the person should see first, second and thir
 
 That order is called visual hierarchy. You have three tools to build it: size, weight and position. Apply them one at a time, because if you change all three at once you will not know which one fixed the problem.
 
-**1. Size: the first thing is the biggest**
+**Step 1. Size: the first thing is the biggest**
 
 Big things get seen sooner. Make the order number bigger and leave the rest alone.
 
@@ -262,7 +264,7 @@ Big things get seen sooner. Make the order number bigger and leave the rest alon
 
 The mistake waiting for you here is to enlarge the customer, the status and the total too, because they all matter. With four big things you are back where you started. Nielsen Norman Group recommends [no more than three sizes](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/): small, medium and large. Start with one large element per screen.
 
-**2. Weight: bring up the value, tone down the label**
+**Step 2. Weight: bring up the value, tone down the label**
 
 Weight is how much ink something has: bold against regular, dark text against gray, a filled button against an outlined one. Bold only shows when the thing next to it is not bold.
 
@@ -270,15 +272,15 @@ The person is looking for "Ana Ruiz". The word "Customer" only says what they ar
 
 ![Two versions of the same order with the title already large. In the first, labels and values are bold and all four buttons are filled. In the second, the labels are gray and only the Mark as shipped button is filled.](figure/uiux-2-hierarchy-weight "Only the weight changes, in the data and in the buttons. Conceptual sketch.")
 
-**3. One main action per screen**
+**Step 3. One main action per screen**
 
 Buttons follow the same rule. One filled button says "this is what you came to do". Four filled buttons force people to read all four. The [GOV.UK Design System](https://design-system.service.gov.uk/components/button/) puts it this way: having more than one main action reduces the impact of each and makes it harder to know what to do next.
 
 Keep the button for the task filled and turn the others into \`secondary\`. "Cancel order" goes there too, even though it is a delicate action. Save the red for the button in the dialog that asks for confirmation, where the person is already deciding.
 
-What if two actions look equally important? Check the status of the order. A draft asks for "Confirm" and a confirmed order asks for "Mark as shipped". The main action almost always changes with the status, and each moment has only one. Some screens have none, such as a read-only report, and you do not need to invent one for them.
+What if two actions look equally important? Check the status of the order. A draft asks for "Confirm" and a confirmed order asks for "Mark as shipped". The main action almost always changes with the status, and each moment has only one. Some screens have none, such as a read-only report, and you do not need to invent one for them. And there are work lists, such as the shipping one in lesson 1, where the same action repeats for every order. There, each order is a separate block with its only filled button.
 
-**4. Position: what decides goes at the top**
+**Step 4. Position: what decides goes at the top**
 
 In a language that reads left to right, the eye tends to start at the top left. That is the place for whatever identifies the screen. The status sits right by the number because the two are read together, and the action goes in the same strip, so nobody has to scroll to find it.
 
@@ -286,7 +288,7 @@ In a language that reads left to right, the eye tends to start at the top left. 
 
 Forms are different: people fill them in from top to bottom and finish at the bottom, so the button goes after the last field.
 
-**5. Space: a few measures, always the same ones**
+**Step 5. Space: a few measures, always the same ones**
 
 When every margin is decided by eye, you end up with 13, 15 and 18 pixels on the same screen. Nobody could tell you what is wrong, but it looks untidy. Pick a short scale and use nothing outside it. Four steps are enough to start:
 
@@ -319,7 +321,9 @@ With the four decisions made, the screen looks like this:
 </dl>
 \`\`\`
 
-**6. Group with space before you group with boxes**
+To keep the code short, the creation date and the other three buttons are missing. They go at the end: the date beside the notes, and the buttons as \`secondary\`.
+
+**Step 6. Group with space before you group with boxes**
 
 When something looks jumbled, the impulse is to put a border around every group. Each border is one more line for the eye to process. Try removing the boxes first and moving the groups further apart.
 
@@ -329,11 +333,11 @@ A border groups very strongly, even more than closeness does. That is a reason t
 
 ![Three questions in order. If moving things apart is enough, only space. If they are similar rows close together, a thin line. If the block opens, moves or is selected as a whole, a box. If none applies, the group is reviewed.](figure/uiux-2-hierarchy-decision "What to use to separate two things, from least to most.")
 
-**7. Align everything to a few edges**
+**Step 7. Align everything to a few edges**
 
 In your mind, draw a vertical line at every point where a piece of text starts. A tidy screen gives you two or three. If you get seven, the eye jumps on every row. Make the title, the table and the notes start on the same line, and make the amounts end on the same line on the right. Keep centering for short messages that stand alone, like an empty list. In a column of data, each centered row starts in a different place.
 
-**8. Density: how much fits for someone who uses it all day**
+**Step 8. Density: how much fits for someone who uses it all day**
 
 Someone who comes in once a month appreciates the room. Someone who compares orders all day would rather see more rows without scrolling. For that person, reduce the padding of the rows and leave the text size and the gap between groups as they are.
 
@@ -350,11 +354,11 @@ In MudBlazor it is one parameter, \`Dense\`. In version 8 the vertical padding o
     <MudTable Items="Order.Lines" Dense="true" Elevation="0">
         <HeaderContent>
             <MudTh>Product</MudTh>
-            <MudTh Class="text-right">Quantity</MudTh>
+            <MudTh Style="text-align: right">Quantity</MudTh>
         </HeaderContent>
         <RowTemplate>
             <MudTd>@context.ProductName</MudTd>
-            <MudTd Class="text-right">@context.Quantity</MudTd>
+            <MudTd Style="text-align: right">@context.Quantity</MudTd>
         </RowTemplate>
     </MudTable>
 </MudStack>
@@ -362,7 +366,7 @@ In MudBlazor it is one parameter, \`Dense\`. In version 8 the vertical padding o
 
 The limit is in what people click. At level AA, WCAG 2.2 asks for every target to measure [at least 24 by 24 pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) or to have enough space around it. If your compact table has action icons on each row, check those first.
 
-**9. The squint test**
+**Step 9. The squint test**
 
 Step back from the screen and squint until you can no longer read. Whatever you can still make out is your real hierarchy. On the order you should see one large shape at the top left, a dark button on the right and a block of lines below. Compare that with the list you wrote at the start. If the first thing that stands out is the logo or an old notice, reduce its weight before you raise anything else's.
 

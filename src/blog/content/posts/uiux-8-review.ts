@@ -41,7 +41,7 @@ Esta barra de acciones de un pedido se ve bien y funciona al hacer clic:
 
 Ahora suelta el ratón y pulsa Tab. Los dos iconos no reciben el foco, porque un \`div\` no es un control. Nadie puede editar ni cancelar el pedido con el teclado. El buscador sí lo recibe, pero el estilo borró el borde que lo indicaba. Y quien usa un lector de pantalla no se entera de que hay un lápiz y una equis.
 
-**1. Recorre la pantalla solo con el teclado**
+**Paso 1. Recorre la pantalla solo con el teclado**
 
 No necesitas instalar nada. Aparta el ratón y haz la tarea principal de la pantalla con estas teclas:
 
@@ -52,13 +52,13 @@ No necesitas instalar nada. Aparta el ratón y haz la tarea principal de la pant
 
 Mientras avanzas, mira si llegas a todo lo que se puede pulsar, si en cada momento sabes dónde estás y si el orden sigue el de lectura.
 
-![La misma barra de botones dos veces. En la primera ningún botón se distingue de los demás. En la segunda el botón Guardar tiene un anillo alrededor.](figure/uiux-8-review-focus "El foco está en Guardar en las dos pantallas. Solo en una se nota.")
+![La misma barra de botones dos veces. En la primera nada indica dónde está el foco. En la segunda el botón Imprimir tiene un anillo alrededor.](figure/uiux-8-review-focus "El foco está en Imprimir en las dos pantallas. Solo en una se nota.")
 
 El anillo lo dibuja el navegador sin que hagas nada. Desaparece cuando alguien escribe \`outline: none\` porque no le gustó al hacer clic. Para darle otro aspecto, usa \`:focus-visible\`, que en un botón aparece al llegar con el teclado y no al hacer clic. Las pautas de accesibilidad WCAG piden que el foco [se vea](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) y que un encabezado fijo [no lo tape por completo](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html), las dos en nivel AA.
 
 El orden sale del HTML. Si el foco salta de un lado a otro, mueve las etiquetas en el archivo. No lo arregles con \`tabindex\` mayores que cero: cada control nuevo te obligaría a renumerar los demás.
 
-**2. Un enlace lleva a otro lugar, un botón hace algo aquí**
+**Paso 2. Un enlace lleva a otro lugar, un botón hace algo aquí**
 
 Con esa frase eliges casi siempre bien. Editar abre otra página, así que es un enlace. Cancelar abre una pregunta aquí mismo, así que es un botón. Con las etiquetas correctas, el teclado, el foco y el lector de pantalla funcionan sin escribir JavaScript:
 
@@ -76,7 +76,7 @@ Con esa frase eliges casi siempre bien. Editar abre otra página, así que es un
 </div>
 \`\`\`
 
-**3. Cada control tiene un nombre**
+**Paso 3. Cada control tiene un nombre**
 
 Un lector de pantalla anuncia cada control con su nombre y su tipo. Si el botón solo tiene un dibujo, queda el tipo y nada más.
 
@@ -84,9 +84,9 @@ Un lector de pantalla anuncia cada control con su nombre y su tipo. Si el botón
 
 Empieza por el texto visible, que sirve a todos: un botón que dice "Editar" no necesita nada más. Deja el icono solo para cuando de verdad no cabe, y entonces ponle \`aria-label\`. En una tabla incluye el número de pedido, porque veinte botones llamados "Editar" no se distinguen al oírlos.
 
-Los campos toman el nombre de su \`label\`. El texto de ejemplo dentro del campo no lo reemplaza: se borra al escribir, y la [guía de nombres del W3C](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/) lo trata como último recurso. Las imágenes lo toman de \`alt\`. Si la imagen es un adorno o repite el texto de al lado, déjalo vacío, \`alt=""\`, para que el lector la salte.
+Los campos toman el nombre de su \`label\`. Como viste en la lección 4, el texto de ejemplo no lo reemplaza: se borra al escribir, y la [guía de nombres del W3C](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/) lo trata como último recurso. Las imágenes lo toman de \`alt\`. Si la imagen es un adorno o repite el texto de al lado, déjalo vacío, \`alt=""\`, para que el lector la salte.
 
-**4. Los títulos y las zonas son el mapa**
+**Paso 4. Los títulos y las zonas son el mapa**
 
 Tú recorres la pantalla con los ojos y saltas a lo que buscas. Quien la oye también salta, pero de título en título o de zona en zona. Para eso tienen que existir en el HTML.
 
@@ -94,7 +94,7 @@ Tú recorres la pantalla con los ojos y saltas a lo que buscas. Quien la oye tam
 
 Las zonas salen de \`header\`, \`nav\` y \`main\`. Los títulos van de \`h1\` a \`h2\` y \`h3\` según lo que contiene a qué, aunque el tamaño de letra te tiente a elegir otro. Si necesitas un \`h2\` pequeño, hazlo pequeño con CSS.
 
-**5. El foco entra al diálogo y vuelve**
+**Paso 5. El foco entra al diálogo y vuelve**
 
 Un diálogo se abre encima de la página. Si el foco se queda atrás, la persona sigue pulsando Tab por botones que no ve. Y si al cerrar el foco se pierde, vuelve a empezar desde arriba. El [patrón de diálogo del W3C](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) describe el recorrido completo:
 
@@ -122,7 +122,7 @@ El elemento \`dialog\` del navegador ya hace casi todo. Al abrirlo con \`showMod
 
 El primer botón cierra sin enviar, gracias a \`formmethod="dialog"\`. Lleva \`autofocus\` porque el mismo patrón aconseja empezar en la opción menos destructiva cuando la acción no se puede deshacer. En Laravel agrega \`@csrf\` al formulario. En Blazor, \`MudDialog\` ya encierra el foco y lo devuelve. Aun así, pruébalo con el teclado.
 
-**6. Tamaño y movimiento**
+**Paso 6. Tamaño y movimiento**
 
 El criterio [2.5.8 de WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), nivel AA, pide que lo que se pulsa mida al menos 24 por 24 píxeles CSS. Hay excepciones, por ejemplo los enlaces dentro de una frase o los controles pequeños con suficiente espacio alrededor. Toma 24 como el piso y haz más grandes los botones que se usan mucho.
 
@@ -149,13 +149,13 @@ html { scroll-padding-top: 5rem; }
 }
 \`\`\`
 
-**7. Tres revisiones que encuentran cosas distintas**
+**Paso 7. Tres revisiones que encuentran cosas distintas**
 
 Una herramienta automática como axe o Lighthouse se ejecuta en segundos. Pásala primero, porque lo que encuentra se arregla rápido. El equipo de accesibilidad del gobierno británico hizo una página con 143 barreras a propósito y le pasó diez herramientas. [La mejor encontró el 41 %, contando lo que pedía revisar a mano, y un 29 % no lo vio ninguna](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/). La prueba es de 2017 y las herramientas han cambiado, pero el límite sigue: una máquina sabe si un botón tiene nombre, y no sabe si ese nombre se entiende.
 
 ![Tabla con tres revisiones. La herramienta encuentra nombres que faltan y contraste bajo. Tú, con la lista, encuentras el orden, los estados y el foco. Una persona encuentra lo que no se entiende.](figure/uiux-8-review-kinds "Qué encuentra cada revisión y qué se le escapa.")
 
-**La revisión a solas, en orden.** Va de lo más caro de cambiar a lo más barato. Si falla el primer punto, arréglalo antes de seguir.
+**La revisión a solas, en orden.** Va de lo más caro de cambiar a lo más barato. Si falla uno de los primeros, lo que anotes después puede cambiar cuando lo arregles.
 
 1. **Tarea.** Di en una frase quién llega y a qué. Haz esa tarea y cuenta los pasos. [Lección 1](#blog/article/curso-uiux-1-tarea).
 2. **Jerarquía.** Aléjate un metro de la pantalla. Lo que más se nota tiene que ser lo más importante. [Lección 2](#blog/article/curso-uiux-2-jerarquia).
@@ -175,7 +175,7 @@ Una herramienta automática como axe o Lighthouse se ejecuta en segundos. Pásal
 
 Una persona no lo encuentra todo. En los proyectos que midió Nielsen, la primera mostraba en promedio [cerca de un tercio](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) de los problemas. Es mucho para cinco minutos, y ya conté [lo que me pasó a mí](#blog/article/once-rondas-de-revision-no-son-un-usuario).
 
-**8. Elige qué arreglas primero**
+**Paso 8. Elige qué arreglas primero**
 
 Vas a salir con más problemas que tiempo. Haz dos preguntas sobre cada uno: si impide terminar la tarea y a cuántas personas les pasa.
 
@@ -197,7 +197,7 @@ Con una sola persona no puedes medir la frecuencia, pero sí estimarla: fíjate 
 
 **Ejercicio**
 
-Este es un producto de la lista. Encuentra los seis problemas y corrígelos. Después ordena con la cuadrícula estas tres notas imaginarias de una sesión: no llegó a Desactivar con el teclado, leyó dos veces el título, no supo que el producto estaba agotado. Toma unos quince minutos.
+Este es un producto de la lista. Encuentra los seis problemas y corrígelos. Después ordena con la cuadrícula estas tres notas imaginarias de una sesión: no llegó a Desactivar con el teclado, leyó dos veces el título, no supo que el producto estaba agotado. Te tomará unos quince minutos.
 
 \`\`\`html
 <h1>Products</h1>
@@ -263,24 +263,24 @@ This action bar for an order looks fine and works when you click:
 
 Now let go of the mouse and press Tab. The two icons never get focus, because a \`div\` is not a control. Nobody can edit or cancel the order with the keyboard. The search box does get focus, but the style removed the outline that showed it. And people who use a screen reader never find out there is a pencil and a cross.
 
-**1. Go through the screen with the keyboard only**
+**Step 1. Go through the screen with the keyboard only**
 
 There is nothing to install. Put the mouse aside and do the main task of the screen with these keys:
 
 - **Tab** and **Shift + Tab** to move forward and back.
 - **Enter** to follow a link, **Enter** or **Space** to press a button.
-- **Arrow keys** to move inside a dropdown or a group of options.
+- **Arrow keys** to move inside a drop-down list or a group of options.
 - **Esc** to close whatever opened on top.
 
 As you go, check whether you can reach everything that can be pressed, whether you always know where you are and whether the order follows the reading order.
 
-![The same row of buttons twice. In the first one no button looks different from the others. In the second one the Save button has a ring around it.](figure/uiux-8-review-focus "Focus is on Save in both screens. Only one of them shows it.")
+![The same row of buttons twice. In the first one nothing shows where focus is. In the second one the Print button has a ring around it.](figure/uiux-8-review-focus "Focus is on Print in both screens. Only one of them shows it.")
 
 The browser draws that ring without any work from you. It goes away when someone writes \`outline: none\` because they disliked it on click. To give it another look, use \`:focus-visible\`, which on a button shows up when you arrive with the keyboard and not when you click. The WCAG accessibility guidelines ask for focus to [be visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) and for a sticky header [not to hide it completely](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html), both at level AA.
 
 The order comes from the HTML. If focus jumps around, move the tags in the file. Do not fix it with \`tabindex\` values above zero: every new control would force you to renumber the rest.
 
-**2. A link goes somewhere else, a button does something here**
+**Step 2. A link goes somewhere else, a button does something here**
 
 That sentence picks the right one almost every time. Edit opens another page, so it is a link. Cancel opens a question right here, so it is a button. With the right tags, the keyboard, the focus and the screen reader work without writing any JavaScript:
 
@@ -298,7 +298,7 @@ That sentence picks the right one almost every time. Edit opens another page, so
 </div>
 \`\`\`
 
-**3. Every control has a name**
+**Step 3. Every control has a name**
 
 A screen reader announces each control with its name and its type. If the button only has a drawing, all that is left is the type.
 
@@ -306,9 +306,9 @@ A screen reader announces each control with its name and its type. If the button
 
 Start with visible text, which works for everyone: a button that says "Edit" needs nothing else. Keep the lone icon for when the text truly does not fit, and then give it an \`aria-label\`. In a table, include the order number, because twenty buttons called "Edit" cannot be told apart by ear.
 
-Fields take their name from their \`label\`. The sample text inside the field does not replace it: it disappears as you type, and the [W3C naming guide](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/) treats it as a last resort. Images take theirs from \`alt\`. If the image is decoration or repeats the text beside it, leave it empty, \`alt=""\`, so the screen reader skips it.
+Fields take their name from their \`label\`. As you saw in lesson 4, sample text does not replace it: it disappears as you type, and the [W3C naming guide](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/) treats it as a last resort. Images take theirs from \`alt\`. If the image is decoration or repeats the text beside it, leave it empty, \`alt=""\`, so the screen reader skips it.
 
-**4. Headings and regions are the map**
+**Step 4. Headings and regions are the map**
 
 You scan the screen with your eyes and jump to what you want. People who listen to it jump too, but from heading to heading or from region to region. For that, both have to exist in the HTML.
 
@@ -316,7 +316,7 @@ You scan the screen with your eyes and jump to what you want. People who listen 
 
 The regions come from \`header\`, \`nav\` and \`main\`. Headings go from \`h1\` to \`h2\` and \`h3\` according to what contains what, even when the font size tempts you to pick another one. If you need a small \`h2\`, make it small with CSS.
 
-**5. Focus goes into the dialog and comes back**
+**Step 5. Focus goes into the dialog and comes back**
 
 A dialog opens on top of the page. If focus stays behind, the person keeps pressing Tab through buttons they cannot see. And if focus is lost when it closes, they start again from the top. The [W3C dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) describes the whole trip:
 
@@ -344,7 +344,7 @@ The browser's own \`dialog\` element does almost all of it. When you open it wit
 
 The first button closes without sending, thanks to \`formmethod="dialog"\`. It has \`autofocus\` because the same pattern advises starting on the least destructive option when the action cannot be undone. In Laravel, add \`@csrf\` to the form. In Blazor, \`MudDialog\` already keeps focus inside and gives it back. Test it with the keyboard anyway.
 
-**6. Size and motion**
+**Step 6. Size and motion**
 
 Criterion [2.5.8 of WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), level AA, asks for anything you press to measure at least 24 by 24 CSS pixels. There are exceptions, such as links inside a sentence or small controls with enough space around. Take 24 as the floor and make the buttons people use a lot bigger.
 
@@ -371,17 +371,17 @@ html { scroll-padding-top: 5rem; }
 }
 \`\`\`
 
-**7. Three reviews that find different things**
+**Step 7. Three reviews that find different things**
 
 An automatic tool such as axe or Lighthouse runs in seconds. Run it first, because what it finds is quick to fix. The British government's accessibility team built a page with 143 barriers on purpose and ran ten tools on it. [The best one found 41%, counting what it asked people to check by hand, and no tool saw 29% of them](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/). The test is from 2017 and the tools have changed, but the limit remains: a machine knows whether a button has a name, and does not know whether the name makes sense.
 
 ![A table with three reviews. The tool finds missing names and low contrast. You, with the checklist, find the order, the states and the focus. A person finds what does not make sense.](figure/uiux-8-review-kinds "What each review finds and what it misses.")
 
-**The review on your own, in order.** It goes from the most expensive to change to the cheapest. If the first point fails, fix it before you go on.
+**The review on your own, in order.** It goes from the most expensive to change to the cheapest. If one of the first points fails, what you note after it may change once you fix it.
 
 1. **Task.** Say in one sentence who comes here and what for. Do that task and count the steps. [Lesson 1](#blog/article/curso-uiux-1-tarea).
-2. **Hierarchy.** Step back a metre from the screen. What stands out most has to be what matters most. [Lesson 2](#blog/article/curso-uiux-2-jerarquia).
-3. **Type and color.** Turn it to greyscale. It has to make the same sense. [Lesson 3](#blog/article/curso-uiux-3-letra-color).
+2. **Hierarchy.** Step back about three feet from the screen. What stands out most has to be what matters most. [Lesson 2](#blog/article/curso-uiux-2-jerarquia).
+3. **Type and color.** Turn it to grayscale. It has to make the same sense. [Lesson 3](#blog/article/curso-uiux-3-letra-color).
 4. **Forms.** Send them wrong on purpose. The error shows up beside the field and nothing is wiped. [Lesson 4](#blog/article/curso-uiux-4-formularios).
 5. **Tables.** Look for one specific value with many rows loaded. [Lesson 5](#blog/article/curso-uiux-5-tablas).
 6. **States.** Force the slow load, the error and the empty state. [Lesson 6](#blog/article/curso-uiux-6-estados).
@@ -397,7 +397,7 @@ An automatic tool such as axe or Lighthouse runs in seconds. Run it first, becau
 
 One person does not find everything. In the projects Nielsen measured, the first one showed on average [about a third](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) of the problems. That is a lot for five minutes, and I wrote about [what happened to me](#blog/article/once-rondas-de-revision-no-son-un-usuario).
 
-**8. Choose what to fix first**
+**Step 8. Choose what to fix first**
 
 You will come out with more problems than time. Ask two questions about each one: does it stop people from finishing the task, and how many people does it happen to.
 
@@ -409,7 +409,7 @@ With a single person you cannot measure frequency, but you can estimate it: chec
 
 | What to do | What not to do |
 |---|---|
-| Use \`button\` and \`a\` for what people press | Put a click on a \`div\` |
+| Use \`button\` and \`a\` for what people press | Put a click handler on a \`div\` |
 | Change how focus looks with \`:focus-visible\` | Remove it with \`outline: none\` |
 | Write a visible name, or \`aria-label\` if there is only an icon | Trust that the drawing is understood |
 | Pick the heading level by what it contains | Pick it by font size |
@@ -419,7 +419,7 @@ With a single person you cannot measure frequency, but you can estimate it: chec
 
 **Exercise**
 
-This is one product in the list. Find the six problems and fix them. Then use the grid to put these three imaginary notes from a session in order: could not reach Deactivate with the keyboard, read the title twice, did not realise the product was out of stock. It takes about fifteen minutes.
+This is one product in the list. Find the six problems and fix them. Then use the grid to put these three imaginary notes from a session in order: could not reach Deactivate with the keyboard, read the title twice, did not realize the product was out of stock. It takes about fifteen minutes.
 
 \`\`\`html
 <h1>Products</h1>
@@ -444,7 +444,7 @@ This is one product in the list. Find the six problems and fix them. Then use th
 5. The x is a link with no destination, so it never gets focus. Deactivating does something here: it is a \`button\` with the text "Deactivate".
 6. The style removes the focus from the field. Delete that rule.
 
-Of the three notes, the first to fix is not realising it was out of stock: everyone sees that part, and it can end in an order that never ships. Next is the button the keyboard cannot reach, which stops fewer people from finishing. Reading the title twice just gets written down.
+Of the three notes, the first to fix is not realizing it was out of stock: everyone sees that part, and it can end in an order that never ships. Next is the button the keyboard cannot reach, which stops fewer people from finishing. Reading the title twice just gets written down.
 
 **Review**
 

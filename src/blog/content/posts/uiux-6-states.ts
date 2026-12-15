@@ -27,7 +27,7 @@ Esa persona no puede saber qué está pasando. Quizá los pedidos todavía viene
 
 Lo que suele hacer es recargar la página. Si el filtro sigue en la dirección, vuelve a ver lo mismo y cree que se perdieron los pedidos.
 
-**1. Escribe los cinco estados antes de dibujar el bueno**
+**Paso 1. Escribe los cinco estados antes de dibujar el bueno**
 
 Toda pantalla que pide datos tiene cinco estados: cargando, error, vacío, parcial y con datos. Antes de maquetar, escribe una frase para cada uno. Si no sabes qué decir en alguno, todavía falta una decisión, y es mejor descubrirlo ahora que cuando llegue el primer error.
 
@@ -37,7 +37,7 @@ El orden en que los preguntas importa. Si miras primero si hay filas, una lista 
 
 El parcial es el que más se olvida. Aparece cuando la lista llegó y el total del mes no, o cuando confirmas cinco pedidos juntos y dos no se pueden confirmar. La regla es mostrar lo que sí llegó y decir qué falta en el lugar donde falta. Borrar toda la pantalla porque falló un total castiga a quien solo quería la lista.
 
-**2. El vacío dice por qué está vacío**
+**Paso 2. El vacío dice por qué está vacío**
 
 Hay tres vacíos, y cada uno pide su propio texto:
 
@@ -74,7 +74,7 @@ La pieza no sabe de pedidos ni de filtros. La página sí, y es la que elige el 
 
 \`\`\`blade
 {{-- resources/views/orders/index.blade.php, below the filters --}}
-@if ($orders->isEmpty() && request()->anyFilled(['status', 'customer']))
+@if ($orders->isEmpty() && request()->anyFilled(['status', 'q']))
     <x-ui.empty-state title="No orders match these filters">
         Try another status or another customer.
         <x-slot:action>
@@ -93,7 +93,7 @@ La pieza no sabe de pedidos ni de filtros. La página sí, y es la que elige el 
 
 La condición usa \`anyFilled\` porque un formulario de filtros envía todos sus campos, también los que quedaron en blanco. Preguntar solo si el parámetro existe daría por filtrada una lista que nadie filtró. Los filtros quedan fuera de la condición: tienen que seguir a la vista justo cuando no hay resultados.
 
-**3. La carga se elige por lo que suele tardar**
+**Paso 3. La carga se elige por lo que suele tardar**
 
 Un indicador que aparece y desaparece en un parpadeo distrae sin informar. Uno que gira durante medio minuto sin decir cuánto falta hace pensar que se colgó. Por eso conviene medir primero cuánto tarda la pantalla con datos reales, y elegir después.
 
@@ -105,7 +105,7 @@ Un esqueleto son bloques grises con la forma de lo que viene. Sirve si ocupa el 
 
 Esto vale para la primera carga. Cuando alguien cambia un filtro y ya hay filas en pantalla, déjalas donde están y pon el indicador junto al filtro. Cambiar una tabla llena por bloques grises le quita a la persona lo que estaba leyendo.
 
-**4. El error conserva el trabajo y ofrece una salida**
+**Paso 4. El error conserva el trabajo y ofrece una salida**
 
 Un buen error responde tres cosas: qué no se pudo hacer, qué pasó con lo que la persona tenía escrito y qué puede hacer ahora. El detalle de la excepción va al registro, donde lo lees tú.
 
@@ -114,7 +114,7 @@ Un buen error responde tres cosas: qué no se pudo hacer, qué pasó con lo que 
 En Blazor, los estados quedan escritos en el marcado, en el mismo orden de la primera figura:
 
 \`\`\`razor
-@* Pages/Orders/OrdersPage.razor, below <OrderFilters> *@
+@* Components/Pages/Orders/OrdersPage.razor, below <OrderFilters> *@
 @if (_state == ViewState.Loading)
 {
     <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="320px" />
@@ -134,13 +134,13 @@ else
 }
 \`\`\`
 
-Y el código solo mueve la pantalla de un estado a otro:
+Para acortar el ejemplo, \`EmptyState\` lleva solo el título. El botón para quitar los filtros va entre sus etiquetas. El código solo mueve la pantalla de un estado a otro:
 
 \`\`\`csharp
 private enum ViewState { Loading, Error, Ready }
 
 private ViewState _state = ViewState.Loading;
-private List<OrderDto> _orders = [];
+private IReadOnlyList<OrderDto> _orders = [];
 
 private async Task LoadAsync()
 {
@@ -161,7 +161,7 @@ private async Task LoadAsync()
 
 Un solo campo con tres valores evita combinaciones imposibles. Con dos variables, \`_isLoading\` y \`_hasError\`, tarde o temprano quedan las dos encendidas. La documentación de Blazor también pide [dibujar algo mientras los datos no han llegado](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/lifecycle), porque el componente se puede pintar antes de que termine la consulta.
 
-**5. La respuesta aparece junto a la acción**
+**Paso 5. La respuesta aparece junto a la acción**
 
 Cuando alguien pulsa Guardar está mirando el botón. Cambia ahí el texto a "Guardando…". Un aviso en la esquina opuesta se pierde, sobre todo en una pantalla grande o con zoom.
 
@@ -189,17 +189,19 @@ forms.forEach((form) => form.addEventListener('submit', (event) => {
 addEventListener('pageshow', () => forms.forEach((form) => setSending(form, false)))
 \`\`\`
 
-El mensaje va en un \`<div role="status"></div>\` vacío que vive en el layout. Tiene que estar en la página antes que el mensaje, como pide la [técnica ARIA22 del W3C](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22). Si creas el elemento y el texto a la vez, es posible que el lector no diga nada. En MudBlazor, el contenedor de los avisos de \`Snackbar\` ya trae ese rol.
+El mensaje va en un \`<div role="status"></div>\` vacío que vive en el layout. Tiene que estar en la página antes que el mensaje, como pide la [técnica ARIA22 del W3C](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22). Si creas el elemento y el texto a la vez, es posible que el lector no diga nada. En MudBlazor, el contenedor de los avisos de \`Snackbar\` trae ese rol desde la versión 9.13. En una anterior, escribe \`<MudSnackbarProvider role="status" />\`.
 
 Ignorar el segundo clic mejora la pantalla, pero no protege los datos. La misma persona puede tener dos pestañas abiertas, o el JavaScript puede no haber cargado. La protección está en el servidor, y la expliqué en [el artículo sobre dos aprobaciones casi simultáneas](#blog/article/la-ai-propone-una-transaccion-decide).
 
-**6. Confirmar o deshacer, según cuánto cueste revertir**
+**Paso 6. Confirmar o deshacer, según cuánto cueste revertir**
 
 Una pregunta de confirmación funciona mientras sea rara. Si aparece a cada rato, la mano aprende a pulsar Aceptar antes de que los ojos lean, y el día que importa tampoco se lee. Nielsen Norman Group [recomienda guardarla](https://www.nngroup.com/articles/confirmation-dialog/) para acciones con consecuencias serias, y hacer todo lo posible por ofrecer deshacer.
 
 ![Cuadrícula con la frecuencia de la acción y lo difícil que es revertirla. Fácil y poco frecuente: se hace y se avisa. Fácil y frecuente: se hace y se ofrece deshacer. Difícil y poco frecuente: se confirma. Difícil y frecuente: se cambia para que se pueda revertir.](figure/uiux-6-states-undo "Esquema conceptual para elegir entre confirmar y deshacer.")
 
 Quitar una línea de un pedido en borrador se revierte fácil: quítala y muestra "Línea quitada. Deshacer". Deja ese aviso hasta la siguiente acción, porque unos pocos segundos no alcanzan para quien lee despacio o llega con el teclado. Cancelar un pedido confirmado, que avisa al cliente, sí merece la pregunta.
+
+Marcar un pedido como enviado, la acción de la lección 1, se hace todos los días y un error sale caro. Una pregunta no ayudaría, porque nadie la leería. Hazla reversible: deja el pedido a la vista, con "Enviado. Deshacer".
 
 Cuando preguntes, el botón dice lo que va a pasar. Con los pedidos el problema se ve muy claro, porque "Cancelar" puede significar dos cosas opuestas:
 
@@ -226,7 +228,7 @@ Esta es la pantalla de productos de la misma aplicación, descrita tal como se c
 - Si el servidor falla, sale "Error 500" en una esquina y se borra a los tres segundos.
 - El botón Desactivar pregunta "¿Está seguro?", con Sí y No. Un producto desactivado se puede volver a activar desde la misma lista.
 
-Escribe qué muestra en cada uno de los cinco estados, con el texto exacto y el botón que lo acompaña. Después decide qué haces con la pregunta de Desactivar. Toma unos quince minutos.
+Escribe qué muestra en cada uno de los cinco estados, con el texto exacto y el botón que lo acompaña. Después decide qué haces con la pregunta de Desactivar. Te tomará unos quince minutos.
 
 **Una solución posible**
 
@@ -261,7 +263,7 @@ That person cannot tell what is going on. Maybe the orders are still on their wa
 
 What people usually do is reload the page. If the filter is still in the address, they see the same thing again and believe the orders are gone.
 
-**1. Write the five states before you draw the good one**
+**Step 1. Write the five states before you draw the good one**
 
 Every screen that asks for data has five states: loading, error, empty, partial and with data. Before you build the layout, write one sentence for each. If you do not know what to say in one of them, a decision is still missing, and it is better to find out now than on the day of the first error.
 
@@ -271,7 +273,7 @@ The order of the questions matters. If you check for rows first, a list that has
 
 Partial is the one people forget most. It happens when the list arrived and the monthly total did not, or when you confirm five orders at once and two of them cannot be confirmed. The rule is to show what did arrive and say what is missing in the place where it is missing. Wiping the whole screen because one total failed punishes the person who only wanted the list.
 
-**2. The empty state says why it is empty**
+**Step 2. The empty state says why it is empty**
 
 There are three kinds of empty, and each one needs its own text:
 
@@ -308,7 +310,7 @@ The piece knows nothing about orders or filters. The page does, so the page pick
 
 \`\`\`blade
 {{-- resources/views/orders/index.blade.php, below the filters --}}
-@if ($orders->isEmpty() && request()->anyFilled(['status', 'customer']))
+@if ($orders->isEmpty() && request()->anyFilled(['status', 'q']))
     <x-ui.empty-state title="No orders match these filters">
         Try another status or another customer.
         <x-slot:action>
@@ -327,7 +329,7 @@ The piece knows nothing about orders or filters. The page does, so the page pick
 
 The condition uses \`anyFilled\` because a filter form sends all its fields, including the ones left blank. Checking only that the parameter exists would treat a list nobody filtered as filtered. The filters stay outside the condition: they have to remain visible precisely when there are no results.
 
-**3. Choose the loading state by how long it usually takes**
+**Step 3. Choose the loading state by how long it usually takes**
 
 An indicator that flashes on and off distracts people and tells them nothing. One that spins for half a minute without saying how much is left makes them think it is stuck. So measure how long the screen takes with real data first, and choose after that.
 
@@ -339,7 +341,7 @@ A skeleton is a set of gray blocks in the shape of what is coming. It helps if i
 
 This is for the first load. When someone changes a filter and there are already rows on screen, leave them where they are and put the indicator next to the filter. Swapping a full table for gray blocks takes away what the person was reading.
 
-**4. The error keeps the work and offers a way out**
+**Step 4. The error keeps the work and offers a way out**
 
 A good error answers three things: what could not be done, what happened to what the person had typed, and what they can do now. The details of the exception go to the log, where you are the one reading them.
 
@@ -348,7 +350,7 @@ A good error answers three things: what could not be done, what happened to what
 In Blazor, the states are written out in the markup, in the same order as the first figure:
 
 \`\`\`razor
-@* Pages/Orders/OrdersPage.razor, below <OrderFilters> *@
+@* Components/Pages/Orders/OrdersPage.razor, below <OrderFilters> *@
 @if (_state == ViewState.Loading)
 {
     <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="320px" />
@@ -368,13 +370,13 @@ else
 }
 \`\`\`
 
-And the code only moves the screen from one state to another:
+To keep the example short, \`EmptyState\` only has its title. The button that clears the filters goes between its tags. The code only moves the screen from one state to another:
 
 \`\`\`csharp
 private enum ViewState { Loading, Error, Ready }
 
 private ViewState _state = ViewState.Loading;
-private List<OrderDto> _orders = [];
+private IReadOnlyList<OrderDto> _orders = [];
 
 private async Task LoadAsync()
 {
@@ -395,7 +397,7 @@ private async Task LoadAsync()
 
 A single field with three values rules out impossible combinations. With two variables, \`_isLoading\` and \`_hasError\`, sooner or later both end up on. The Blazor documentation also asks you to [render something while the data has not arrived](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/lifecycle), because the component can be drawn before the query finishes.
 
-**5. The response appears next to the action**
+**Step 5. The response appears next to the action**
 
 When someone presses Save, they are looking at the button. Change its text to "Saving…" right there. A notice in the opposite corner gets missed, especially on a large screen or with zoom.
 
@@ -423,21 +425,23 @@ forms.forEach((form) => form.addEventListener('submit', (event) => {
 addEventListener('pageshow', () => forms.forEach((form) => setSending(form, false)))
 \`\`\`
 
-The message goes into an empty \`<div role="status"></div>\` that lives in the layout. It has to be on the page before the message, as [W3C technique ARIA22](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22) asks. If you create the element and the text at the same time, the screen reader may say nothing. In MudBlazor, the container for \`Snackbar\` notices already has that role.
+The message goes into an empty \`<div role="status"></div>\` that lives in the layout. It has to be on the page before the message, as [W3C technique ARIA22](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22) asks. If you create the element and the text at the same time, the screen reader may say nothing. In MudBlazor, the container for \`Snackbar\` notices has that role since version 9.13. In an earlier one, write \`<MudSnackbarProvider role="status" />\`.
 
 Ignoring the second click improves the screen, but it does not protect the data. The same person can have two tabs open, or the JavaScript may not have loaded. The protection is on the server, and I explained it in [the article about two approvals at almost the same time](#blog/article/la-ai-propone-una-transaccion-decide).
 
-**6. Confirm or undo, depending on how hard it is to reverse**
+**Step 6. Confirm or undo, depending on how hard it is to reverse**
 
-A confirmation question works as long as it is rare. If it keeps showing up, the hand learns to press OK before the eyes read, and nobody reads it on the day it matters either. Nielsen Norman Group [recommends keeping it](https://www.nngroup.com/articles/confirmation-dialog/) for actions with serious consequences, and going to great lengths to offer undo.
+A confirmation question works as long as it is rare. If it keeps showing up, the hand learns to press OK before the eyes read, and nobody reads it on the day it matters either. Nielsen Norman Group [recommends keeping it](https://www.nngroup.com/articles/confirmation-dialog/) for actions with serious consequences, and doing your best to offer undo.
 
 ![A grid with how often the action happens and how hard it is to reverse. Easy and rare: do it and say so. Easy and frequent: do it and offer undo. Hard and rare: confirm. Hard and frequent: change it so it can be reversed.](figure/uiux-6-states-undo "Conceptual sketch for choosing between confirm and undo.")
 
-Removing a line from a draft order is easy to reverse: remove it and show "Line removed. Undo". Leave that notice up until the next action, because a few seconds are not enough for someone who reads slowly or gets there with the keyboard. Cancelling a confirmed order, which notifies the customer, does deserve the question.
+Removing a line from a draft order is easy to reverse: remove it and show "Line removed. Undo". Leave that notice up until the next action, because a few seconds are not enough for someone who reads slowly or gets there with the keyboard. Canceling a confirmed order, which notifies the customer, does deserve the question.
+
+Marking an order as shipped, the action from lesson 1, happens every day and a mistake is expensive. A question would not help, because nobody would read it. Make it reversible: leave the order in view, with "Shipped. Undo".
 
 When you do ask, the button says what is going to happen. Orders make the problem very clear, because "Cancel" can mean two opposite things:
 
-![Two dialogs for cancelling an order. The first asks are you sure, with the buttons Cancel and OK. The second names the order and the consequence, with the buttons Keep the order and Cancel the order.](figure/uiux-6-states-confirm "The buttons in the second dialog make sense without reading the question.")
+![Two dialogs for canceling an order. The first asks are you sure, with the buttons Cancel and OK. The second names the order and the consequence, with the buttons Keep the order and Cancel the order.](figure/uiux-6-states-confirm "The buttons in the second dialog make sense without reading the question.")
 
 **What to do and what not to do**
 
@@ -471,7 +475,7 @@ Write what it shows in each of the five states, with the exact text and the butt
 - **Partial:** if the products arrive and the stock does not, the table shows "Not available" in that column and a notice above it with Try again.
 - **With data:** the usual table.
 
-The Deactivate question goes away. The action is reversed with one click, so the product is deactivated and "Deactivated. Undo" appears next to the row. If deactivating a product also cancelled the orders that include it, the answer would change: there would be a consequence that is hard to reverse, and the confirmation would have to name it.
+The Deactivate question goes away. The action is reversed with one click, so the product is deactivated and "Deactivated. Undo" appears next to the row. If deactivating a product also canceled the orders that include it, the answer would change: there would be a consequence that is hard to reverse, and the confirmation would have to name it.
 
 **Review**
 

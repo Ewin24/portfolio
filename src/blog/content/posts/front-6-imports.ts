@@ -39,7 +39,7 @@ Cada línea entró por una buena razón, casi siempre porque una pantalla la nec
 
 Hay tres problemas más escondidos ahí. La dirección de Chart.js no dice versión, así que mañana puede llegar una distinta sin que nadie haya desplegado nada. Los \`?v=7\` los cambia una persona, y el día que se le olvide, los usuarios verán el archivo viejo. El \`!important\` del final está puesto para ganarle a una hoja que se carga en otro orden.
 
-**1. Antes de importar, mira si el navegador ya lo hace**
+**Paso 1. Antes de importar, mira si el navegador ya lo hace**
 
 La importación más barata es la que no existe. Un calendario sencillo es \`<input type="date">\`. Una ventana modal es \`<dialog>\`. Dar formato a una fecha o a un precio es \`Intl.DateTimeFormat\` e \`Intl.NumberFormat\`. Ninguno necesita una librería.
 
@@ -49,7 +49,7 @@ Si después de eso todavía necesitas importar algo, hazte estas preguntas en or
 
 ![Preguntas para decidir dónde va una importación. Si el navegador ya lo hace, no se importa. Si se usa en todas las páginas, va en la entrada común. Si la página lo necesita al abrirse, va en el archivo de esa página. Si no, se carga con el clic.](figure/front-6-where "Dónde va una importación. La primera respuesta afirmativa decide.")
 
-**2. Laravel: una entrada común y otra para la página pesada**
+**Paso 2. Laravel: una entrada común y otra para la página pesada**
 
 En Laravel el que arma los archivos es Vite. Una *entrada* es un archivo desde el que Vite empieza a seguir importaciones. Todo lo que la entrada importa termina en lo que descarga el navegador. Las entradas se declaran en un solo sitio:
 
@@ -71,16 +71,18 @@ export default defineConfig({
 });
 \`\`\`
 
-Después, la directiva \`@vite\` las pone en la página. El layout carga las dos comunes. Cada vista pesada agrega la suya con \`@push\`, y el \`@stack\` del layout la recibe:
+Después, la directiva \`@vite\` las pone en la página. El layout carga las dos comunes. Cada vista pesada agrega la suya con \`@push\`, y la recibe el \`@stack\` que el layout tiene al final de \`body\`, como en la lección 3:
 
 \`\`\`blade
 {{-- components/layouts/app.blade.php --}}
 <head>
-    <meta charset="utf-8">
     <title>{{ $title }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @stack('scripts')
 </head>
+<body>
+    <main>{{ $slot }}</main>
+    @stack('scripts')
+</body>
 
 {{-- orders/index.blade.php --}}
 <x-layouts.app title="Orders">
@@ -95,11 +97,11 @@ Después, la directiva \`@vite\` las pone en la página. El layout carga las dos
 
 En \`app.js\` va lo que usan todas las páginas, como el menú o los avisos. Una página merece su propia entrada cuando tiene comportamiento que nadie más usa. Si son tres líneas, déjalas en \`app.js\`, porque un archivo más también cuesta una petición.
 
-Fíjate en lo que desapareció. Ya no hay \`?v=\`, porque al compilar cada archivo recibe un nombre que depende de su contenido, y \`@vite\` [escribe ese nombre por ti](https://laravel.com/docs/12.x/vite#loading-your-scripts-and-styles). Si dos entradas importan lo mismo, Vite puede sacarlo a un archivo compartido.
+Fíjate en lo que desapareció. Ya no hay \`?v=\`, porque al compilar cada archivo recibe un nombre que depende de su contenido, y \`@vite\` [escribe ese nombre por ti](https://laravel.com/docs/13.x/vite#loading-your-scripts-and-styles). Si dos entradas importan lo mismo, Vite puede sacarlo a un archivo compartido.
 
 La vista también le pasa datos al script. Para un valor o una lista corta, usa un atributo \`data-*\` con \`{{ }}\`, que ya escapa el contenido para HTML. Si un script dentro de la vista necesita un objeto, escribe \`const totals = {{ Js::from($totals) }}\`. Lo que no debes hacer es \`"{{ $order->note }}"\` dentro de JavaScript. Ese escape es para HTML, y un salto de línea en la nota rompe el script.
 
-**3. Las librerías entran por npm, y solo la parte que usas**
+**Paso 3. Las librerías entran por npm, y solo la parte que usas**
 
 Instala con \`npm install chart.js\` e importa desde tu código. La versión queda escrita en el repositorio, la librería sale de tu servidor y Vite puede dejar fuera lo que no usas.
 
@@ -117,7 +119,7 @@ El CDN queda para cuando no hay compilación, o cuando el proveedor solo publica
 
 Con [\`integrity\`](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) el navegador calcula la huella del archivo y se niega a ejecutarlo si no coincide con la que escribiste. Si actualizas la versión, tienes que cambiar también la huella.
 
-**4. Lo que se abre con un clic se descarga con el clic**
+**Paso 4. Lo que se abre con un clic se descarga con el clic**
 
 La gráfica de totales solo aparece cuando alguien la pide. Entonces su código puede esperar:
 
@@ -143,7 +145,7 @@ document.querySelector('#show-totals').addEventListener('click', async () => {
 }, { once: true });
 \`\`\`
 
-Hay dos decisiones en esos archivos. La primera es importar cinco piezas de Chart.js y no \`chart.js/auto\`, que las trae todas. Compilé las dos versiones con Chart.js 4.6.3 y Vite 8, sin comprimir. El archivo pasó de 216 kB a 143 kB.
+Hay dos decisiones en esos archivos. La primera es importar cinco piezas de Chart.js y no \`chart.js/auto\`, que las trae todas. Con Chart.js 4.6.3 y Vite 8, el archivo compilado pasa de 216 kB a 143 kB, sin contar la compresión del servidor.
 
 La segunda es el \`import()\` con paréntesis. Vite [separa ese archivo](https://vite.dev/guide/features.html#dynamic-import) y el navegador lo pide cuando se ejecuta la línea. Quien nunca abre la gráfica nunca la descarga.
 
@@ -151,7 +153,7 @@ La segunda es el \`import()\` con paréntesis. Vite [separa ese archivo](https:/
 
 No lleves esto al extremo. Si la gráfica se ve apenas abre la página, un \`import\` normal en la entrada es mejor. Con \`import()\` la persona esperaría una descarga más para ver lo que vino a ver.
 
-**5. Blazor: \`_Imports.razor\` es para el compilador**
+**Paso 5. Blazor: _Imports.razor es para el compilador**
 
 En Blazor la palabra "importar" nombra dos cosas. \`_Imports.razor\` le dice al compilador qué espacios de nombres conoce cada componente, y al navegador no le llega nada de eso. Lo que el navegador descarga se declara en \`App.razor\`.
 
@@ -179,7 +181,7 @@ En el de la raíz pon lo que usa casi cualquier componente. Lo que solo usa pedi
 
 Hay dos tropiezos comunes. El primero es que estos archivos no alcanzan a los \`.razor.cs\`, que necesitan sus propios \`using\`. El segundo es el \`global::\` del ejemplo. La carpeta \`Pages/Orders\` crea un espacio de nombres que termina en \`Orders\`, igual que la raíz de la solución. Sin \`global::\`, el compilador busca \`Contracts\` dentro de la carpeta y falla. Si tus carpetas no repiten el nombre de la solución, no lo necesitas.
 
-**6. Blazor: el orden de las hojas y los scripts**
+**Paso 6. Blazor: el orden de las hojas y los scripts**
 
 \`\`\`razor
 @* Components/App.razor *@
@@ -261,9 +263,9 @@ Escribe la lista de entradas de Vite y el \`<head>\` nuevo. Si trabajas en Blazo
 
 Chart.js entra por npm en \`resources/js/pages/reports/index.js\`, con un \`import\` normal. La gráfica se ve al abrir, así que esperar a un clic no tiene sentido. \`orders.js\` pasa a ser la entrada \`pages/orders/index.js\`.
 
-\`customers.js\` admite dos respuestas. Yo lo llevaría a \`app.js\`, escrito para cualquier botón con \`data-confirm\`, porque confirmar antes de borrar se va a repetir en otras pantallas. Si fuera algo propio de clientes, tendría su entrada.
+\`customers.js\` admite dos respuestas. Yo lo llevaría a \`app.js\`, escrito para cualquier formulario con \`data-confirm\`, porque confirmar antes de borrar se va a repetir en otras pantallas. Si fuera algo propio de clientes, tendría su entrada.
 
-La regla \`.card\` pasa a \`app.css\` sin \`!important\`, y la hoja que la pisaba se importa antes, en el mismo archivo. El \`<head>\` queda con el \`@vite\` de las dos entradas comunes y el \`@stack('scripts')\`. En Blazor serían las hojas en orden dentro de \`App.razor\` y dos módulos, uno por página.
+La regla \`.card\` pasa a \`app.css\` sin \`!important\`, y la hoja que la pisaba se importa antes, en el mismo archivo. El \`<head>\` queda solo con el \`@vite\` de las dos entradas comunes, y el \`@stack('scripts')\` va al final de \`body\`. En Blazor serían las hojas en orden dentro de \`App.razor\` y dos módulos, uno por página.
 
 **Repaso**
 
@@ -298,7 +300,7 @@ Every line got in for a good reason, usually because one screen needed it. The r
 
 Three more problems are hiding in there. The Chart.js address has no version, so a different one can arrive tomorrow without anybody deploying anything. The \`?v=7\` is changed by a person, and the day they forget, users will see the old file. The \`!important\` at the end is there to beat a stylesheet that loads in a different order.
 
-**1. Before importing, check whether the browser already does it**
+**Step 1. Before importing, check whether the browser already does it**
 
 The cheapest import is the one that does not exist. A simple calendar is \`<input type="date">\`. A modal window is \`<dialog>\`. Formatting a date or a price is \`Intl.DateTimeFormat\` and \`Intl.NumberFormat\`. None of them needs a library.
 
@@ -308,7 +310,7 @@ If you still need to import something after that, ask these questions in order:
 
 ![Questions to decide where an import goes. If the browser already does it, do not import. If every page uses it, it goes in the common entry. If the page needs it on opening, it goes in that page's file. Otherwise it loads on the click.](figure/front-6-where "Where an import goes. The first yes decides.")
 
-**2. Laravel: one common entry and another for the heavy page**
+**Step 2. Laravel: one common entry and another for the heavy page**
 
 In Laravel, Vite is what builds the files. An *entry* is a file where Vite starts following imports. Everything the entry imports ends up in what the browser downloads. Entries are declared in one place:
 
@@ -330,16 +332,18 @@ export default defineConfig({
 });
 \`\`\`
 
-The \`@vite\` directive then puts them on the page. The layout loads the two common ones. Each heavy view adds its own with \`@push\`, and the \`@stack\` in the layout receives it:
+The \`@vite\` directive then puts them on the page. The layout loads the two common ones. Each heavy view adds its own with \`@push\`, and it lands in the \`@stack\` the layout keeps at the end of \`body\`, as in lesson 3:
 
 \`\`\`blade
 {{-- components/layouts/app.blade.php --}}
 <head>
-    <meta charset="utf-8">
     <title>{{ $title }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @stack('scripts')
 </head>
+<body>
+    <main>{{ $slot }}</main>
+    @stack('scripts')
+</body>
 
 {{-- orders/index.blade.php --}}
 <x-layouts.app title="Orders">
@@ -354,11 +358,11 @@ The \`@vite\` directive then puts them on the page. The layout loads the two com
 
 \`app.js\` holds what every page uses, such as the menu or the notifications. A page deserves its own entry when it has behavior nobody else uses. If that is three lines, leave them in \`app.js\`, because one more file also costs one more request.
 
-Notice what disappeared. There is no \`?v=\` any more, because the build gives each file a name that depends on its content, and \`@vite\` [writes that name for you](https://laravel.com/docs/12.x/vite#loading-your-scripts-and-styles). If two entries import the same thing, Vite can move it to a shared file.
+Notice what disappeared. There is no \`?v=\` anymore, because the build gives each file a name that depends on its content, and \`@vite\` [writes that name for you](https://laravel.com/docs/13.x/vite#loading-your-scripts-and-styles). If two entries import the same thing, Vite can move it to a shared file.
 
 The view also hands data to the script. For one value or a short list, use a \`data-*\` attribute with \`{{ }}\`, which already escapes the content for HTML. If a script inside the view needs an object, write \`const totals = {{ Js::from($totals) }}\`. What you should not do is write \`"{{ $order->note }}"\` inside JavaScript. That escaping is meant for HTML, and a line break in the note breaks the script.
 
-**3. Libraries come in through npm, and only the part you use**
+**Step 3. Libraries come in through npm, and only the part you use**
 
 Install with \`npm install chart.js\` and import it from your code. The version is written down in the repository, the library is served from your own server, and Vite can leave out what you do not use.
 
@@ -376,7 +380,7 @@ A CDN is for when there is no build step, or when a provider only publishes its 
 
 With [\`integrity\`](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) the browser computes the file's hash and refuses to run it if it does not match the one you wrote. When you update the version, you have to change the hash too.
 
-**4. What opens on a click downloads on the click**
+**Step 4. What opens on a click downloads on the click**
 
 The totals chart only appears when someone asks for it, so its code can wait:
 
@@ -402,7 +406,7 @@ document.querySelector('#show-totals').addEventListener('click', async () => {
 }, { once: true });
 \`\`\`
 
-There are two decisions in those files. The first is importing five pieces of Chart.js instead of \`chart.js/auto\`, which brings all of them. I built both versions with Chart.js 4.6.3 and Vite 8, uncompressed. The file went from 216 kB to 143 kB.
+There are two decisions in those files. The first is importing five pieces of Chart.js instead of \`chart.js/auto\`, which brings all of them. With Chart.js 4.6.3 and Vite 8, the built file goes from 216 kB to 143 kB, before the server compresses it.
 
 The second is \`import()\` with parentheses. Vite [splits that file off](https://vite.dev/guide/features.html#dynamic-import) and the browser asks for it when the line runs. Someone who never opens the chart never downloads it.
 
@@ -410,7 +414,7 @@ The second is \`import()\` with parentheses. Vite [splits that file off](https:/
 
 Do not push this too far. If the chart is visible as soon as the page opens, a normal \`import\` in the entry is better. With \`import()\` people would wait for one more download to see what they came to see.
 
-**5. Blazor: \`_Imports.razor\` is for the compiler**
+**Step 5. Blazor: _Imports.razor is for the compiler**
 
 In Blazor the word "import" names two different things. \`_Imports.razor\` tells the compiler which namespaces each component knows about, and none of that reaches the browser. What the browser downloads is declared in \`App.razor\`.
 
@@ -432,13 +436,13 @@ Every folder can have an \`_Imports.razor\`, and it [applies to that folder and 
 @using global::Orders.Web.Components.Pages.Orders.Dialogs
 \`\`\`
 
-The root one holds what almost any component uses. What only orders uses goes in the orders folder. If you move everything to the root, every module's dialogs show up as suggestions in all the others, and two components with the same name start to clash.
+The root one holds what almost any component uses. What only orders uses goes in the orders folder. If you move everything to the root, every feature's dialogs show up as suggestions in all the others, and two components with the same name start to clash.
 
 ![Reach of the import files. The one in Components reaches every component. The one in the Orders folder reaches only that folder. The razor.cs file gets neither of them.](figure/front-6-imports-scope "How far each _Imports.razor reaches.")
 
 Two things trip people up. The first is that these files do not reach the \`.razor.cs\` files, which need their own \`using\` lines. The second is the \`global::\` in the example. The \`Pages/Orders\` folder creates a namespace that ends in \`Orders\`, the same name as the root of the solution. Without \`global::\`, the compiler looks for \`Contracts\` inside the folder and fails. If your folders do not repeat the solution's name, you do not need it.
 
-**6. Blazor: the order of stylesheets and scripts**
+**Step 6. Blazor: the order of stylesheets and scripts**
 
 \`\`\`razor
 @* Components/App.razor *@
@@ -499,7 +503,7 @@ The module is released in \`DisposeAsync\`, and the exception is caught because 
 | npm, with the version in the repository | A CDN without a version or \`integrity\` |
 | \`import()\` for what opens on a click | \`import()\` for what is visible when the page opens |
 | \`data-*\` or \`Js::from\` to hand over data | \`{{ }}\` between quotes inside JavaScript |
-| One \`_Imports.razor\` per module folder | Every namespace at the root |
+| One \`_Imports.razor\` per feature folder | Every namespace at the root |
 | Library first, your stylesheets after | \`!important\` to fix the order |
 
 **Exercise**
@@ -520,9 +524,9 @@ Write the list of Vite entries and the new \`<head>\`. If you work in Blazor, an
 
 Chart.js comes in through npm in \`resources/js/pages/reports/index.js\`, with a normal \`import\`. The chart is visible on opening, so waiting for a click makes no sense. \`orders.js\` becomes the entry \`pages/orders/index.js\`.
 
-\`customers.js\` has two valid answers. I would move it to \`app.js\`, written for any button with \`data-confirm\`, because confirming before a delete will come up again on other screens. If it were specific to customers, it would get its own entry.
+\`customers.js\` has two valid answers. I would move it to \`app.js\`, written for any form with \`data-confirm\`, because confirming before a delete will come up again on other screens. If it were specific to customers, it would get its own entry.
 
-The \`.card\` rule moves to \`app.css\` without \`!important\`, and the sheet that was overriding it is imported before it, in the same file. The \`<head>\` is left with the \`@vite\` for the two common entries and \`@stack('scripts')\`. In Blazor it would be the stylesheets in order inside \`App.razor\` and two modules, one per page.
+The \`.card\` rule moves to \`app.css\` without \`!important\`, and the sheet that was overriding it is imported before it, in the same file. The \`<head>\` is left with only the \`@vite\` for the two common entries, and \`@stack('scripts')\` goes at the end of \`body\`. In Blazor it would be the stylesheets in order inside \`App.razor\` and two modules, one per page.
 
 **Review**
 

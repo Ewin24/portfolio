@@ -17,9 +17,9 @@ export const front4BlazorFolders: Omit<BlogPost, 'readingTime'> = {
     'Learn to place any component of a Blazor app: what goes in Layout, what sits next to its page, and when something moves to Shared. You also learn how many files each one needs, where its namespace comes from and when a class library pays off. It ends with an exercise where you sort out a mixed-up folder.',
   content: `Al terminar esta lección vas a poder tomar cualquier componente de una aplicación Blazor y decir en qué carpeta va, cuántos archivos lleva y qué espacio de nombres le toca. También vas a saber cuándo se muda a la carpeta compartida, una decisión que casi siempre se toma antes de tiempo.
 
-La [lección 1](#blog/article/curso-front-1-piezas) puso nombre a las piezas de una pantalla y la [lección 3](#blog/article/curso-front-3-laravel-partir-vistas) cerró la parte de Laravel. Esta y la siguiente son las de Blazor. Uso la aplicación de pedidos de la guía de Blazor, que en [su primera parte](#blog/article/guia-blazor-1-estructura) explica por qué las carpetas van por tipo arriba y por módulo abajo. Parto de ahí y me ocupo de lo que viene después, cuando cada módulo junta diez componentes.
+La [lección 1](#blog/article/curso-front-1-piezas) puso nombre a las piezas de una pantalla y la [lección 3](#blog/article/curso-front-3-laravel-partir-vistas) cerró la parte de Laravel. Esta y la siguiente son las de Blazor. Uso la aplicación de pedidos de la guía de Blazor, que en [su primera parte](#blog/article/guia-blazor-1-estructura) explica por qué las carpetas van por tipo arriba y por módulo abajo. Parto de ahí y me ocupo de lo que viene después, cuando cada módulo junta diez componentes. Un módulo es lo que la lección 2 llama funcionalidad: pedidos, clientes o productos.
 
-**El problema: la carpeta dice qué es cada archivo y calla quién lo usa**
+**El problema: la carpeta dice qué es cada archivo y no dice quién lo usa**
 
 Nadie desordena a propósito. La primera pantalla necesita un diálogo y alguien crea una carpeta \`Dialogs\`. La segunda deja una tabla, que va a \`Shared\` por si otra pantalla la necesita. La tercera hace lo mismo. Unos meses después el proyecto se ve como el lado izquierdo del dibujo.
 
@@ -78,7 +78,7 @@ La [parte 2 de la guía](#blog/article/guia-blazor-2-menos-codigo) explica cuán
 
 **5. El espacio de nombres sale de la carpeta**
 
-Blazor arma el espacio de nombres de un componente con el del proyecto y la ruta de su carpeta, según [la documentación de componentes](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/?view=aspnetcore-10.0#component-name-class-name-and-namespace). Esto tiene tres consecuencias, y las tres las comprobé compilando el ejemplo con .NET 10.
+Blazor arma el espacio de nombres de un componente con el del proyecto y la ruta de su carpeta, según [la documentación de componentes](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/?view=aspnetcore-10.0#component-name-class-name-and-namespace). Esto tiene tres consecuencias.
 
 La primera te favorece. Dos componentes de la misma carpeta se ven sin importar nada. \`OrdersPage\` escribe \`<OrderFilters />\` y funciona.
 
@@ -253,7 +253,7 @@ La página pasó a llamarse \`CustomersPage\`, para que la clase no tenga el mis
 Ya sabes dónde va cada pieza. En la [lección 5](#blog/article/curso-front-5-blazor-partir-componentes) vas a tomar una página que creció demasiado y a partirla en piezas como estas.`,
   contentEn: `By the end of this lesson you will be able to take any component of a Blazor app and say which folder it goes in, how many files it needs and what its namespace is. You will also know when it moves to the shared folder, a decision people almost always make too early.
 
-[Lesson 1](#blog/article/curso-front-1-piezas) named the pieces of a screen, and [lesson 3](#blog/article/curso-front-3-laravel-partir-vistas) closed the Laravel half. This one and the next are about Blazor. I use the orders app from the Blazor guide, whose [first part](#blog/article/guia-blazor-1-estructura) explains why folders go by type at the top and by feature below. I start from there and deal with what comes next, when each feature has gathered ten components.
+[Lesson 1](#blog/article/curso-front-1-piezas) named the pieces of a screen, and [lesson 3](#blog/article/curso-front-3-laravel-partir-vistas) closed the Laravel half. This one and the next are about Blazor. I use the orders app from the Blazor guide, whose [first part](#blog/article/guia-blazor-1-estructura) explains why folders go by type at the top and by feature below. I start from there and deal with what comes next, when each feature has gathered ten components. A feature is the same thing as in lesson 2: orders, customers or products.
 
 **The problem: the folder says what each file is and hides who uses it**
 
@@ -314,7 +314,7 @@ The road also runs the other way. Search the project for the tag, for example \`
 
 **5. The namespace comes from the folder**
 
-Blazor builds a component's namespace from the project's namespace and the path of its folder, as [the components documentation](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/?view=aspnetcore-10.0#component-name-class-name-and-namespace) explains. Three things follow, and I checked all three by compiling the example with .NET 10.
+Blazor builds a component's namespace from the project's namespace and the path of its folder, as [the components documentation](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/?view=aspnetcore-10.0#component-name-class-name-and-namespace) explains. Three things follow.
 
 The first one works for you. Two components in the same folder see each other with nothing to import. \`OrdersPage\` writes \`<OrderFilters />\` and it works.
 

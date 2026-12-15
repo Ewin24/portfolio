@@ -43,7 +43,7 @@ Lo peor llega cuando otra pantalla necesita la misma tarjeta. Alguien copia el b
 
 ![Dos versiones de la misma pantalla. A la izquierda, la tarjeta del tablero y la de la lista tienen títulos, espacios y botones distintos. A la derecha las dos son iguales.](figure/front-7-card "La misma tarjeta copiada y la misma tarjeta compartida.")
 
-**1. Las preguntas, en orden**
+**Paso 1. Las preguntas, en orden**
 
 ![Preguntas para decidir dónde va un estilo. Si el valor viene de los datos, va en style. Si se repite con su HTML en otra pantalla, es un componente. Si una clase del framework lo dice, va en la etiqueta. Si no, va en una hoja de estilos.](figure/front-7-decide "Dónde va un estilo. La primera respuesta afirmativa decide.")
 
@@ -53,7 +53,7 @@ Cada sitio sirve para algo y tiene un punto en el que deja de servir:
 
 Los colores y las medidas con nombre quedan fuera de esas preguntas, porque los usan los cuatro sitios. Son los tokens, y los vemos en el paso 4.
 
-**2. Las clases del framework, en la etiqueta**
+**Paso 2. Las clases del framework, en la etiqueta**
 
 Para la distribución y los espacios de un sitio concreto, escribe las clases en la etiqueta. Sí, se parece a un \`style\`, pero hay [tres diferencias](https://tailwindcss.com/docs/styling-with-utility-classes#why-not-just-use-inline-styles). Una clase sale de una escala, así que \`p-6\` mide lo mismo en todas partes. Puede responder al puntero o al foco, como \`hover:bg-surface\`. Y puede cambiar con el ancho de la pantalla, como \`md:flex\`. Un \`style\` no hace ninguna de las tres.
 
@@ -61,7 +61,7 @@ También ganas al borrar. Si quitas la etiqueta, se va su estilo. Con una clase 
 
 Con Bootstrap es igual: \`d-flex\`, \`gap-2\` y \`mb-3\` van en la etiqueta. En MudBlazor son \`pa-6\` o \`mb-4\`, donde cada número vale 4 píxeles, y se pasan por el parámetro \`Class\`.
 
-**3. La misma lista repetida pide un componente**
+**Paso 3. La misma lista repetida pide un componente**
 
 Cuando la misma lista larga aparece en otra pantalla, la reacción natural es crear una clase \`.order-card\` y mover todo ahí. Eso comparte el aspecto, pero el HTML sigue copiado. Lo que se repite es la tarjeta entera, así que comparte la tarjeta:
 
@@ -89,9 +89,9 @@ La barra de avance conserva un \`style\`, y solo con el porcentaje, que viene de
 
 La regla no aplica cuando la repetición viene de un \`@foreach\`. Ahí la lista está escrita una sola vez.
 
-Mira también el cambio en el color del texto. La primera versión armaba el nombre juntando \`text-\`, un color y \`-600\`. Tailwind lee tus archivos [como texto plano](https://tailwindcss.com/docs/detecting-classes-in-source-files#dynamic-class-names) y busca nombres completos. \`text-red-600\` no aparece escrito en ninguna parte, así que esa clase no se genera y el texto sale sin color. Escribe siempre los nombres enteros y elige entre ellos.
+Mira también el cambio en el color del texto. La primera versión armaba el nombre juntando \`text-\`, un color y \`-600\`. Tailwind lee tus archivos [como texto plano](https://tailwindcss.com/docs/detecting-classes-in-source-files#dynamic-class-names) y busca nombres completos. \`text-red-600\` no aparece escrito en ninguna parte, así que esa clase no se genera y el texto se queda con el color que tenía. Escribe siempre los nombres enteros y elige entre ellos.
 
-**4. Un nombre para cada color y cada medida**
+**Paso 4. Un nombre para cada color y cada medida**
 
 \`bg-brand\` y \`border-border\` existen porque alguien los declaró:
 
@@ -113,7 +113,7 @@ El nombre dice para qué sirve el color, no cuál es. \`--color-danger\` sigue s
 
 En Bootstrap el equivalente son sus variables de Sass. Antes de escribir una regla para cambiar \`.btn-primary\`, define \`$primary\` [antes de importar las variables](https://getbootstrap.com/docs/5.3/customize/sass/#variable-defaults) y todos los componentes salen con tu color.
 
-**5. La hoja de estilos, para lo que las clases no alcanzan**
+**Paso 5. La hoja de estilos, para lo que las clases no alcanzan**
 
 Quedan casos en los que no hay etiqueta donde escribir la clase, o la regla es demasiado larga para leerla ahí:
 
@@ -149,7 +149,7 @@ Los dos \`components\` del ejemplo son importantes. Tailwind ordena sus estilos 
 
 Esto explica de dónde sale casi todo \`!important\`. Quien lo escribe está perdiendo contra otra regla y no sabe cuál es. Busca esa regla y corrige su capa o su orden. Si lo dejas, la próxima persona necesitará otro para ganarle al tuyo. La excepción son las clases de espacio de Bootstrap y MudBlazor, que lo traen a propósito para ganarle al componente donde las pones.
 
-**6. Lo mismo en Blazor**
+**Paso 6. Lo mismo en Blazor**
 
 En Blazor con MudBlazor los colores se declaran en el tema, porque los componentes de la librería los leen de ahí:
 
@@ -165,7 +165,8 @@ public static class OrdersTheme
             Surface = "#ffffff",
             TextPrimary = "#1c1b1f",
             TextSecondary = "#5b5b66",
-            LinesDefault = "#d5d7de",
+            LinesDefault = "#7b8794",
+            LinesInputs = "#7b8794",
         },
     };
 }
@@ -207,7 +208,7 @@ La tarjeta sigue las mismas preguntas:
 
 Un archivo \`.razor.css\` [solo afecta a su componente](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/css-isolation?view=aspnetcore-10.0). Al compilar, Blazor agrega un atributo al HTML que escribiste en ese archivo y lo exige en cada regla. Por eso puedes llamar \`.shipped-bar\` a la barra sin pensar en el resto de la aplicación.
 
-Ese atributo no llega al HTML que genera otro componente, como una celda de \`MudTable\`. Para alcanzarlo está \`::deep\`, que necesita un elemento HTML tuyo alrededor. En \`OrdersTable.razor\` es un \`div\` con la clase \`orders-table\`:
+Ese atributo no llega al HTML que genera otro componente, como una celda de \`MudTable\`. Para alcanzarlo está \`::deep\`, que necesita un elemento HTML tuyo alrededor. En \`OrdersTable.razor\`, envuelve el \`MudTable\` de la lección 5 en un \`div\` con la clase \`orders-table\`:
 
 ![Dos árboles del HTML generado. Sin envoltorio, la tabla de MudBlazor no tiene ningún elemento marcado encima y la regla no la alcanza. Con un div propio alrededor, el div lleva la marca y la regla llega hasta la celda.](figure/front-7-deep "Por qué ::deep necesita un elemento tuyo alrededor. La marca real la genera Blazor.")
 
@@ -229,7 +230,7 @@ Usa \`::deep\` poco. Depende de clases internas de la librería, que pueden camb
 
 **Ejercicio**
 
-Estos son los filtros de la lista de pedidos:
+Esta es otra forma de filtrar la lista de pedidos, con un enlace por estado:
 
 \`\`\`blade
 <div style="display: flex; gap: 10px; margin-bottom: 20px;">
@@ -294,7 +295,7 @@ The worst part comes when another screen needs the same card. Someone copies the
 
 ![Two versions of the same screen. On the left, the dashboard card and the list card have different titles, spacing and buttons. On the right both are the same.](figure/front-7-card "The same card copied, and the same card shared.")
 
-**1. The questions, in order**
+**Step 1. The questions, in order**
 
 ![Questions to decide where a style goes. If the value comes from data, it goes in style. If it repeats with its HTML on another screen, it is a component. If a framework class says it, it goes in the tag. Otherwise it goes in a stylesheet.](figure/front-7-decide "Where a style goes. The first yes decides.")
 
@@ -304,7 +305,7 @@ Each place is good for something and has a point where it stops being good:
 
 Named colors and measures stay out of those questions, because all four places use them. They are the tokens, and we get to them in step 4.
 
-**2. The framework's classes, in the tag**
+**Step 2. The framework's classes, in the tag**
 
 For the layout and spacing of one particular place, write the classes in the tag. Yes, it looks like a \`style\`, but there are [three differences](https://tailwindcss.com/docs/styling-with-utility-classes#why-not-just-use-inline-styles). A class comes from a scale, so \`p-6\` measures the same everywhere. It can respond to the pointer or to focus, as in \`hover:bg-surface\`. And it can change with the width of the screen, as in \`md:flex\`. A \`style\` does none of the three.
 
@@ -312,7 +313,7 @@ You also gain when deleting. Remove the tag and its styling goes with it. With a
 
 Bootstrap works the same way: \`d-flex\`, \`gap-2\` and \`mb-3\` go in the tag. In MudBlazor they are \`pa-6\` or \`mb-4\`, where each number is worth 4 pixels, and you pass them through the \`Class\` parameter.
 
-**3. The same list repeated calls for a component**
+**Step 3. The same list repeated calls for a component**
 
 When the same long list shows up on another screen, the natural reaction is to create an \`.order-card\` class and move everything there. That shares the look, but the HTML is still copied. What repeats is the whole card, so share the card:
 
@@ -340,9 +341,9 @@ The progress bar keeps a \`style\`, holding only the percentage, which comes fro
 
 The rule does not apply when the repetition comes from a \`@foreach\`. There the list is written only once.
 
-Look at what changed in the text color too. The first version built the name by joining \`text-\`, a color and \`-600\`. Tailwind reads your files [as plain text](https://tailwindcss.com/docs/detecting-classes-in-source-files#dynamic-class-names) and looks for complete names. \`text-red-600\` is not written anywhere, so that class is never generated and the text gets no color. Always write the full names and choose between them.
+Look at what changed in the text color too. The first version built the name by joining \`text-\`, a color and \`-600\`. Tailwind reads your files [as plain text](https://tailwindcss.com/docs/detecting-classes-in-source-files#dynamic-class-names) and looks for complete names. \`text-red-600\` is not written anywhere, so that class is never generated and the text keeps the color it had. Always write the full names and choose between them.
 
-**4. A name for every color and every measure**
+**Step 4. A name for every color and every measure**
 
 \`bg-brand\` and \`border-border\` exist because someone declared them:
 
@@ -364,7 +365,7 @@ The name says what the color is for, not which color it is. \`--color-danger\` i
 
 In Bootstrap the equivalent is its Sass variables. Before writing a rule to change \`.btn-primary\`, set \`$primary\` [before importing the variables](https://getbootstrap.com/docs/5.3/customize/sass/#variable-defaults) and every component comes out in your color.
 
-**5. The stylesheet, for what classes cannot reach**
+**Step 5. The stylesheet, for what classes cannot reach**
 
 Some cases remain where there is no tag to write the class in, or the rule is too long to read there:
 
@@ -400,7 +401,7 @@ Both mentions of \`components\` in the example matter. Tailwind arranges its sty
 
 This explains where almost every \`!important\` comes from. Whoever writes it is losing to another rule and does not know which one. Find that rule and fix its layer or its order. If you leave it, the next person will need another one to beat yours. The exception is the spacing classes in Bootstrap and MudBlazor, which carry it on purpose so they can beat the component you put them on.
 
-**6. The same thing in Blazor**
+**Step 6. The same thing in Blazor**
 
 In Blazor with MudBlazor, colors are declared in the theme, because that is where the library's components read them from:
 
@@ -416,7 +417,8 @@ public static class OrdersTheme
             Surface = "#ffffff",
             TextPrimary = "#1c1b1f",
             TextSecondary = "#5b5b66",
-            LinesDefault = "#d5d7de",
+            LinesDefault = "#7b8794",
+            LinesInputs = "#7b8794",
         },
     };
 }
@@ -458,7 +460,7 @@ The card follows the same questions:
 
 A \`.razor.css\` file [only affects its own component](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/css-isolation?view=aspnetcore-10.0). At build time, Blazor adds an attribute to the HTML you wrote in that file and requires it in every rule. That is why you can call the bar \`.shipped-bar\` without thinking about the rest of the application.
 
-That attribute does not reach the HTML another component generates, such as a \`MudTable\` cell. \`::deep\` is there to reach it, and it needs an HTML element of yours around it. In \`OrdersTable.razor\` that is a \`div\` with the class \`orders-table\`:
+That attribute does not reach the HTML another component generates, such as a \`MudTable\` cell. \`::deep\` is there to reach it, and it needs an HTML element of yours around it. In \`OrdersTable.razor\`, wrap the \`MudTable\` from lesson 5 in a \`div\` with the class \`orders-table\`:
 
 ![Two trees of the generated HTML. Without a wrapper, the MudBlazor table has no marked element above it and the rule does not reach it. With your own div around it, the div carries the mark and the rule reaches the cell.](figure/front-7-deep "Why ::deep needs an element of yours around it. Blazor generates the real mark.")
 
@@ -480,7 +482,7 @@ Use \`::deep\` sparingly. It depends on the library's internal classes, which ma
 
 **Exercise**
 
-These are the filters on the orders list:
+This is another way to filter the orders list, with one link per status:
 
 \`\`\`blade
 <div style="display: flex; gap: 10px; margin-bottom: 20px;">

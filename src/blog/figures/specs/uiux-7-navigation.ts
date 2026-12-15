@@ -93,7 +93,7 @@ const where: ScreenFigure = {
               blocks: [
                 {
                   kind: 'menu',
-                  items: [{ es: 'Enviar', en: 'Ship' }, { es: 'Pedidos', en: 'Orders' }, { es: 'Clientes', en: 'Customers' }],
+                  items: [{ es: 'Enviar pedidos', en: 'Ship orders' }, { es: 'Pedidos', en: 'Orders' }, { es: 'Clientes', en: 'Customers' }],
                   active: 1,
                 },
               ],
@@ -222,7 +222,7 @@ const phone: ScreenFigure = {
       blocks: [
         { kind: 'row', align: 'between', blocks: [{ kind: 'button', text: '☰' }, { kind: 'text', text: 'Orders.Web', strong: true }] },
         { kind: 'text', text: { es: 'Inicio / Ventas / Pedidos / 1042', en: 'Home / Sales / Orders / 1042' }, tone: 'muted' },
-        { kind: 'heading', text: { es: 'Detalle', en: 'Detail' }, size: 'lg' },
+        { kind: 'heading', text: { es: 'Pedido 1042', en: 'Order 1042' }, size: 'lg' },
         { kind: 'text', text: { es: 'Ana Ruiz, confirmado', en: 'Ana Ruiz, confirmed' } },
         { kind: 'lines', count: 4 },
       ],

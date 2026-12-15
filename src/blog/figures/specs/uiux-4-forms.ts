@@ -80,8 +80,8 @@ const label: ScreenFigure = {
       step: 2,
       blocks: [
         { kind: 'field', label: delivery, value: deliveryValue },
-        { kind: 'field', label: purchaseOrder, value: '4500123', hint: { es: '7 dígitos, en el documento del cliente', en: "7 digits, on the customer's document" } },
-        { kind: 'field', label: { es: 'Teléfono de entrega (opcional)', en: 'Delivery phone (optional)' } },
+        { kind: 'field', label: purchaseOrder, value: '4500123' },
+        { kind: 'field', label: phone },
       ],
     },
   ],

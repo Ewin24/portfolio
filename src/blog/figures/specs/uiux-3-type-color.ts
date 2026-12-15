@@ -120,7 +120,7 @@ const form = (tone: 'faint' | 'muted'): ScreenBlock[] => [
   { kind: 'field', label: { es: 'Número de guía', en: 'Tracking number' }, value: 'AB-2291' },
   { kind: 'text', tone, text: { es: 'El cliente lo recibe por correo.', en: 'The customer gets it by email.' } },
   { kind: 'text', tone, text: { es: 'Editado el 12/12/2026', en: 'Edited on 2026-12-12' } },
-  { kind: 'row', align: 'start', blocks: [{ kind: 'button', look: 'primary', text: { es: 'Enviar', en: 'Ship' } }] },
+  { kind: 'row', align: 'start', blocks: [{ kind: 'button', look: 'primary', text: { es: 'Enviar pedido', en: 'Ship order' } }] },
 ]
 
 const faint: ScreenFigure = {

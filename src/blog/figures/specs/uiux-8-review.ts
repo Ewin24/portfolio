@@ -8,8 +8,8 @@ const orderForm = (focus: boolean): ScreenBlock[] => [
   { kind: 'heading', text: { es: 'Pedido 1042', en: 'Order 1042' }, size: 'lg' },
   { kind: 'field', label: { es: 'Cliente', en: 'Customer' }, value: 'Ana Ruiz' },
   { kind: 'row', align: 'start', blocks: [
-    { kind: 'button', text: { es: 'Guardar', en: 'Save' }, look: 'secondary', focus },
-    { kind: 'button', text: { es: 'Imprimir', en: 'Print' }, look: 'secondary' },
+    { kind: 'button', text: { es: 'Guardar', en: 'Save' }, look: 'primary' },
+    { kind: 'button', text: { es: 'Imprimir', en: 'Print' }, look: 'secondary', focus },
     { kind: 'button', text: { es: 'Volver', en: 'Back' }, look: 'secondary' },
   ] },
 ]
@@ -18,7 +18,7 @@ const focus: ScreenFigure = {
   type: 'screen',
   steps: [
     { es: 'Alguien llegó con Tab hasta un botón. Aquí no puede saber cuál.', en: 'Someone reached a button with Tab. Here they cannot tell which one.' },
-    { es: 'El anillo dice que Enter va a pulsar Guardar.', en: 'The ring says that Enter will press Save.' },
+    { es: 'El anillo dice que Enter va a pulsar Imprimir.', en: 'The ring says that Enter will press Print.' },
   ],
   frames: [
     { title: { es: 'No se sabe dónde está el foco', en: 'You cannot tell where focus is' }, verdict: 'bad', step: 1, blocks: orderForm(false) },

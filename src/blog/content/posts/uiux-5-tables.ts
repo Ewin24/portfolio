@@ -27,19 +27,19 @@ La primera versión de un listado suele ser un \`select *\` con bordes. Salen lo
 
 Nielsen Norman Group observa que la gente hace [cuatro cosas con una tabla](https://www.nngroup.com/articles/data-tables/): buscar registros que cumplen algo, comparar, ver o editar una fila y actuar sobre varias. Escribe cuáles de las cuatro hace tu usuario. Cada decisión que sigue sale de ahí.
 
-**1. Cada columna contesta una pregunta**
+**Paso 1. Cada columna contesta una pregunta**
 
 Escribe al lado de cada columna la pregunta que contesta. "Cliente" contesta de quién es. "Estado" contesta si ya se puede enviar. Si una columna no tiene pregunta, sale de la tabla y queda en el detalle, donde sí hay espacio.
 
 Después ordénalas. Primero lo que identifica la fila, luego lo que más se mira, y juntas las que se leen juntas. Cuida la primera: tiene que ser algo que la persona reconozca. El número de pedido sirve porque el cliente lo dice por teléfono. Un código que nadie usa fuera de la base de datos no sirve.
 
-**2. El texto a la izquierda, los números a la derecha**
+**Paso 2. El texto a la izquierda, los números a la derecha**
 
 El texto se alinea a la izquierda porque se lee desde ahí. Los números que se comparan van a la derecha, con los mismos decimales. Así las unidades quedan debajo de las unidades y el número más grande se nota por su largo.
 
 ![Dos tablas con los mismos cuatro totales. En la primera están a la izquierda y con distintos decimales. En la segunda están a la derecha y todos con dos decimales.](figure/uiux-5-tables-align "Solo cambia cómo se escriben y se alinean los totales. Esquema conceptual.")
 
-Falta un detalle. En muchas letras el 1 es más angosto que el 8, y las columnas se tuercen aunque estén a la derecha. La clase \`tabular-nums\` de Tailwind pide cifras del mismo ancho.
+Agrega las cifras tabulares de la lección 3, \`tabular-nums\` en Tailwind. Sin ellas, la columna se puede torcer aunque esté a la derecha.
 
 La excepción son los números que no se comparan. Un número de pedido o un teléfono funcionan como un nombre, y van a la izquierda. El encabezado se alinea igual que su columna.
 
@@ -73,7 +73,7 @@ El enlace está en el número del pedido. Es un \`<a>\` normal, así que funcion
 
 \`sticky top-0\` mantiene el encabezado a la vista al bajar. Deja de funcionar como esperas si metes la tabla en un contenedor con \`overflow-x-auto\`, porque entonces se pega a ese contenedor y no a la ventana. \`caption\` le da nombre a la tabla y \`scope="col"\` dice a qué celdas pertenece cada encabezado. Los dos los usa un lector de pantalla.
 
-**3. Filtros a la vista, y que se note cuáles están puestos**
+**Paso 3. Filtros a la vista, y que se note cuáles están puestos**
 
 Pon visibles los dos o tres filtros que se usan todos los días y guarda el resto detrás de "Más filtros". Para saber cuáles son, pregunta o mira qué busca la gente.
 
@@ -106,15 +106,15 @@ public function index(Request $request): View
 }
 \`\`\`
 
-Sin [\`withQueryString()\`](https://laravel.com/docs/12.x/pagination#appending-query-string-values), los enlaces de las páginas pierden los filtros y la página 2 muestra otra lista. El orden solo acepta columnas que tú escribiste, porque ese texto viene de la dirección y cualquiera puede cambiarlo.
+Sin [\`withQueryString()\`](https://laravel.com/docs/13.x/pagination#appending-query-string-values), los enlaces de las páginas pierden los filtros y la página 2 muestra otra lista. El orden solo acepta columnas que tú escribiste, porque ese texto viene de la dirección y cualquiera puede cambiarlo.
 
 El segundo \`orderBy\` también tiene un motivo. Si veinte pedidos tienen el mismo total, la base no promete en qué orden los entrega, y uno puede salir en dos páginas. Con \`id\` al final, el orden es siempre el mismo.
 
-**4. Un orden inicial que sirva**
+**Paso 4. Un orden inicial que sirva**
 
 Nadie debería ordenar la tabla cada mañana para empezar. Elige el orden que ayuda en la tarea: lo más nuevo primero si se revisa lo que entró, la fecha de entrega más cercana si se despacha. Marca con una flecha la columna que manda. En el \`<th>\` de esa columna agrega \`aria-sort="descending"\` para quien no ve la flecha.
 
-**5. Páginas, y un número que diga dónde estás**
+**Paso 5. Páginas, y un número que diga dónde estás**
 
 El desplazamiento infinito va bien para mirar sin buscar nada. En una pantalla de trabajo estorba. Nielsen Norman Group [no lo recomienda](https://www.nngroup.com/articles/infinite-scrolling-tips/) cuando la gente busca algo concreto o compara, porque cuesta volver a un punto de la lista.
 
@@ -129,15 +129,15 @@ Acompaña las páginas con el total. "1-25 de 312 pedidos" dice cuánto hay. Si 
 
 Contar tiene un costo. Si la tabla tiene millones de filas y nadie usa el total, \`simplePaginate()\` evita esa consulta y deja solo Anterior y Siguiente.
 
-**6. Acciones: una en la fila, el resto en otro lado**
+**Paso 6. Acciones: una en la fila, el resto en otro lado**
 
 Cuatro botones por 25 filas son cien botones. Deja en la fila el enlace al detalle y, como mucho, la acción que se hace todo el día. Las demás van dentro del detalle.
 
 Cuando la misma acción se repite sobre muchas filas, usa casillas y una barra que aparece al marcar alguna. La barra dice cuántas hay y el botón dice qué hará: "Marcar como enviados". Aclara si "todas" son las 25 que se ven o las 312 del filtro, porque quien se equivoque ahí va a cambiar cientos de pedidos.
 
-**7. Densidad: cuántas filas caben**
+**Paso 7. Densidad: cuántas filas caben**
 
-Quien pasa el día en la tabla quiere ver muchas filas. Quien entra una vez al mes necesita aire. Empieza con filas de altura media y redúcelas solo si la tabla es la herramienta principal de alguien. Si achicas, baja el espacio y deja el tamaño de la letra como está.
+Vale lo que viste en la lección 2: quien pasa el día en la tabla quiere ver muchas filas, y quien entra una vez al mes necesita aire. Empieza con filas de altura media y redúcelas solo si la tabla es la herramienta principal de alguien. Si achicas, baja el espacio y deja el tamaño de la letra como está.
 
 **La misma tabla en Blazor**
 
@@ -185,7 +185,7 @@ private Task ApplyFiltersAsync()
 
 Los filtros de este ejemplo viven en el componente y no en la dirección. Para tener lo mismo que en Laravel, recíbelos con \`[SupplyParameterFromQuery]\` y navega al cambiarlos.
 
-**8. En 375 píxeles**
+**Paso 8. En 375 píxeles**
 
 Una tabla de cinco columnas no cabe en un teléfono. Tienes tres salidas, en este orden:
 
@@ -225,7 +225,7 @@ Escribe qué columnas quedan y en qué orden, cómo se alinea cada una, con qué
 
 **Una solución posible**
 
-Las columnas son producto, categoría, existencias y precio. \`id\` y \`created_at\` no contestan nada de lo que Ana pregunta. \`category_id\` se queda, pero con el nombre de la categoría. \`active\` sale y se convierte en un filtro. La tabla muestra solo los activos, porque no se compra lo que ya no se vende.
+Las columnas son producto, categoría, existencias y precio. \`id\` y \`created_at\` no contestan nada de lo que Ana pregunta. \`category_id\` se queda, pero con el nombre de la categoría. \`active\` sale y se convierte en un filtro, que viene puesto y se ve encima de la tabla. Así aparecen solo los activos, porque no se compra lo que ya no se vende.
 
 Producto y categoría van a la izquierda. Existencias va a la derecha sin decimales, y precio a la derecha con dos: 35.50, 240.00, 18.25. El nombre del producto es el enlace al detalle, y ahí dentro quedan editar, copiar y borrar.
 
@@ -255,19 +255,19 @@ The first version of a listing is usually a \`select *\` with borders. Out come 
 
 Nielsen Norman Group observes that people do [four things with a table](https://www.nngroup.com/articles/data-tables/): find records that match something, compare, view or edit one row, and act on several. Write down which of the four your user does. Every decision below comes from there.
 
-**1. Each column answers a question**
+**Step 1. Each column answers a question**
 
 Next to each column, write the question it answers. "Customer" answers whose it is. "Status" answers whether it can ship yet. If a column has no question, it leaves the table and stays in the detail page, where there is room for it.
 
 Then put them in order. First what identifies the row, then what people look at most, with the columns that are read together side by side. Take care with the first one: it has to be something the person recognizes. The order number works because the customer says it on the phone. A code that nobody uses outside the database does not.
 
-**2. Text on the left, numbers on the right**
+**Step 2. Text on the left, numbers on the right**
 
 Text lines up on the left because that is where reading starts. Numbers that get compared go on the right, with the same decimals. That way units sit under units, and the largest number shows by its length.
 
 ![Two tables with the same four totals. In the first they are on the left with uneven decimals. In the second they are on the right, all with two decimals.](figure/uiux-5-tables-align "Only the way the totals are written and aligned changes. Conceptual sketch.")
 
-One detail is missing. In many typefaces the 1 is narrower than the 8, and columns go crooked even when they are on the right. Tailwind's \`tabular-nums\` class asks for digits of the same width.
+Add the tabular figures from lesson 3, \`tabular-nums\` in Tailwind. Without them, the column can go crooked even when it is on the right.
 
 The exception is numbers nobody compares. An order number or a phone number works as a name, and goes on the left. The header lines up the same way as its column.
 
@@ -301,7 +301,7 @@ The link is on the order number. It is a normal \`<a>\`, so it works with the ke
 
 \`sticky top-0\` keeps the header in view as you scroll down. It stops doing what you expect if you put the table in a container with \`overflow-x-auto\`, because it then sticks to that container and not to the window. \`caption\` gives the table a name and \`scope="col"\` says which cells each header belongs to. A screen reader uses both.
 
-**3. Filters in view, and clear signs of which ones are on**
+**Step 3. Filters in view, and clear signs of which ones are on**
 
 Show the two or three filters that get used every day and keep the rest behind "More filters". To find out which ones those are, ask, or look at what people search for.
 
@@ -334,15 +334,15 @@ public function index(Request $request): View
 }
 \`\`\`
 
-Without [\`withQueryString()\`](https://laravel.com/docs/12.x/pagination#appending-query-string-values), the page links lose the filters and page 2 shows a different list. The sort only accepts columns you wrote yourself, because that text comes from the address and anyone can change it.
+Without [\`withQueryString()\`](https://laravel.com/docs/13.x/pagination#appending-query-string-values), the page links lose the filters and page 2 shows a different list. The sort only accepts columns you wrote yourself, because that text comes from the address and anyone can change it.
 
 The second \`orderBy\` has a reason too. If twenty orders have the same total, the database does not promise in which order it returns them, and one can turn up on two pages. With \`id\` at the end, the order is always the same.
 
-**4. A starting sort that helps**
+**Step 4. A starting sort that helps**
 
 Nobody should have to sort the table every morning before they can begin. Choose the sort that helps the task: newest first when people review what came in, closest delivery date first when they ship. Mark the column in charge with an arrow. On that column's \`<th>\`, add \`aria-sort="descending"\` for people who cannot see the arrow.
 
-**5. Pages, and a number that says where you are**
+**Step 5. Pages, and a number that says where you are**
 
 Infinite scrolling is fine for browsing without looking for anything. On a work screen it gets in the way. Nielsen Norman Group [does not recommend it](https://www.nngroup.com/articles/infinite-scrolling-tips/) when people look for something specific or compare, because it is hard to get back to a point in the list.
 
@@ -357,15 +357,15 @@ Put the total next to the pages. "1-25 of 312 orders" says how much there is. If
 
 Counting has a cost. If the table has millions of rows and nobody uses the total, \`simplePaginate()\` avoids that query and leaves only Previous and Next.
 
-**6. Actions: one in the row, the rest somewhere else**
+**Step 6. Actions: one in the row, the rest somewhere else**
 
 Four buttons times 25 rows is a hundred buttons. Keep the link to the detail in the row and, at most, the one action people do all day. The others go inside the detail page.
 
 When the same action is repeated over many rows, use checkboxes and a bar that appears when one is ticked. The bar says how many there are and the button says what it will do: "Mark as shipped". Make it clear whether "all" means the 25 on screen or the 312 in the filter, because whoever gets that wrong will change hundreds of orders.
 
-**7. Density: how many rows fit**
+**Step 7. Density: how many rows fit**
 
-Someone who spends the day in the table wants to see many rows. Someone who comes in once a month needs some air. Start with rows of medium height and tighten them only if the table is somebody's main tool. If you tighten, cut the space and leave the type size alone.
+What you saw in lesson 2 applies here: someone who spends the day in the table wants to see many rows, and someone who comes in once a month needs some air. Start with rows of medium height and tighten them only if the table is somebody's main tool. If you tighten, cut the space and leave the type size alone.
 
 **The same table in Blazor**
 
@@ -413,7 +413,7 @@ private Task ApplyFiltersAsync()
 
 The filters in this example live in the component and not in the address. To get the same as in Laravel, receive them with \`[SupplyParameterFromQuery]\` and navigate when they change.
 
-**8. At 375 pixels**
+**Step 8. At 375 pixels**
 
 A five-column table does not fit on a phone. You have three ways out, in this order:
 
@@ -453,7 +453,7 @@ Write down which columns stay and in what order, how each one lines up, how the 
 
 **One possible solution**
 
-The columns are product, category, stock and price. \`id\` and \`created_at\` answer nothing Ana asks. \`category_id\` stays, but with the name of the category. \`active\` leaves and becomes a filter. The table shows only active products, because nobody buys more of what is no longer sold.
+The columns are product, category, stock and price. \`id\` and \`created_at\` answer nothing Ana asks. \`category_id\` stays, but with the name of the category. \`active\` leaves and becomes a filter, which is on from the start and shows above the table. That leaves only active products, because nobody buys more of what is no longer sold.
 
 Product and category go on the left. Stock goes on the right with no decimals, and price on the right with two: 35.50, 240.00, 18.25. The product name is the link to the detail page, and edit, copy and delete live in there.
 

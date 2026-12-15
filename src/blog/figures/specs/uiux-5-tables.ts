@@ -162,7 +162,7 @@ const url: FlowFigure = {
       title: { es: 'Filtrar', en: 'Filtering' },
       nodes: [
         { label: { es: 'Elige Confirmado', en: 'Picks Confirmed' }, step: 1 },
-        { label: { es: 'Cambia la dirección', en: 'The address changes' }, sub: { es: '?status=confirmed', en: '?status=confirmed' }, emphasis: 'accent', step: 1 },
+        { label: { es: 'Cambia la dirección', en: 'The address changes' }, sub: { es: '?status=Confirmed', en: '?status=Confirmed' }, emphasis: 'accent', step: 1 },
         { label: { es: 'Consulta y página', en: 'Query and page' }, sub: { es: '25 filas de 312', en: '25 rows of 312' }, step: 2 },
       ],
     },
