@@ -464,6 +464,7 @@
   font-weight: 400;
   color: var(--color-ink-light);
 }
+.fig-node[data-emphasis='invert'] .fig-node-sub { color: inherit; }
 
 .fig-aside {
   align-self: center;

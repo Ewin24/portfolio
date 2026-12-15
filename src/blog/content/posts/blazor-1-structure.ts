@@ -151,10 +151,10 @@ Dos archivos de esa lista ahorran repetición en todas las páginas:
 
 @* Components/_Imports.razor *@
 @using MudBlazor
-@using Orders.Application.Interfaces
-@using Orders.Contracts
-@using Orders.Web.Components.Layout
-@using Orders.Web.Components.Shared
+@using global::Orders.Application.Interfaces
+@using global::Orders.Contracts
+@using global::Orders.Web.Components.Layout
+@using global::Orders.Web.Components.Shared
 \`\`\`
 
 En el primero, el modo de renderizado se declara una vez, en la raíz. Todas las páginas quedan interactivas sin declararlo una por una. En el segundo van los espacios de nombres que usa casi cualquier componente: la librería visual, las interfaces de los servicios y los contratos. Una página nueva no empieza con una lista de importaciones.
@@ -398,10 +398,10 @@ Two files from that list save repetition in every page:
 
 @* Components/_Imports.razor *@
 @using MudBlazor
-@using Orders.Application.Interfaces
-@using Orders.Contracts
-@using Orders.Web.Components.Layout
-@using Orders.Web.Components.Shared
+@using global::Orders.Application.Interfaces
+@using global::Orders.Contracts
+@using global::Orders.Web.Components.Layout
+@using global::Orders.Web.Components.Shared
 \`\`\`
 
 In the first one, the render mode is declared once, at the root. Every page is interactive without declaring it one by one. The second one holds the namespaces nearly every component uses: the UI library, the service interfaces and the contracts. A new page does not open with a list of imports.

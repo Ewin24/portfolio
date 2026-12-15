@@ -14,7 +14,8 @@ src/blog/figures/
   specs/<article>.ts     one file per article, descriptions keyed by figure id
 src/styles/figures.css         the shell, the reveal kinds, and bars, flow, matrix
 src/styles/figures-<batch>.css the styles of the renderers added later (line,
-                               ladder, layers + segments, compare + tracks);
+                               ladder, layers + segments, compare + tracks,
+                               course: tree + decision + screen);
                                a new type gets its own file, imported from
                                src/index.css after figures.css
 driver/figures*.mjs            the checks (npm run test:figures runs them all)
@@ -190,6 +191,23 @@ per step, stopped by any interaction; left and right arrows while the figure or
 a control has focus; the narration line (`aria-live="polite"`); the final state
 at once under `prefers-reduced-motion`, with the controls still stepping; the
 data table; the alt-text fallback.
+
+## The types made for the courses
+
+- `tree`: folders or nested components. One pane, or two to compare. A name
+  ending in `/` is a folder. Names are the same in both languages; what they
+  hold goes in `note`. In two panes keep names short: each is half as wide.
+- `decision`: yes/no questions in order. The first "yes" decides, every "no"
+  goes on, `otherwise` is where they end.
+- `screen`: a mock-up built from blocks (`region`, `row`, `field`, `button`,
+  `table`…), one frame or two. It borrows the look of controls and none of
+  their behaviour. A block appears with its frame unless it has its own `step`;
+  `mark` puts a number on it and `legend` says what the number means.
+  `verdict` adds a cross or a tick, and the title still says the difference in
+  words. `tone: 'faint'` is unreadable on purpose, to show that mistake.
+
+`node driver/lesson.mjs <file>` checks and photographs every figure of one
+description file against the dev server (`driver/lesson-gallery.html`).
 
 ## Limits of the three first renderers
 
