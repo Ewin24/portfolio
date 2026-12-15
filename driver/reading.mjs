@@ -5,7 +5,8 @@
  * is opened (driver/readstate.mjs covers the started state in between).
  * Read marks live in `localStorage['portfolio-read-posts']`: an array whose
  * items are a slug string (legacy, no date) or a `[slug, isoDate]` pair.
- * Reading mode lives on <html> as `data-reading="on"` + `data-reading-size`.
+ * Reading mode lives on <html> as `data-reading="on"` + `data-reading-size` +
+ * `data-reading-width`.
  *
  * Needs a server (BASE_URL, default http://localhost:4193/portfolio/).
  * Exits 0 when every check passes.
@@ -85,6 +86,9 @@ const readingState = (page) =>
     return {
       attr: document.documentElement.dataset.reading ?? null,
       size: document.documentElement.dataset.readingSize ?? null,
+      width: document.documentElement.dataset.readingWidth ?? null,
+      prose: Math.max(...[...document.querySelectorAll('.blog-article-body > p')].map((p) => p.getBoundingClientRect().width)),
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       header: vis(document.querySelector('.chrome-bar button')),
       progress: vis(document.querySelector('.reading-progress')),
       recs: [...document.querySelectorAll('.blog-full article [data-reading-hide]')].some(vis),
@@ -201,6 +205,66 @@ async function run() {
         await page.waitForSelector('.blog-article-body')
         const sized = await readingState(page)
         check('(7) text size survives a reload', sized.size === '3' && sized.font === fonts['3'], JSON.stringify(sized))
+
+        // (7b) column width, on its own and together with the text size
+        const widths = {}
+        for (const n of ['1', '3', '2']) {
+          await page.locator(`[data-reading-width-btn="${n}"]`).click()
+          widths[n] = await readingState(page)
+        }
+        check('(7b) the width starts at the middle step, the column reading mode always had', sized.width === '2' && sized.column === on.column && widths['2'].column === on.column, JSON.stringify([on.column, sized.column, widths['2'].column]))
+        check('(7b) three widths, each wider than the last, and the prose follows',
+          widths['1'].column < widths['2'].column && widths['2'].column < widths['3'].column &&
+          widths['1'].prose < widths['2'].prose && widths['2'].prose < widths['3'].prose, JSON.stringify(Object.values(widths).map((w) => [w.column, w.prose])))
+        check('(7b) changing the width leaves the text size alone', Object.values(widths).every((w) => w.size === '3' && w.font === fonts['3']))
+        check('(7b) no width makes the page scroll sideways', Object.values(widths).every((w) => w.overflow <= 0))
+        // Halfway through, the line being read and the buttons stay where they are.
+        const place = () => page.evaluate(() => ({
+          text: Math.round(window.__held.getBoundingClientRect().top),
+          button: Math.round(document.querySelector('[data-reading-width-btn="1"]').getBoundingClientRect().left),
+        }))
+        await page.evaluate(() => {
+          const ps = [...document.querySelectorAll('.blog-article-body > p')]
+          window.__held = ps[Math.floor(ps.length / 2)]
+          window.scrollTo({ top: window.scrollY + window.__held.getBoundingClientRect().top - 60, behavior: 'instant' })
+        })
+        // Under reduced motion too: there every property carries a 0.01ms transition.
+        // (2px on a button is its own hover press.)
+        for (const motion of ['no-preference', 'reduce']) {
+          await page.emulateMedia({ reducedMotion: motion })
+          const held = [await place()]
+          for (const [kind, n] of [['width', '1'], ['width', '3'], ['size', '1'], ['size', '3'], ['width', '2']]) {
+            await page.locator(`[data-reading-${kind}-btn="${n}"]`).click()
+            await page.waitForTimeout(150)
+            held.push(await place())
+          }
+          check(`(7b) changing width or size keeps the paragraph being read and the buttons in place (motion: ${motion})`,
+            held.every((h) => Math.abs(h.text - held[0].text) <= 2 && Math.abs(h.button - held[0].button) <= 2), JSON.stringify(held))
+        }
+        await page.emulateMedia({ reducedMotion: 'no-preference' })
+        await page.locator('[data-reading-width-btn="3"]').click()
+        await page.locator('[data-reading-size-btn="1"]').click()
+        const small = await readingState(page)
+        check('(7b) the wide column keeps small text within 50em a line', small.prose <= small.font * 50 + 1, JSON.stringify([small.prose, small.font]))
+        check('(7b) the active width is exposed with aria-pressed, and every width has a name',
+          (await page.locator('[data-reading-width-btn="3"]').getAttribute('aria-pressed')) === 'true' &&
+          (await page.locator('[data-reading-width-btn="1"]').getAttribute('aria-pressed')) === 'false' &&
+          JSON.stringify(await page.locator('[data-reading-width-btn]').allTextContents()) === JSON.stringify(['Narrow column', 'Medium column', 'Wide column']))
+        await page.reload({ waitUntil: 'networkidle' })
+        await page.waitForSelector('.blog-article-body')
+        const wide = await readingState(page)
+        check('(7b) the width survives a reload', wide.width === '3' && wide.column === widths['3'].column, JSON.stringify(wide))
+        await page.setViewportSize({ width: 375, height: 812 })
+        const phone = await readingState(page)
+        check('(7b) on a phone the width is not offered and the page does not overflow',
+          !(await page.locator('[data-reading-width-btn="1"]').isVisible()) && (await page.locator('[data-reading-size-btn="1"]').isVisible()) && phone.overflow <= 0, JSON.stringify(phone))
+        await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }))
+        const barTop = await page.evaluate(() => document.querySelector('.reading-toolbar').getBoundingClientRect().top)
+        check('(7b) on a phone the way out stays in view while scrolling', barTop >= 0 && barTop < 10, String(barTop))
+        await page.setViewportSize({ width: VIEWPORTS[3].width, height: VIEWPORTS[3].height })
+        await page.keyboard.press('Escape')
+        check('(7b) leaving reading mode removes the width', (await readingState(page)).width === null)
+        await page.locator('[data-reading-toggle]').click()
 
         // (8) leaving the article restores the chrome, and the choice is still remembered
         await page.evaluate(() => {
