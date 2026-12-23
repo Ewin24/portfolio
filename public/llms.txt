@@ -63,7 +63,7 @@ Technologies: .NET 8+, C#, SQL Server, Dapper, Clean Architecture, React 19, Typ
 - [Full Technology Stack](https://portfolio.edwintrigos.workers.dev/#skills): .NET / C#, PHP / Laravel, SQL Server, React, TypeScript, AWS, Flutter, Clean Architecture, Docker, LLM / AI Agents, Cloudflare Workers, IndexedDB, Playwright, Vitest, AI Discoverability. 15 technologies with production milestones.
 
 ## Experience
-- [Work History](https://portfolio.edwintrigos.workers.dev/#experience): BAGUER S.A.S (Credit Area Tech Lead · .NET Developer, full-time, 2024-Present), STARSOL (Cloud Software Architect & Independent Developer, contract, Jan 2024-Present), Harmony-Music (Open Source Maintainer, Jun 2026-Present), Client — Clothing Franchises (Full Stack .NET Developer, contract, 2025-2026), CAMPUSLANDS (bootcamp, Feb 2023-Jan 2024), BAGUER S.A.S (.NET Backend Developer, full-time, 2021-2023), ESPEJOS GLAM (Web Developer, full-time, Jan 2022-Jan 2023).
+- [Work History](https://portfolio.edwintrigos.workers.dev/#experience): BAGUER S.A.S (Credit Area Tech Lead · .NET Developer, full-time, 2024-Present; previously .NET Backend Developer, 2021-2023), STARSOL (Cloud Software Architect & Independent Developer, contract, Jan 2024-Present), Harmony-Music (Open Source Maintainer, Jun 2026-Present), Client — Clothing Franchises (Full Stack .NET Developer, contract, 2025-2026), CAMPUSLANDS (bootcamp, Feb 2023-Jan 2024), ESPEJOS GLAM (Web Developer, full-time, Jan 2022-Jan 2023).
 
 ## About
 - [About Edwin Trigos](https://portfolio.edwintrigos.workers.dev/#about): Tech Lead and .NET Developer. Open to remote roles from Colombia (UTC−5). English B1. GitHub: Ewin24. LinkedIn: edwintrigosguevara. Email: edwintrigos24@gmail.com.

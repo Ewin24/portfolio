@@ -90,6 +90,29 @@ function ExperienceCard({ job, index }: CardProps) {
             {role}
           </p>
 
+          {job.previousRoles && (
+            <div className="mb-5" data-role-evolution>
+              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-ink-muted mb-3">
+                {t('experience.evolution')}
+              </p>
+              {/* Newest first, like the section: the filled square is today's role. */}
+              <dl className="border-l-2 border-rule ml-[5px] space-y-3">
+                {[job, ...job.previousRoles].map((step, i) => (
+                  <div key={step.period} className="relative pl-5">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-[7px] top-1 w-3 h-3 border-2 border-ink ${i === 0 ? 'bg-ink' : 'bg-paper'}`}
+                    />
+                    <dt className="font-mono text-xs text-ink-muted">{periodLabel(step.period, lang)}</dt>
+                    <dd className={`font-sans text-sm ${i === 0 ? 'font-bold text-ink' : 'text-ink-light'}`}>
+                      {lang === 'es' ? step.role : step.roleEn}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-ink-muted mb-3">
             {t('experience.achievements')}
           </p>

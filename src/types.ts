@@ -149,6 +149,8 @@ export interface WorkExperience {
 
   /** Ej: "Mar 2021 – Presente" */
   period: string
+  /** Cargos anteriores en la misma empresa, del más reciente al más antiguo. */
+  previousRoles?: { role: string; roleEn: string; period: string }[]
   current: boolean
   /** Tipo de vínculo: un reclutador lo lee para entender roles simultáneos. */
   employment: 'full-time' | 'contract' | 'open-source' | 'bootcamp'
