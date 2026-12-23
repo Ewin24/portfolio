@@ -25,6 +25,7 @@ export const workExperience: WorkExperience[] = [
     current: true,
     employment: 'open-source',
     location: 'Colombia (Remoto)',
+    locationEn: 'Colombia (Remote)',
     achievements: [
       'Tomé el mantenimiento del fork de Harmony-Music (app Flutter de música streaming para Android, Windows y Linux) tras el abandono del creador original en diciembre 2025, aplicando una metodología de triage en 4 fases que llevó la app de "no compila" a release v1.12.2 con toolchain moderno',
       'Modernicé el stack de build completo — Gradle 8.14, AGP 8.11.1, Kotlin 2.2.20 con DSL moderno — removiendo flags residuales del Flutter migrator y migrando al Kotlin built-in de Flutter para preparar la app para Flutter 3.5+',
@@ -54,6 +55,7 @@ export const workExperience: WorkExperience[] = [
     current: true,
     employment: 'contract',
     location: 'Colombia (Remoto)',
+    locationEn: 'Colombia (Remote)',
     achievements: [
       'Lideré el diseño arquitectónico, desarrollo end-to-end y despliegue en la nube de STARSOL, una plataforma SaaS B2B para el sector solidario que gestiona el Sistema Integral de Administración de Riesgos (SARLAFT, SARC, SIAR), digitalizando y automatizando flujos complejos de originación de crédito y monitoreo normativo',
       'Diseñé una arquitectura asíncrona con 3 background workers procesando jobs simultáneamente para desacoplar tareas pesadas del hilo principal del servidor web (PHP/Laravel), eliminando cuellos de botella en el procesamiento de archivos financieros',      
@@ -88,9 +90,13 @@ export const workExperience: WorkExperience[] = [
     role: 'Líder Técnico del Área de Crédito · Desarrollador .NET',
     roleEn: 'Credit Area Tech Lead · .NET Developer',
     period: '2024 – Presente',
+    previousRoles: [
+      { role: 'Desarrollador Backend .NET', roleEn: '.NET Backend Developer', period: '2021 – 2023' },
+    ],
     current: true,
     employment: 'full-time',
     location: 'Colombia (Remoto)',
+    locationEn: 'Colombia (Remote)',
     achievements: [
       'Dirijo el desarrollo de toda el área de crédito para una fintech de crédito de consumo: originación, cálculo de cupos, riesgo crediticio, validación de identidad e integración con burós',
       'Llevé la API principal de 8 archivos de prueba a 3.009 pruebas automatizadas en verde en ~10 semanas, con 0 fallos en cada gate de verificación',
@@ -118,35 +124,6 @@ export const workExperience: WorkExperience[] = [
   },
 
   // ═════════════════════════════════════════════════════════════════════════
-  // BAGUER S.A.S — Rol Backend previo
-  // ═════════════════════════════════════════════════════════════════════════
-  {
-    id: 'baguer-software-backend',
-    company: 'BAGUER S.A.S',
-    companyUrl: undefined,
-    role: 'Desarrollador Backend .NET',
-    roleEn: '.NET Backend Developer',
-    period: '2021 – 2023',
-    current: false,
-    employment: 'full-time',
-    location: 'Colombia (Remoto)',
-    achievements: [
-      'Desarrollé y mantuve integraciones con APIs de terceros (burós de crédito CIFIN, pasarelas de pago, servicios de mensajería Infobip) procesando miles de transacciones diarias',
-      'Implementé APIs REST en .NET con Dapper y SQL Server, optimizando consultas mediante índices y caching',
-      'Construí sistemas de reportes automatizados con Crystal Reports integrados al ERP, eliminando horas de trabajo manual del equipo de análisis',
-      'Participé en la migración de aplicaciones .NET Framework a .NET Core, aplicando inyección de dependencias y patrones modernos de arquitectura',
-    ],
-    achievementsEn: [
-      'Developed and maintained third-party API integrations (CIFIN credit bureaus, payment gateways, Infobip messaging services) processing thousands of daily transactions',
-      'Implemented REST APIs in .NET with Dapper and SQL Server, optimizing queries through indexes and caching',
-      'Built automated reporting systems with Crystal Reports integrated into the ERP, eliminating hours of manual work from the analytics team',
-      'Participated in migration from .NET Framework to .NET Core applications, applying dependency injection and modern architecture patterns',
-    ],
-    stack: ['C#', '.NET Core', 'Dapper', 'SQL Server', 'REST API', 'Crystal Reports'],
-    order: 2,
-  },
-
-  // ═════════════════════════════════════════════════════════════════════════
   // Cliente — Franquicias de Ropa
   // ═════════════════════════════════════════════════════════════════════════
   {
@@ -158,6 +135,7 @@ export const workExperience: WorkExperience[] = [
     current: false,
     employment: 'contract',
     location: 'Colombia (Remoto)',
+    locationEn: 'Colombia (Remote)',
     achievements: [
       'Extendí el sistema de enrutamiento de documentos del CRM corporativo para soportar 3 nuevos tipos de nómina (Comercial, Administrativa, Temporada) para una cadena de franquicias de tiendas de ropa, agregando IDs y casos específicos sin afectar los 45+ tipos legacy existentes',
       'Diseñé e implementé 21 plantillas Crystal Reports (7 por tipo de nómina) organizadas en una estructura de carpetas dedicada, siguiendo el patrón del sistema existente para mantener consistencia',

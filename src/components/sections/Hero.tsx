@@ -24,7 +24,8 @@ import { workExperience, caseStudies } from '../../content'
  */
 function earliestCareerYear(): number | null {
   const years = workExperience
-    .map((job) => job.period.match(/\d{4}/)?.[0])
+    .flatMap((job) => [job, ...(job.previousRoles ?? [])])
+    .map(({ period }) => period.match(/\d{4}/)?.[0])
     .filter((year): year is string => year !== undefined)
     .map(Number)
 

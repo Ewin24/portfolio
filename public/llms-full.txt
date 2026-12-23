@@ -717,10 +717,9 @@ https://portfolio.edwintrigos.workers.dev/#projects
 
 - **Harmony-Music** — Open Source Maintainer (Fork) & Flutter Developer (Jun 2026-Present). Stack: Flutter 3.44+, Dart, GetX, just_audio, media_kit, audio_service, youtube_explode_dart, Hive, Dio, JNI, Gradle, AGP, Kotlin DSL.
 - **STARSOL** — Cloud Software Architect & Independent Developer (Jan 2024-Present). Stack: PHP, Laravel, AWS, .NET MAUI, MySQL, Docker, CI/CD.
-- **BAGUER S.A.S** — Full Stack C# .NET & Mobile Developer (2024-Present). Stack: .NET 8, C#, SQL Server, Clean Architecture, Flutter, Dapper, React, TypeScript.
+- **BAGUER S.A.S** — Credit Area Tech Lead · .NET Developer (2024-Present); previously .NET Backend Developer (2021-2023). Stack: .NET 8, C#, SQL Server, Clean Architecture, Flutter, Dapper, React, TypeScript.
 - **Cliente — Franquicias de Ropa** — Full Stack .NET Developer (2025-2026). Stack: C#, .NET Framework, Crystal Reports, SQL Server, ERP, CRM.
 - **CAMPUSLANDS** — Full Stack Developer (.NET & JavaScript) (Feb 2023-Jan 2024). Stack: C#, .NET, MySQL, JavaScript, HTML/CSS, Scrum.
-- **BAGUER S.A.S** — .NET Backend Developer (2021-2023). Stack: C#, .NET Core, Dapper, SQL Server, REST API, Crystal Reports.
 - **ESPEJOS GLAM** — Web Developer (Jan 2022-Jan 2023). Stack: PHP, JavaScript, HTML, CSS, UI/UX, Deployment.
 
 ---

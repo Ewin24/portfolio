@@ -134,6 +134,7 @@ export type TranslationKeys = {
   'experience.stamp': string
   'education.stamp': string
   'experience.achievements': string
+  'experience.evolution': string
   'experience.employment.full-time': string
   'experience.employment.contract': string
   'experience.employment.open-source': string
@@ -315,6 +316,7 @@ const translations: Record<Language, TranslationKeys> = {
     'experience.stamp': 'En curso',
     'education.stamp': 'En curso',
     'experience.achievements': 'Logros clave',
+    'experience.evolution': 'Evolución en la empresa',
     'experience.more': 'logros más',
     'experience.employment.full-time': 'Tiempo completo',
     'experience.employment.contract': 'Contrato',
@@ -501,6 +503,7 @@ const translations: Record<Language, TranslationKeys> = {
     'experience.stamp': 'Current',
     'education.stamp': 'In progress',
     'experience.achievements': 'Key achievements',
+    'experience.evolution': 'Growth at the company',
     'experience.more': 'more achievements',
     'experience.employment.full-time': 'Full-time',
     'experience.employment.contract': 'Contract',

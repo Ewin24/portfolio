@@ -60,10 +60,9 @@ Lector RSS en el navegador con dominio, puertos y adaptadores sobre IndexedDB, y
 |---------|-----|---------|
 | Jun 2026 → Presente | Mantenedor Open Source (Fork) & Desarrollador Flutter | Harmony-Music |
 | Ene 2024 → Presente | Arquitecto de Software Cloud & Desarrollador Independiente | STARSOL |
-| 2024 → Presente | Programador Full Stack C# .NET & Mobile | BAGUER S.A.S |
+| 2024 → Presente | Líder Técnico del Área de Crédito · Desarrollador .NET (antes Desarrollador Backend .NET, 2021 → 2023) | BAGUER S.A.S |
 | 2025 → 2026 | Desarrollador Full Stack .NET | Cliente — Franquicias de Ropa |
 | Feb 2023 → Ene 2024 | Desarrollador Full Stack (.NET & JavaScript) | CAMPUSLANDS |
-| 2021 → 2023 | Desarrollador Backend .NET | BAGUER S.A.S |
 | Ene 2022 → Ene 2023 | Programador Web | ESPEJOS GLAM |
 
 **~5 años** construyendo sistemas en producción (desde 2021).
