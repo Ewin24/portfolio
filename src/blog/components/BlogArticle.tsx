@@ -121,7 +121,7 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
 
   // Scroll to top on mount / article change
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: scrollBehavior() })
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [post.id])
 
   // Opening an article makes it STARTED, however the reader got here (list,
