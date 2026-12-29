@@ -672,6 +672,17 @@ https://portfolio.edwintrigos.workers.dev/#projects
 
 **Impact**: 787 tests with lint and typecheck clean, and an enforced 70% coverage gate (the last measurement, at 426 tests, gave ~95% statement coverage and a 248 kB raw bundle, 88 kB gzipped). GitHub Actions runs lint, typecheck and tests before deploying to Cloudflare Workers. Public MIT-licensed repository.
 
+### EdraWIN 3D — 3D models for practicing drawing on paper
+https://portfolio.edwintrigos.workers.dev/#projects
+**Period**: 2026 | **Role**: Design and development
+**Stack**: TypeScript, React, Three.js, Zustand, Web Workers, Vite, Vitest, Playwright, Cloudflare Workers
+
+**Problem**: Practicing heads, hands and figures needs any angle and any light. A photo fixes both, and does not tell you where to start.
+
+**Solution**: An app that builds the model in 3D and guides the drawing step by step on paper, with stages specific to each subject, short tasks, the usual mistake and a grid with the proportions of the sheet. Your own image becomes 8 steps, analysed in the browser and never uploaded. Models come from a seed and parameters, so the same seed gives the same scene; heavy computation runs in Web Workers.
+
+**Impact**: Live at https://edrawin-3d.edwintrigos.workers.dev/, installable, works offline, no account, Spanish and English. 193 unit tests. Open source under the MIT license.
+
 ### RifaNolo — The page that started with a raffle to pay a traffic ticket
 https://portfolio.edwintrigos.workers.dev/#projects
 **Period**: 2026 | **Role**: Design and development

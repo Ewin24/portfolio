@@ -167,7 +167,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'nominas-franquicias',
     slug: 'extension-plantillas-nomina-franquicias',
     featured: true,
-    order: 10,
+    order: 11,
 
     title: 'Sistema de Nómina — Generación de Documentos para Franquicias',
     titleEn: 'Payroll System — Document Generation for Franchise Chain',
@@ -213,7 +213,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'apiquac-admin-ui',
     slug: 'admin-module-realignment-los',
     featured: true,
-    order: 11,
+    order: 12,
 
     title: 'Arquitectura UI para Módulo Administrativo de LOS',
     titleEn: 'UI Architecture for LOS Admin Module',
@@ -258,7 +258,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'portfolio-hybrid',
     slug: 'portfolio-arquitectura-hibrida',
     featured: true,
-    order: 13,
+    order: 14,
 
     title: 'Portfolio con Arquitectura Híbrida (React 19 + Vite)',
     titleEn: 'Hybrid Architecture Portfolio (React 19 + Vite)',
@@ -353,7 +353,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'harmony-music-oss',
     slug: 'harmony-music-flutter-open-source-maintainer',
     featured: true,
-    order: 9,
+    order: 10,
 
     title: 'Harmony-Music — Mantenedor de App Flutter Open Source de Música Multiplataforma',
     titleEn: 'Harmony-Music — Maintainer of Cross-Platform Flutter Open Source Music App',
@@ -447,7 +447,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'readerss',
     slug: 'readerss-lector-rss-offline',
     featured: true,
-    order: 8,
+    order: 9,
 
     title: 'ReaderSS — Lector RSS con lectura offline y relay en el borde',
     titleEn: 'ReaderSS — RSS Reader with Offline Reading and an Edge Relay',
@@ -593,7 +593,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'portfolio-ai-visibility',
     slug: 'visibilidad-ante-motores-de-ai-portfolio',
     featured: true,
-    order: 12,
+    order: 13,
 
     title: 'Hice que los asistentes de AI puedan leer este portfolio',
     titleEn: 'I made this portfolio readable by AI assistants',
@@ -639,7 +639,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'rifanolo',
     slug: 'rifanolo-organizador-de-rifas',
     featured: true,
-    order: 14,
+    order: 15,
 
     title: 'RifaNolo — La página que nació de una rifa para pagar un comparendo',
     titleEn: 'RifaNolo — The page that started with a raffle to pay a traffic ticket',
@@ -677,6 +677,54 @@ export const caseStudies: CaseStudy[] = [
     demoUrl: 'https://rifanolo.edwintrigos.workers.dev/',
     hasNDA: false,
     tags: ['javascript', 'offline-first', 'pwa', 'cloudflare-workers'],
+  },
+
+  // ═════════════════════════════════════════════════════════════════════════
+  // PROYECTO 13 — EdraWIN 3D (práctica de dibujo con modelos 3D)
+  // Facts from the repository's README and its test run of 2026-12-29.
+  // ═════════════════════════════════════════════════════════════════════════
+  {
+    id: 'edrawin-3d',
+    slug: 'edrawin-3d-practica-de-dibujo',
+    featured: true,
+    order: 8,
+
+    title: 'EdraWIN 3D — Modelos en 3D para practicar dibujo en papel',
+    titleEn: 'EdraWIN 3D — 3D models for practicing drawing on paper',
+
+    company: 'Proyecto Personal (OSS)',
+    companyAnon: false,
+    industry: 'Open Source / Web 3D',
+
+    period: '2026',
+    role: 'Diseño y desarrollo',
+    roleEn: 'Design and development',
+
+    problem:
+      'Dibujo en mis ratos libres y quería practicar cabezas, manos y figuras desde cualquier ángulo y con la luz que yo eligiera. Una foto deja fijos el ángulo y la luz, y tampoco dice por dónde empezar.',
+    problemEn:
+      'I draw in my spare time and wanted to practice heads, hands and figures from any angle and under the light I chose. A photo fixes both the angle and the light, and it does not tell you where to start either.',
+
+    solution:
+      'Hice una aplicación que arma el modelo en 3D y te lleva paso a paso hasta el papel. Hay cabezas, figuras humanas, manos, animales, terrenos y mundos generados, y cada tema tiene sus propias etapas: una cabeza va de la esfera del cráneo a los ejes, los planos, el contorno y los valores. Cada paso trae tareas cortas, el error habitual y una cuadrícula con las proporciones de tu hoja. También puedes poner tu propia imagen y la convierte en 8 pasos, analizada en el navegador, sin subirla. Los modelos salen de una semilla y unos parámetros, así que la misma semilla da siempre la misma escena, y los cálculos pesados corren en Web Workers.',
+    solutionEn:
+      'I made an app that builds the model in 3D and takes you step by step to the paper. There are heads, human figures, hands, animals, terrain and generated worlds, and each subject has its own stages: a head goes from the skull ball to axes, planes, contour and values. Every step has short tasks, the usual mistake and a grid with the proportions of your sheet. You can also use your own image and it becomes 8 steps, analysed in the browser and never uploaded. Models come from a seed and a few parameters, so the same seed always gives the same scene, and the heavy computation runs in Web Workers.',
+
+    impact:
+      'Está publicada, se instala como aplicación, funciona sin internet y no pide cuenta. La interfaz está en 2 idiomas, español e inglés. La cubren 193 pruebas unitarias, y el código es abierto con licencia MIT.',
+    impactEn:
+      'It is live, installs as an app, works offline and asks for no account. The interface comes in 2 languages, Spanish and English. It is covered by 193 unit tests, and the code is open source under the MIT license.',
+
+    highlights: [
+      { value: '8', label: 'pasos para dibujar tu propia imagen', labelEn: 'steps to draw your own image' },
+      { value: '193', label: 'pruebas unitarias', labelEn: 'unit tests' },
+      { value: '2', label: 'idiomas', labelEn: 'languages' },
+    ],
+    stack: ['TypeScript', 'React', 'Three.js', 'Zustand', 'Web Workers', 'Vite', 'Vitest', 'Playwright', 'Cloudflare Workers'],
+    githubUrl: 'https://github.com/Ewin24/EdraWIN-3D',
+    demoUrl: 'https://edrawin-3d.edwintrigos.workers.dev/',
+    hasNDA: false,
+    tags: ['open-source', 'threejs', '3d', 'react', 'typescript', 'offline-first', 'pwa', 'cloudflare-workers'],
   },
 ]
 
@@ -739,6 +787,10 @@ export const caseOutcomes: Record<string, { es: string; en: string }> = {
   'portfolio-ai-visibility': {
     es: 'Una auditoría automatizada de visibilidad ante motores de AI pasó de 58 a 83 sobre 100 el mismo día, con los datos estructurados de 0 a 99 y la parte técnica de 66 a 92.',
     en: 'An automated audit of visibility to AI engines went from 58 to 83 out of 100 on the same day, with structured data from 0 to 99 and the technical side from 66 to 92.',
+  },
+  'edrawin-3d': {
+    es: 'La hice para practicar dibujo: arma cabezas, manos, figuras y animales en 3D y te guía paso a paso para pasarlos al papel. También convierte tu propia imagen en pasos, sin subirla a ningún lado.',
+    en: 'I made it to practice drawing: it builds heads, hands, figures and animals in 3D and guides you step by step to get them onto paper. It also turns your own image into steps, without uploading it anywhere.',
   },
   'rifanolo': {
     es: 'Un amigo hizo una rifa para pagar un comparendo y el cuaderno no daba abasto, así que hice esta página: anota números y pagos, genera las imágenes para compartir y funciona sin internet.',
