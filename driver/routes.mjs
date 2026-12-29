@@ -182,6 +182,27 @@ async function run() {
       } finally { await ctx.close() }
     }
 
+    // The section a link opened is held in place while the page loads. Opening an article
+    // meanwhile lets go of it, or the article would be dragged down and count as read.
+    {
+      const { ctx, page } = await newPage(browser, VIEWPORTS[3], 'es')
+      try {
+        await page.goto(`${BASE_URL}#blog`, { waitUntil: 'networkidle' })
+        await page.waitForSelector('#blog article[data-slug]')
+        const held = await page.evaluate(async () => {
+          const slug = document.querySelector('#blog article[data-slug]').dataset.slug
+          let calls = 0
+          const original = Element.prototype.scrollIntoView
+          Element.prototype.scrollIntoView = function (...args) { calls++; return original.apply(this, args) }
+          history.pushState(null, '', `#blog/article/${slug}`)
+          window.dispatchEvent(new HashChangeEvent('hashchange'))
+          await new Promise((done) => setTimeout(done, 1500))
+          return { calls, y: Math.round(scrollY), open: !!document.querySelector('.blog-full .blog-article-body') }
+        })
+        check('opening an article lets go of the section a link opened', held.open && held.calls === 0 && held.y === 0, JSON.stringify(held))
+      } finally { await ctx.close() }
+    }
+
     // Back from an article: the same card, although it was on the second page of the list.
     {
       const { ctx, page } = await newPage(browser, VIEWPORTS[2], 'es')
