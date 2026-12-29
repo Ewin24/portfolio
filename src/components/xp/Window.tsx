@@ -234,7 +234,8 @@ export function Window({ id }: WindowProps) {
         ref={titlebarRef}
         className="xp-window-titlebar"
         tabIndex={0}
-        role="button"
+        // A group, not a button: it holds the window's own buttons.
+        role="group"
         aria-label={title}
         style={{ cursor: stillness || isMobile ? 'default' : 'move' }}
         onPointerDown={onTitlePointerDown}

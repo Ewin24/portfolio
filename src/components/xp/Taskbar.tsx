@@ -77,14 +77,14 @@ export function Taskbar() {
 
       <StartMenu open={startOpen} onClose={() => setStartOpen(false)} startButtonRef={startBtnRef} />
 
-      <div role="list" aria-label={lang === 'es' ? 'Ventanas abiertas' : 'Open windows'}>
+      <div role="group" className="xp-window-labels" aria-label={lang === 'es' ? 'Ventanas abiertas' : 'Open windows'}>
         {openWindows.map((id) => (
           <button
             key={id}
             type="button"
-            role="listitem"
             className="xp-window-label"
             data-active={activeId === id ? 'true' : 'false'}
+            aria-pressed={activeId === id}
             onClick={() => onLabelClick(id)}
           >
             {apps[id].icon}
