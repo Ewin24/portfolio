@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 
 interface Props {
   /** The functional name of the section. Always shown. */
@@ -42,7 +43,7 @@ export function SectionOpening({
 
   return (
     <div data-opening-rank={rank} className={isLead ? 'mb-14' : 'mb-10'}>
-      <motion.div {...draw} className={isLead ? 'border-t-8 border-rule mb-1' : 'border-t-4 border-rule mb-1'} />
+      <m.div {...draw} className={isLead ? 'border-t-8 border-rule mb-1' : 'border-t-4 border-rule mb-1'} />
       <div className={isLead ? 'border-t-2 border-rule mb-6' : 'border-t border-rule mb-4'} />
 
       {align === 'beside' ? (
@@ -66,7 +67,7 @@ export function SectionOpening({
         </>
       )}
 
-      <motion.div {...draw} className="border-t-4 border-rule mt-4" />
+      <m.div {...draw} className="border-t-4 border-rule mt-4" />
     </div>
   )
 }

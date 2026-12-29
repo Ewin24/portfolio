@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useTranslation } from '../../hooks/useTranslation'
 
 /**
@@ -10,7 +11,7 @@ export function CurrentStamp({ className = '', label }: { className?: string; la
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
   return (
-    <motion.span
+    <m.span
       aria-hidden="true"
       className={`ink-stamp ${className}`}
       initial={reduceMotion ? false : { scale: 1.8, opacity: 0 }}
@@ -19,6 +20,6 @@ export function CurrentStamp({ className = '', label }: { className?: string; la
       transition={{ duration: 0.22, ease: [0.5, 0, 0.75, 0] }}
     >
       {label ?? t('experience.stamp')}
-    </motion.span>
+    </m.span>
   )
 }

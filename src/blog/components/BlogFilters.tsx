@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { X, ChevronDown } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useBlogContext } from '../context/BlogContext'
@@ -112,7 +113,7 @@ export function BlogFilters() {
             const info = getTagInfo(tag)
             const label = lang === 'es' ? info.label : info.labelEn
             return (
-              <motion.span
+              <m.span
                 key={`tag-${tag}`}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -126,12 +127,12 @@ export function BlogFilters() {
                 >
                   <X size={10} />
                 </button>
-              </motion.span>
+              </m.span>
             )
           })}
 
           {category && (
-            <motion.span
+            <m.span
               key="cat-chip"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -145,11 +146,11 @@ export function BlogFilters() {
               >
                 <X size={10} />
               </button>
-            </motion.span>
+            </m.span>
           )}
 
           {filter.dateRange && (
-            <motion.span
+            <m.span
               key="date-chip"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -163,7 +164,7 @@ export function BlogFilters() {
               >
                 <X size={10} />
               </button>
-            </motion.span>
+            </m.span>
           )}
 
           {/* Clear all */}
@@ -229,7 +230,7 @@ export function BlogFilters() {
 
           <AnimatePresence>
             {showCategory && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
@@ -251,7 +252,7 @@ export function BlogFilters() {
                     {cat}
                   </button>
                 ))}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
@@ -272,7 +273,7 @@ export function BlogFilters() {
 
           <AnimatePresence>
             {showDateRange && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
@@ -307,7 +308,7 @@ export function BlogFilters() {
                     {lang === 'es' ? 'Limpiar' : 'Clear'}
                   </button>
                 )}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef, useCallback, type ReactNode } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { Search, X } from 'lucide-react'
 import MiniSearch from 'minisearch'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -138,7 +139,7 @@ export function BlogSearch({ defaultQuery = '' }: { defaultQuery?: string }) {
       {/* Results */}
       <AnimatePresence>
         {hasQuery && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -176,7 +177,7 @@ export function BlogSearch({ defaultQuery = '' }: { defaultQuery?: string }) {
                 })}
               </ul>
             )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

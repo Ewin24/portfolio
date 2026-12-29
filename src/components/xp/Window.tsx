@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { motion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { Minus, Square, X, CircleHelp } from 'lucide-react'
 import { useWindowManager, type ResizeDir } from './WindowManager'
 import { useTheme } from '../../context/ThemeContext'
@@ -215,7 +215,7 @@ export function Window({ id }: WindowProps) {
   }
 
   return (
-    <motion.div
+    <m.div
       className="xp-window"
       data-active={active ? 'true' : 'false'}
       style={style}
@@ -306,6 +306,6 @@ export function Window({ id }: WindowProps) {
         />
       ))}
       <div className="xp-window-body">{app?.render()}</div>
-    </motion.div>
+    </m.div>
   )
 }

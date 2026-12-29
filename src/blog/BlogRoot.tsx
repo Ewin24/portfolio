@@ -1,5 +1,6 @@
 import { useLayoutEffect, type ReactNode } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useTranslation } from '../hooks/useTranslation'
 import { SectionOpening } from '../components/ui/SectionOpening'
 import { BlogProvider, useBlogContext } from './context/BlogContext'
@@ -92,7 +93,7 @@ function BlogRouter() {
       />
 
       <AnimatePresence mode="sync">
-        <motion.div
+        <m.div
           // One key for every article: BlogArticle swaps them itself. A key per article
           // kept the one that leaves on the page for good, invisible and above the new one.
           key={nav.currentRoute}
@@ -102,7 +103,7 @@ function BlogRouter() {
           transition={{ duration: 0.2 }}
         >
           {renderView()}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </section>
   )

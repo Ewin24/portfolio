@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { Menu, X, Globe, Moon, Sun } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { GithubIcon } from '../ui/GithubIcon'
@@ -147,7 +148,7 @@ export function Header() {
       {/* Mobile menu */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -186,7 +187,7 @@ export function Header() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
       <ReadingProgress />

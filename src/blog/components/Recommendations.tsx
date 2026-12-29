@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { ArrowRight, Tag } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { FadeIn } from '../../components/ui/FadeIn'
@@ -46,7 +46,7 @@ export function Recommendations({ currentPost }: Props) {
             const excerpt = lang === 'es' ? post.excerpt : post.excerptEn
 
             return (
-              <motion.article
+              <m.article
                 key={post.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -85,7 +85,7 @@ export function Recommendations({ currentPost }: Props) {
                     {lang === 'es' ? 'Leer' : 'Read'} <ArrowRight size={9} />
                   </span>
                 </button>
-              </motion.article>
+              </m.article>
             )
           })}
         </div>

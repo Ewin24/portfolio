@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { motion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { ArrowDown, ArrowLeft, ArrowRight, Calendar, Check, Clock } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useBlogContext } from '../context/BlogContext'
@@ -247,7 +247,7 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
   const nextPart = inSeries?.parts[inSeries.index + 1] ?? null
 
   return (
-    <motion.div
+    <m.div
       key={`article-${post.id}`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -438,6 +438,6 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
           <Recommendations currentPost={post} />
         </div>
       </article>
-    </motion.div>
+    </m.div>
   )
 }

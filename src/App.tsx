@@ -1,5 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from './hooks/useTranslation'
 import { useTheme } from './context/ThemeContext'
@@ -7,11 +8,6 @@ import { takeOpenedCard } from './blog/listMemory'
 import { DarkToggle, Header } from './components/sections/Header'
 import { BlogFallback } from './components/ui/BlogFallback'
 import { ReadingProgress } from './components/ui/ReadingProgress'
-import { XPShell } from './components/xp/XPShell'
-import { Taskbar } from './components/xp/Taskbar'
-import { WindowManagerProvider } from './components/xp/WindowManager'
-import { DesktopWindows } from './components/xp/DesktopWindows'
-import { APP_REGISTRY } from './components/xp/registry'
 import { Hero } from './components/sections/Hero'
 import { About } from './components/sections/About'
 import { Projects } from './components/sections/Projects'
@@ -33,6 +29,7 @@ import { Footer } from './components/sections/Footer'
 const BlogRoot = lazy(() =>
   import('./blog/BlogRoot').then((m) => ({ default: m.BlogRoot })),
 )
+const XPDesktop = lazy(() => import('./components/xp/Desktop'))
 /** Reads the same post list as the blog, so it rides the same lazy boundary. */
 const SeriesShowcase = lazy(() =>
   import('./blog/components/SeriesShowcase').then((m) => ({ default: m.SeriesShowcase })),
@@ -99,7 +96,7 @@ function App() {
   return (
     <AnimatePresence mode="sync">
       {blogMode ? (
-        <motion.div key="blog-full" {...fade} className="blog-full min-h-screen bg-paper paper-grain">
+        <m.div key="blog-full" {...fade} className="blog-full min-h-screen bg-paper paper-grain">
           <ReturnToBlog />
           {/* Back to portfolio bar */}
           <div className="chrome-bar sticky top-0 z-50 bg-paper border-b-2 border-rule">
@@ -131,9 +128,9 @@ function App() {
               <BlogRoot />
             </Suspense>
           </main>
-        </motion.div>
+        </m.div>
       ) : (
-        <motion.div key="portfolio" {...fade} className="min-h-screen bg-paper paper-grain">
+        <m.div key="portfolio" {...fade} className="min-h-screen bg-paper paper-grain">
           <a href="#main" className="skip-link">
             {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
           </a>
@@ -145,12 +142,9 @@ function App() {
           <div className="relative z-10">
             <main id="main" tabIndex={-1}>
               {xp ? (
-                <WindowManagerProvider apps={APP_REGISTRY}>
-                  <XPShell>
-                    <DesktopWindows />
-                  </XPShell>
-                  <Taskbar />
-                </WindowManagerProvider>
+                <Suspense fallback={<div className="xp-desktop" />}>
+                  <XPDesktop />
+                </Suspense>
               ) : (
                 <>
                   <Hero />
@@ -169,7 +163,7 @@ function App() {
             </main>
             <Footer />
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   )
