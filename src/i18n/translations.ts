@@ -34,7 +34,6 @@ export type TranslationKeys = {
   'projects.architecture': string
   'projects.readMore': string
   'experience.more': string
-  'about.quote': string
   // Skills
   'skills.title': string
   'skills.subtitle': string
@@ -302,9 +301,8 @@ const translations: Record<Language, TranslationKeys> = {
     // About
     'about.title': 'Sobre mí',
     'about.subtitle': 'Líder técnico · .NET, SQL Server y entrega verificable',
-    'about.quote': 'Un proyecto mío pasó 426 pruebas. Lo abrí y en cinco minutos encontré dos errores que lo hacían inservible. Desde entonces, antes de dar algo por terminado, me siento a usarlo.',
     'about.description':
-      'Cuando alguien pide un crédito, hay una persona esperando un sí o un no. Mi trabajo es que esa respuesta llegue rápido y salga del mismo criterio para todos. Empecé en 2021 programando backend y hoy dirijo el desarrollo de toda el área de crédito de una fintech colombiana; por contrato, también construyo una plataforma con la que entidades del sector solidario gestionan sus riesgos. Fuera de eso, me cuesta dejar morir un proyecto: retomé una app de música que su autor había abandonado y que ya no compilaba, y mi proyecto de grado no se quedó en la universidad. Hoy se llama DevManager y lo sigo construyendo.',
+      'Llegué a la computación por unos CD: distribuciones educativas de Linux que se instalaban disco por disco, con Celestia, GCompris y Scratch adentro. Después vino mi época de quemar computadores, instalándoles juegos que el hardware no aguantaba. De tanto dañarlos aprendí a armarlos: a los 12 años armé el primero.\n\nMis primeros programas fueron archivos .ino para prender LEDs con un ESP8266. El primero que usó un negocio fue una tienda de espejos: era mi pasantía y la construí desde cero en PrestaShop. Ahí monté mi primer servidor, configuré pasarelas de pago y escribí mis propios plugins en PHP.\n\nLuego me especialicé en bases de datos, empezando por Postgres, y hoy dirijo el desarrollo del área de crédito de una fintech colombiana.\n\nLa IA me cambió la forma de disfrutar este trabajo: ahora exploro varios temas a la vez, organizo mis propios métodos y monto cerebros digitales que me administran el tiempo. El que me sobra se va en lectura, fútbol, películas, música y dibujo: sketch, acuarela y acrílico.\n\nA veces todo se mezcla: para practicar dibujo hice EdraWIN 3D, que arma modelos en 3D y te guía paso a paso para pasarlos al papel.',
 
     // Education
     'education.title': 'Formación',
@@ -489,9 +487,8 @@ const translations: Record<Language, TranslationKeys> = {
     // About
     'about.title': 'About',
     'about.subtitle': 'Tech lead · .NET, SQL Server and verifiable delivery',
-    'about.quote': 'One of my projects passed 426 tests. I opened it and within five minutes found two bugs that made it unusable. Since then, before I call something finished, I sit down and use it.',
     'about.description':
-      'When someone applies for credit, there is a person waiting for a yes or a no. My job is to make that answer arrive quickly and come from the same criteria for everyone. I started in 2021 writing backend code, and today I lead development of the entire credit area at a Colombian fintech; on contract, I also build a platform that cooperative-sector institutions use to manage their risk. Outside of that, I have a hard time letting a project die: I took over a music app its author had abandoned and that no longer compiled, and my degree project did not stay at the university. It is now called DevManager, and I am still building it.',
+      'I got into computers through a stack of CDs: educational Linux distributions you installed disc by disc, with Celestia, GCompris and Scratch inside. Then came my years of burning out computers by installing games the hardware could not handle. I broke enough of them to learn how to put one together: I built my first at 12.\n\nMy first programs were .ino files that turned on LEDs with an ESP8266. The first one a business used was an online store that sold mirrors: it was my internship, and I built it from scratch in PrestaShop. That is where I set up my first server, configured payment gateways and wrote my own PHP plugins.\n\nAfter that I specialized in databases, starting with Postgres, and today I lead development of the credit area at a Colombian fintech.\n\nAI changed the way I enjoy this work: now I explore several subjects at once, organize my own methods and set up digital brains that manage my time. What is left over goes to reading, football, films, music and drawing: sketching, watercolor and acrylics.\n\nSometimes it all mixes: to practice drawing I made EdraWIN 3D, which builds 3D models and guides you step by step to get them onto paper.',
 
     // Education
     'education.title': 'Education',

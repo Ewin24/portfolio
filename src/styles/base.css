@@ -256,7 +256,6 @@
   }
 
   /* Pull quote — ruled above and below, a rotated accent square on the top rule. */
-  .pull-quote,
   :root:not([data-theme='xp']) .blog-article-body blockquote {
     position: relative;
     margin-top: 2rem;
@@ -270,7 +269,6 @@
     text-align: center;
   }
 
-  .pull-quote::before,
   :root:not([data-theme='xp']) .blog-article-body blockquote::before {
     content: '';
     position: absolute;

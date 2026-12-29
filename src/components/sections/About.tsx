@@ -6,7 +6,6 @@ import { SectionOpening } from '../ui/SectionOpening'
 export function About() {
   const { user } = useApp()
   const { t } = useTranslation()
-  const description = t('about.description')
 
   return (
     <section id="about" className="py-20 px-6 max-w-7xl mx-auto">
@@ -56,12 +55,14 @@ export function About() {
 
           {/* Columna texto */}
           <div className="p-8">
-            <p className="font-sans text-base text-ink-light leading-relaxed drop-cap max-w-prose">
-              {description}
-            </p>
-            <p className="pull-quote max-w-prose">
-              {t('about.quote')}
-            </p>
+            {t('about.description').split('\n\n').map((paragraph, i) => (
+              <p
+                key={paragraph}
+                className={`font-sans text-base text-ink-light leading-relaxed max-w-prose ${i === 0 ? 'drop-cap' : 'mt-4'}`}
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </FadeIn>
