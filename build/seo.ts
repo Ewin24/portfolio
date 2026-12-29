@@ -35,8 +35,8 @@ for (const p of blogPosts) {
 }
 
 const SITE_URL = 'https://portfolio.edwintrigos.workers.dev/'
-/** The image index.html already declares. Social networks do not render SVG, so not the essay figures. */
-const OG_IMAGE = 'https://avatars.githubusercontent.com/Ewin24'
+/** The image index.html already declares (npm run og). Social networks do not render SVG, so not the essay figures. */
+const OG_IMAGE = `${SITE_URL}og.png`
 const FEED_TITLE = 'Edwin Trigos — Blog'
 /** The URL to share for a post: a static page with the post's own preview tags (see generateSharePage). */
 const shareUrl = (slug: string) => `${SITE_URL}blog/${slug}/`
@@ -210,7 +210,7 @@ function generateFaqSchema(): string {
         name: '¿Cuándo usar Dapper en lugar de Entity Framework Core?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Dapper es preferible cuando necesitás control total sobre el SQL, máximo rendimiento en consultas, o trabajás con stored procedures existentes. EF Core es mejor cuando necesitás change tracking, migraciones automáticas, y navegación de objetos. En sistemas financieros con queries complejas y procedimientos almacenados optimizados, Dapper ofrece mejor performance y menor overhead. En BAGUER: 200 stored procedures legacy, cero migraciones, cero N+1, cero sorpresas en producción — query times reducidas de 3s a 400ms con Dapper.',
+          text: 'Dapper es preferible cuando necesitas control total sobre el SQL, máximo rendimiento en consultas, o trabajas con stored procedures existentes. EF Core es mejor cuando necesitas change tracking, migraciones automáticas, y navegación de objetos. En sistemas financieros con queries complejas y procedimientos almacenados optimizados, Dapper ofrece mejor performance y menor overhead. En BAGUER: 200 stored procedures legacy, cero migraciones, cero N+1, cero sorpresas en producción — query times reducidas de 3s a 400ms con Dapper.',
         },
       },
       {
@@ -494,9 +494,11 @@ function generateSharePage(post: (typeof blogPosts)[number], base: string): stri
     <meta property="og:description" content="${excerpt}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${OG_IMAGE}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_CO" />
     <meta property="article:published_time" content="${publishedAt(post.date)}" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${excerpt}" />
     <meta name="twitter:image" content="${OG_IMAGE}" />

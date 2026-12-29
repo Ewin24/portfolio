@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import type { BlogRoute } from '../types'
 
 export interface NavigationState {
@@ -64,9 +64,5 @@ export function useBlogNavigation() {
     }
   }, [])
 
-  const navigate = useCallback((hash: string) => {
-    window.location.hash = hash
-  }, [])
-
-  return { ...nav, navigate }
+  return nav
 }

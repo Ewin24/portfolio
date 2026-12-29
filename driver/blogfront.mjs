@@ -717,7 +717,7 @@ async function run() {
         await page.waitForTimeout(500)
         const essays = await listSlugs(page)
         check('XP: the tabs work inside the window', essays.length > 0 && essays.every((s) => bySlug[s]?.category === 'ensayo'), j(essays))
-        await page.locator('#blog button').filter({ hasText: /^Read/ }).first().click()
+        await page.locator('#blog article[data-slug]').first().click()
         await page.waitForFunction(() => location.hash.startsWith('#blog/article/') && !!document.querySelector('.blog-full .blog-article-body'), null, { timeout: 10_000 }).catch(() => {})
         await page.waitForTimeout(800)
         const art = await page.evaluate(() => ({

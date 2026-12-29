@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 import { AppProvider } from './context/AppContext'
 import { ThemeProvider } from './context/ThemeContext'
 import './index.css'
@@ -18,7 +19,13 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
       <AppProvider>
-        <App />
+        {/* Every motion component drops its movement under reduced motion, and keeps the fade. */}
+        <MotionConfig reducedMotion="user">
+          {/* Only what the site animates with: no drag or layout code in the bundle. `strict` rejects `motion.*`. */}
+          <LazyMotion features={domAnimation} strict>
+            <App />
+          </LazyMotion>
+        </MotionConfig>
       </AppProvider>
     </ThemeProvider>
   </StrictMode>,

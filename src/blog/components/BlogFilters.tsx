@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { X, ChevronDown } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useBlogContext } from '../context/BlogContext'
@@ -29,6 +30,31 @@ export function BlogFilters() {
   const readCount = posts.filter((p) => readState.stateOf(p.slug) === 'read').length
   const [showCategory, setShowCategory] = useState(false)
   const [showDateRange, setShowDateRange] = useState(false)
+
+  // Escape and a press outside close the open menu; Escape gives the focus back to its button.
+  const controlsRef = useRef<HTMLDivElement>(null)
+  const menuOpen = showCategory || showDateRange
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = () => {
+      setShowCategory(false)
+      setShowDateRange(false)
+    }
+    const onPointerDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('[data-filter-menu]')) close()
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      controlsRef.current?.querySelector<HTMLElement>('[aria-expanded="true"]')?.focus()
+      close()
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [menuOpen])
 
   // A category that is exactly a tab is shown by the tab (BlogTabs), not as a filter chip.
   const category = Object.values(TAB_CATEGORY).includes(filter.category) ? null : filter.category
@@ -87,61 +113,58 @@ export function BlogFilters() {
             const info = getTagInfo(tag)
             const label = lang === 'es' ? info.label : info.labelEn
             return (
-              <motion.span
+              <m.span
                 key={`tag-${tag}`}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
                 className="skill-tag flex items-center gap-1.5 pr-1"
               >
                 {label}
                 <button
                   onClick={() => handleTagToggle(tag)}
                   className="hit-44 px-1.5 -mx-0.5 hover:text-accent transition-colors cursor-pointer"
-                  aria-label={`Remove ${label} filter`}
+                  aria-label={lang === 'es' ? `Quitar el filtro ${label}` : `Remove ${label} filter`}
                 >
                   <X size={10} />
                 </button>
-              </motion.span>
+              </m.span>
             )
           })}
 
           {category && (
-            <motion.span
+            <m.span
               key="cat-chip"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
               className="skill-tag flex items-center gap-1.5 pr-1"
             >
               {category}
               <button
                 onClick={() => handleCategorySelect(null)}
                 className="hit-44 px-1.5 -mx-0.5 hover:text-accent transition-colors cursor-pointer"
-                aria-label="Remove category filter"
+                aria-label={lang === 'es' ? 'Quitar el filtro de categoría' : 'Remove category filter'}
               >
                 <X size={10} />
               </button>
-            </motion.span>
+            </m.span>
           )}
 
           {filter.dateRange && (
-            <motion.span
+            <m.span
               key="date-chip"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
               className="skill-tag flex items-center gap-1.5 pr-1"
             >
               {filter.dateRange.start} – {filter.dateRange.end}
               <button
                 onClick={clearDateRange}
                 className="hit-44 px-1.5 -mx-0.5 hover:text-accent transition-colors cursor-pointer"
-                aria-label="Remove date range filter"
+                aria-label={lang === 'es' ? 'Quitar el filtro de fechas' : 'Remove date range filter'}
               >
                 <X size={10} />
               </button>
-            </motion.span>
+            </m.span>
           )}
 
           {/* Clear all */}
@@ -156,7 +179,7 @@ export function BlogFilters() {
 
       {/* Filter controls row. Rows sit 44px apart so the hit areas of the
           chips (.hit-44 in base.css) never overlap. */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
+      <div ref={controlsRef} className="flex flex-wrap items-center gap-x-3 gap-y-4">
         {/* Unread: composes with every other filter */}
         <button
           data-filter-unread
@@ -191,8 +214,9 @@ export function BlogFilters() {
         </div>
 
         {/* Category dropdown */}
-        <div className="relative">
+        <div data-filter-menu className="relative">
           <button
+            aria-expanded={showCategory}
             onClick={() => { setShowCategory(!showCategory); setShowDateRange(false) }}
             className="skill-tag flex items-center gap-1 cursor-pointer"
           >
@@ -206,7 +230,7 @@ export function BlogFilters() {
 
           <AnimatePresence>
             {showCategory && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
@@ -228,14 +252,15 @@ export function BlogFilters() {
                     {cat}
                   </button>
                 ))}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
 
         {/* Date range toggle */}
-        <div className="relative">
+        <div data-filter-menu className="relative">
           <button
+            aria-expanded={showDateRange}
             onClick={() => { setShowDateRange(!showDateRange); setShowCategory(false) }}
             className="skill-tag flex items-center gap-1 cursor-pointer"
           >
@@ -248,26 +273,28 @@ export function BlogFilters() {
 
           <AnimatePresence>
             {showDateRange && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.15 }}
                 className="absolute top-full left-0 mt-1 z-20 border-2 border-rule bg-paper shadow-pixel-sm p-3 flex flex-col gap-2"
               >
-                <label className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                <label htmlFor="blog-date-from" className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   {lang === 'es' ? 'Desde' : 'From'}
                 </label>
                 <input
+                  id="blog-date-from"
                   type="date"
                   value={filter.dateRange?.start ?? ''}
                   onChange={(e) => handleDateStart(e.target.value)}
                   className="border-2 border-rule bg-paper-dark font-mono text-xs px-2 py-1"
                 />
-                <label className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                <label htmlFor="blog-date-to" className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   {lang === 'es' ? 'Hasta' : 'To'}
                 </label>
                 <input
+                  id="blog-date-to"
                   type="date"
                   value={filter.dateRange?.end ?? ''}
                   onChange={(e) => handleDateEnd(e.target.value)}
@@ -281,7 +308,7 @@ export function BlogFilters() {
                     {lang === 'es' ? 'Limpiar' : 'Clear'}
                   </button>
                 )}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

@@ -434,7 +434,7 @@ html[data-theme='xp'] {
   cursor: pointer;
 }
 
-[data-theme='xp'] .xp-window-controls button[aria-label='Close'] {
+[data-theme='xp'] .xp-window-controls button.xp-window-close {
   background: linear-gradient(180deg, #EE8363 0%, #E04343 45%, #C13D1C 100%);
 }
 
@@ -730,7 +730,7 @@ html[data-theme='xp'] {
   box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.45);
 }
 
-[data-theme='xp'] .xp-taskbar [role='list'] {
+[data-theme='xp'] .xp-taskbar .xp-window-labels {
   flex: 1 1 auto;
   display: flex;
   gap: 3px;

@@ -11,10 +11,10 @@ import { APP_REGISTRY } from './registry'
  */
 export function DesktopIcons() {
   const { open, focus } = useWindowManager()
-  const { t } = useTranslation()
+  const { t, lang } = useTranslation()
 
   return (
-    <div className="xp-desktop-icons" role="toolbar" aria-label="Desktop">
+    <div className="xp-desktop-icons" role="toolbar" aria-label={lang === 'es' ? 'Escritorio' : 'Desktop'}>
       {APP_REGISTRY.filter((app) => !app.hidden).map((app) => (
         <button
           key={app.id}

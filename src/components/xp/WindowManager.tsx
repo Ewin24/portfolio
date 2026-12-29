@@ -43,8 +43,6 @@ export interface WindowManagerValue {
   states: Partial<Record<AppId, WinState>>
   /** Current (restored) rect per window. */
   rects: Partial<Record<AppId, Rect>>
-  /** Pre-maximize rects so a second Maximize restores the prior position. */
-  maximizedRects: Partial<Record<AppId, Rect>>
   open: (id: AppId) => void
   close: (id: AppId) => void
   minimize: (id: AppId) => void
@@ -53,8 +51,6 @@ export interface WindowManagerValue {
   focus: (id: AppId) => void
   drag: (id: AppId, dx: number, dy: number) => void
   resize: (id: AppId, dx: number, dy: number, dir: ResizeDir) => void
-  setRect: (id: AppId, rect: Rect) => void
-  closeActive: () => void
 }
 
 /** Which edge/corner of a window a resize drag acts on (design D1). */
@@ -71,7 +67,21 @@ interface WindowManagerState {
   justOpened: AppId | null
   states: Partial<Record<AppId, WinState>>
   rects: Partial<Record<AppId, Rect>>
-  maximizedRects: Partial<Record<AppId, Rect>>
+  /** Windows that are maximized, or were when minimized. `rects` keeps the size they go back to. */
+  maximized: Set<AppId>
+}
+
+/** The topmost window still on the desktop: a minimized one is never the active one. */
+function topVisible(order: AppId[], states: Partial<Record<AppId, WinState>>): AppId | null {
+  return order.findLast((id) => states[id] !== 'minimized') ?? null
+}
+
+/** A copy of the set with the id in or out. */
+function withId(set: Set<AppId>, id: AppId, present: boolean): Set<AppId> {
+  const next = new Set(set)
+  if (present) next.add(id)
+  else next.delete(id)
+  return next
 }
 
 const WindowManagerContext = createContext<WindowManagerValue | null>(null)
@@ -191,7 +201,7 @@ export function WindowManagerProvider({ apps, children }: WindowManagerProviderP
       justOpened: null,
       states: { about: 'open' },
       rects: { about: defaultRect },
-      maximizedRects: {},
+      maximized: new Set<AppId>(),
     }
   })
 
@@ -242,32 +252,22 @@ export function WindowManagerProvider({ apps, children }: WindowManagerProviderP
   const close = useCallback((id: AppId) => {
     setState((s) => {
       if (!s.openSet.has(id)) return s
-      const openSet = new Set(s.openSet)
-      openSet.delete(id)
+      const openSet = withId(s.openSet, id, false)
       const order = s.order.filter((o) => o !== id)
-      let activeId = s.activeId
-      if (activeId === id) {
-        activeId = order.length ? order[order.length - 1] : null
-      }
       const states = { ...s.states }
       delete states[id]
+      const activeId = s.activeId === id ? topVisible(order, states) : s.activeId
       const rects = { ...s.rects }
       delete rects[id]
-      const maximizedRects = { ...s.maximizedRects }
-      delete maximizedRects[id]
-      return { ...s, openSet, order, activeId, states, rects, maximizedRects }
+      return { ...s, openSet, order, activeId, states, rects, maximized: withId(s.maximized, id, false) }
     })
   }, [])
 
   const minimize = useCallback((id: AppId) => {
     setState((s) => {
       if (!s.openSet.has(id)) return s
-      const states = { ...s.states, [id]: 'minimized' }
-      let activeId = s.activeId
-      if (activeId === id) {
-        const others = s.order.filter((o) => o !== id)
-        activeId = others.length ? others[others.length - 1] : null
-      }
+      const states: WindowManagerState['states'] = { ...s.states, [id]: 'minimized' }
+      const activeId = s.activeId === id ? topVisible(s.order, states) : s.activeId
       return { ...s, states, activeId }
     })
   }, [])
@@ -275,54 +275,36 @@ export function WindowManagerProvider({ apps, children }: WindowManagerProviderP
   const restore = useCallback((id: AppId) => {
     setState((s) => {
       if (!s.openSet.has(id)) return s
-      const states = { ...s.states, [id]: s.maximizedRects[id] ? 'maximized' : 'open' }
+      const states = { ...s.states, [id]: s.maximized.has(id) ? 'maximized' : 'open' }
       const order = s.order.includes(id) ? [...s.order.filter((o) => o !== id), id] : [...s.order, id]
       return { ...s, states, order, activeId: id }
     })
   }, [])
 
-  const toggleMaximize = useCallback(
-    (id: AppId) => {
-      setState((s) => {
-        if (!s.openSet.has(id)) return s
-        if (s.states[id] === 'maximized') {
-          // Restore the pre-maximize rect.
-          const restored = s.maximizedRects[id] ?? s.rects[id]
-          const maximizedRects = { ...s.maximizedRects }
-          delete maximizedRects[id]
-          return {
-            ...s,
-            states: { ...s.states, [id]: 'open' },
-            rects: { ...s.rects, [id]: restored },
-            maximizedRects,
-          }
-        }
-        const prior = s.rects[id] ?? { x: 24, y: 24, w: 0, h: 0 }
-        return {
-          ...s,
-          states: { ...s.states, [id]: 'maximized' },
-          maximizedRects: { ...s.maximizedRects, [id]: prior },
-          rects: {
-            ...s.rects,
-            [id]: {
-              x: 0,
-              y: HEADER_HEIGHT,
-              w: desktop.w,
-              h: Math.max(0, desktop.h - HEADER_HEIGHT - TASKBAR_HEIGHT),
-            },
-          },
-        }
-      })
-    },
-    [desktop.w, desktop.h],
-  )
-
-  const setRect = useCallback((id: AppId, rect: Rect) => {
+  const toggleMaximize = useCallback((id: AppId) => {
     setState((s) => {
       if (!s.openSet.has(id)) return s
-      return { ...s, rects: { ...s.rects, [id]: rect } }
+      const maximize = s.states[id] !== 'maximized'
+      return {
+        ...s,
+        states: { ...s.states, [id]: maximize ? 'maximized' : 'open' },
+        maximized: withId(s.maximized, id, maximize),
+      }
     })
   }, [])
+
+  // A maximized window is as large as the desktop is now, not as it was when it was maximized.
+  const rects = useMemo(() => {
+    const full: Rect = {
+      x: 0,
+      y: HEADER_HEIGHT,
+      w: desktop.w,
+      h: Math.max(0, desktop.h - HEADER_HEIGHT - TASKBAR_HEIGHT),
+    }
+    const shown = { ...state.rects }
+    for (const id of state.maximized) shown[id] = full
+    return shown
+  }, [state.rects, state.maximized, desktop.w, desktop.h])
 
   const drag = useCallback(
     (id: AppId, dx: number, dy: number) => {
@@ -354,24 +336,6 @@ export function WindowManagerProvider({ apps, children }: WindowManagerProviderP
     [desktop.w, desktop.h, stillness],
   )
 
-  const closeActive = useCallback(() => {
-    setState((s) => {
-      if (s.activeId === null) return s
-      const id = s.activeId
-      const openSet = new Set(s.openSet)
-      openSet.delete(id)
-      const order = s.order.filter((o) => o !== id)
-      const activeId = order.length ? order[order.length - 1] : null
-      const states = { ...s.states }
-      delete states[id]
-      const rects = { ...s.rects }
-      delete rects[id]
-      const maximizedRects = { ...s.maximizedRects }
-      delete maximizedRects[id]
-      return { ...s, openSet, order, activeId, states, rects, maximizedRects }
-    })
-  }, [])
-
   const value = useMemo<WindowManagerValue>(
     () => ({
       apps: appMap,
@@ -380,8 +344,7 @@ export function WindowManagerProvider({ apps, children }: WindowManagerProviderP
       order: state.order,
       justOpened: state.justOpened,
       states: state.states,
-      rects: state.rects,
-      maximizedRects: state.maximizedRects,
+      rects,
       open,
       close,
       minimize,
@@ -390,10 +353,8 @@ export function WindowManagerProvider({ apps, children }: WindowManagerProviderP
       focus,
       drag,
       resize,
-      setRect,
-      closeActive,
     }),
-    [appMap, state, open, close, minimize, restore, toggleMaximize, focus, drag, resize, setRect, closeActive],
+    [appMap, state, rects, open, close, minimize, restore, toggleMaximize, focus, drag, resize],
   )
 
   // Test seam for the ambient Playwright driver: lets Slice A exercise open/

@@ -1,15 +1,13 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from './hooks/useTranslation'
 import { useTheme } from './context/ThemeContext'
+import { takeOpenedCard } from './blog/listMemory'
 import { DarkToggle, Header } from './components/sections/Header'
+import { BlogFallback } from './components/ui/BlogFallback'
 import { ReadingProgress } from './components/ui/ReadingProgress'
-import { XPShell } from './components/xp/XPShell'
-import { Taskbar } from './components/xp/Taskbar'
-import { WindowManagerProvider } from './components/xp/WindowManager'
-import { DesktopWindows } from './components/xp/DesktopWindows'
-import { APP_REGISTRY } from './components/xp/registry'
 import { Hero } from './components/sections/Hero'
 import { About } from './components/sections/About'
 import { Projects } from './components/sections/Projects'
@@ -31,28 +29,33 @@ import { Footer } from './components/sections/Footer'
 const BlogRoot = lazy(() =>
   import('./blog/BlogRoot').then((m) => ({ default: m.BlogRoot })),
 )
+const XPDesktop = lazy(() => import('./components/xp/Desktop'))
 /** Reads the same post list as the blog, so it rides the same lazy boundary. */
 const SeriesShowcase = lazy(() =>
   import('./blog/components/SeriesShowcase').then((m) => ({ default: m.SeriesShowcase })),
 )
 
-/** Placeholder that reserves roughly the blog header height, so the
- *  surrounding layout does not jump when the chunk resolves. It carries
- *  id="blog" so the header anchor still resolves before the chunk lands. */
-function BlogFallback({ minHeight, id }: { minHeight: string; id?: string }) {
-  return (
-    <div
-      id={id}
-      className="py-20 px-6 max-w-7xl mx-auto"
-      style={{ minHeight }}
-      aria-busy="true"
-    >
-      <div className="border-t-4 border-rule mb-1" />
-      <div className="border-t border-rule mb-4" />
-      <div className="h-10 w-64 bg-paper-dark" />
-      <div className="border-t-4 border-rule mt-4" />
-    </div>
-  )
+/**
+ * Brings the reader back to the card they opened, or to the blog section when
+ * they arrived another way, once the full-page article is gone.
+ * It hangs on the unmount, not on the end of the exit animation: at that point
+ * the article is still in the document, with a #blog of its own.
+ */
+function ReturnToBlog() {
+  useEffect(() => () => {
+    if (window.location.hash.startsWith('#blog/article/')) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const slug = takeOpenedCard()
+    const card = slug && document.querySelector<HTMLElement>(`#main #blog article[data-slug="${CSS.escape(slug)}"]`)
+    if (card) {
+      // At once: it is where the reader already was, not somewhere to travel to.
+      card.scrollIntoView({ behavior: 'instant', block: 'center' })
+      card.querySelector('a')?.focus({ preventScroll: true })
+      return
+    }
+    document.querySelector('#main #blog')?.scrollIntoView({ behavior: still ? 'instant' : 'smooth' })
+  }, [])
+  return null
 }
 
 function App() {
@@ -83,6 +86,27 @@ function App() {
     }
   }, [])
 
+  // A link to a section (`/#contact`): the browser looks for it before React has drawn the page,
+  // finds nothing and stays at the top, so the jump is made here. The blog and the GitHub data
+  // arrive later and push the page down: the section is held in place until they have, or
+  // until the visitor moves.
+  useEffect(() => {
+    const { hash } = window.location
+    const main = document.getElementById('main')
+    if (!main || !/^#[a-z]+$/.test(hash) || !document.querySelector(hash)) return
+    const observer = new ResizeObserver(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' }))
+    observer.observe(main)
+    const moves = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+    const stop = () => {
+      observer.disconnect()
+      clearTimeout(settled)
+      for (const move of moves) window.removeEventListener(move, stop)
+    }
+    const settled = setTimeout(stop, 3000)
+    for (const move of moves) window.addEventListener(move, stop, { passive: true })
+    return stop
+  }, [])
+
   const fade = {
     initial: { opacity: 0 },
     animate: { opacity: 1 },
@@ -91,21 +115,10 @@ function App() {
   }
 
   return (
-    <AnimatePresence
-      mode="sync"
-      onExitComplete={() => {
-        // Scroll to #blog only when exiting full-page blog mode,
-        // after the exit animation finishes and the old #blog is gone
-        if (!blogMode) {
-          const el = document.getElementById('blog')
-          if (el) {
-            el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
-          }
-        }
-      }}
-    >
+    <AnimatePresence mode="sync">
       {blogMode ? (
-        <motion.div key="blog-full" {...fade} className="blog-full min-h-screen bg-paper paper-grain">
+        <m.div key="blog-full" {...fade} className="blog-full min-h-screen bg-paper paper-grain">
+          <ReturnToBlog />
           {/* Back to portfolio bar */}
           <div className="chrome-bar sticky top-0 z-50 bg-paper border-b-2 border-rule">
             <div className="max-w-7xl mx-auto px-6 py-2.5 flex items-center justify-between">
@@ -131,12 +144,14 @@ function App() {
           </div>
 
           {/* Full-page blog content */}
-          <Suspense fallback={<BlogFallback minHeight="100vh" />}>
-            <BlogRoot />
-          </Suspense>
-        </motion.div>
+          <main>
+            <Suspense fallback={<BlogFallback minHeight="100vh" />}>
+              <BlogRoot />
+            </Suspense>
+          </main>
+        </m.div>
       ) : (
-        <motion.div key="portfolio" {...fade} className="min-h-screen bg-paper paper-grain">
+        <m.div key="portfolio" {...fade} className="min-h-screen bg-paper paper-grain">
           <a href="#main" className="skip-link">
             {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
           </a>
@@ -148,12 +163,9 @@ function App() {
           <div className="relative z-10">
             <main id="main" tabIndex={-1}>
               {xp ? (
-                <WindowManagerProvider apps={APP_REGISTRY}>
-                  <XPShell>
-                    <DesktopWindows />
-                  </XPShell>
-                  <Taskbar />
-                </WindowManagerProvider>
+                <Suspense fallback={<div className="xp-desktop" />}>
+                  <XPDesktop />
+                </Suspense>
               ) : (
                 <>
                   <Hero />
@@ -172,7 +184,7 @@ function App() {
             </main>
             <Footer />
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

@@ -289,7 +289,6 @@ export function Projects() {
       {/* Section header estilo periódico */}
       <FadeIn>
         <SectionOpening
-          section="projects"
           title={t('projects.title')}
           subtitle={t('projects.subtitle')}
           align="beside"

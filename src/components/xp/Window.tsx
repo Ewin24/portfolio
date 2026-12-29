@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { motion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { Minus, Square, X, CircleHelp } from 'lucide-react'
 import { useWindowManager, type ResizeDir } from './WindowManager'
 import { useTheme } from '../../context/ThemeContext'
@@ -43,10 +43,11 @@ function useIsMobile(): boolean {
  * inert — the window never moves.
  */
 export function Window({ id }: WindowProps) {
-  const { apps, states, rects, order, activeId, openSet, justOpened, open, focus, drag, resize, minimize, restore, toggleMaximize, close, closeActive } =
+  const { apps, states, rects, order, activeId, openSet, justOpened, open, focus, drag, resize, minimize, restore, toggleMaximize, close } =
     useWindowManager()
   const { stillness } = useTheme()
-  const { t } = useTranslation()
+  const { t, lang } = useTranslation()
+  const es = lang === 'es'
   const isMobile = useIsMobile()
 
   const app = apps[id]
@@ -161,17 +162,6 @@ export function Window({ id }: WindowProps) {
     [close],
   )
 
-  // Esc on the title bar closes the active window with the same focus safety.
-  const onEscClose = useCallback(() => {
-    const titlebars = [...document.querySelectorAll<HTMLElement>('.xp-window .xp-window-titlebar')]
-    closeActive()
-    requestAnimationFrame(() => {
-      const next = titlebars.find((tb) => tb.isConnected)
-      if (next) next.focus()
-      else (document.activeElement as HTMLElement | null)?.blur()
-    })
-  }, [closeActive])
-
   const onTitleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
       const gated = !stillness && !isMobile && state !== 'maximized'
@@ -202,10 +192,11 @@ export function Window({ id }: WindowProps) {
         else focus(id)
       } else if (e.key === 'Escape') {
         e.preventDefault()
-        onEscClose()
+        // Esc closes the active window, with the same focus safety as the Close button.
+        if (activeId) handleClose(activeId)
       }
     },
-    [drag, id, restore, focus, onEscClose, stillness, isMobile, state, resize],
+    [drag, id, restore, focus, activeId, handleClose, stillness, isMobile, state, resize],
   )
 
   // Window style: absolute positioning from the manager rect. When minimized
@@ -224,7 +215,7 @@ export function Window({ id }: WindowProps) {
   }
 
   return (
-    <motion.div
+    <m.div
       className="xp-window"
       data-active={active ? 'true' : 'false'}
       style={style}
@@ -243,7 +234,8 @@ export function Window({ id }: WindowProps) {
         ref={titlebarRef}
         className="xp-window-titlebar"
         tabIndex={0}
-        role="button"
+        // A group, not a button: it holds the window's own buttons.
+        role="group"
         aria-label={title}
         style={{ cursor: stillness || isMobile ? 'default' : 'move' }}
         onPointerDown={onTitlePointerDown}
@@ -261,7 +253,7 @@ export function Window({ id }: WindowProps) {
               click to the title bar and these buttons would be pointer-inert. */}
           <button
             type="button"
-            aria-label="Help"
+            aria-label={es ? 'Ayuda' : 'Help'}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => {
               // "?" opens the Help window (design D5). On first open `open()`
@@ -276,7 +268,7 @@ export function Window({ id }: WindowProps) {
           </button>
           <button
             type="button"
-            aria-label="Minimize"
+            aria-label={es ? 'Minimizar' : 'Minimize'}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => minimize(id)}
           >
@@ -284,7 +276,7 @@ export function Window({ id }: WindowProps) {
           </button>
           <button
             type="button"
-            aria-label="Maximize"
+            aria-label={es ? 'Maximizar' : 'Maximize'}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => toggleMaximize(id)}
           >
@@ -292,7 +284,8 @@ export function Window({ id }: WindowProps) {
           </button>
           <button
             type="button"
-            aria-label="Close"
+            className="xp-window-close"
+            aria-label={es ? 'Cerrar' : 'Close'}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => handleClose(id)}
           >
@@ -313,6 +306,6 @@ export function Window({ id }: WindowProps) {
         />
       ))}
       <div className="xp-window-body">{app?.render()}</div>
-    </motion.div>
+    </m.div>
   )
 }

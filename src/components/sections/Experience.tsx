@@ -152,7 +152,6 @@ export function Experience() {
       {/* Section header */}
       <FadeIn>
         <SectionOpening
-          section="experience"
           title={t('experience.title')}
           subtitle={t('experience.subtitle')}
           rank="lead"

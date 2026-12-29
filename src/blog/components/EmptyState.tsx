@@ -1,7 +1,7 @@
 import { FadeIn } from '../../components/ui/FadeIn'
 import { useTranslation } from '../../hooks/useTranslation'
 
-export type EmptyContext = 'filters' | 'search' | 'none'
+type EmptyContext = 'filters' | 'search'
 
 interface Props {
   context: EmptyContext
@@ -12,9 +12,6 @@ interface Props {
  * Contextual empty state for blog views.
  * - filters: no posts match the active filters
  * - search: no results for the search query
- * - none: no posts exist at all
- *
- * Fixes bug #9 — no empty state for filters.
  */
 export function EmptyState({ context, searchQuery = '' }: Props) {
   const { lang } = useTranslation()
@@ -24,7 +21,7 @@ export function EmptyState({ context, searchQuery = '' }: Props) {
       title: lang === 'es' ? 'Sin resultados' : 'No results',
       description:
         lang === 'es'
-          ? 'No hay artículos que coincidan con los filtros seleccionados. Probá ajustando los criterios.'
+          ? 'No hay artículos que coincidan con los filtros seleccionados. Prueba a ajustar los criterios.'
           : 'No posts match your current filters. Try adjusting your criteria.',
     },
     search: {
@@ -34,15 +31,8 @@ export function EmptyState({ context, searchQuery = '' }: Props) {
           : `No results for "${searchQuery}"`,
       description:
         lang === 'es'
-          ? 'No encontramos artículos con ese término. Probá con otras palabras.'
+          ? 'No encontramos artículos con ese término. Prueba con otras palabras.'
           : "We couldn't find posts matching that term. Try different keywords.",
-    },
-    none: {
-      title: lang === 'es' ? 'Próximamente' : 'Coming soon',
-      description:
-        lang === 'es'
-          ? 'Todavía no hay artículos publicados. Volvé pronto.'
-          : 'No articles published yet. Check back soon.',
     },
   }
 

@@ -283,6 +283,8 @@ async function run() {
       try {
         await page.locator('header button[aria-label="Menu"]').click()
         await page.locator(TOGGLE).click()
+        // The theme changes inside a view transition, which starts on the next frame.
+        await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark', null, { timeout: 5_000 }).catch(() => {})
         const s = await state(page)
         check('375px: the mobile menu control sets the dark theme', s.theme === 'dark' && s.stored === 'dark', JSON.stringify(s))
       } finally { await ctx.close() }

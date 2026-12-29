@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { motion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { ArrowDown, ArrowLeft, ArrowRight, Calendar, Check, Clock } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useBlogContext } from '../context/BlogContext'
@@ -49,8 +49,15 @@ function ArticleBody({ figures, html }: { figures: string; html: string }) {
   )
 }
 
+/** The title index.html gives the page, read before any article changes it. */
+const PAGE_TITLE = document.title
+
 /** How long the end of the body must stay reached before the article counts as read. */
 const DWELL_MS = 1500
+
+/** CSS cannot soften a scroll asked for from script, so it is decided here. */
+const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
 
 /** After this long the scroll position is the reader's own, wherever it is. */
 const SETTLE_MS = 1500
@@ -99,26 +106,22 @@ export function BlogArticle() {
 
 /**
  * Full article view with micromark rendering, prev/next navigation and
- * scroll restoration (fixes bug #3). Prose styles live in base.css.
+ * scroll restoration. Prose styles live in base.css.
  */
 function Article({ post, body }: { post: PostMeta; body: PostBody }) {
   const { lang } = useTranslation()
   const { posts, filteredPosts, setSelectedPost } = useBlogContext()
-  const articleRef = useRef<HTMLDivElement>(null)
 
-  // Compute prev/next from sorted filteredPosts (fixes bug #4)
+  // Compute prev/next from sorted filteredPosts
   const currentIndex = filteredPosts.findIndex((p) => p.id === post.id)
   const prevPost = currentIndex > 0 ? filteredPosts[currentIndex - 1] : null
   const nextPost = currentIndex >= 0 && currentIndex < filteredPosts.length - 1
     ? filteredPosts[currentIndex + 1]
     : null
 
-  // Scroll to top on mount / article change (fixes bug #3)
+  // Scroll to top on mount / article change
   useEffect(() => {
-    if (articleRef.current) {
-      articleRef.current.scrollIntoView({ block: 'start', behavior: 'smooth' })
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: scrollBehavior() })
   }, [post.id])
 
   // Opening an article makes it STARTED, however the reader got here (list,
@@ -191,7 +194,7 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
     if (!rect || resume.at === null) return
     window.scrollTo({
       top: window.scrollY + rect.top + resume.at * Math.max(0, rect.height - window.innerHeight),
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      behavior: scrollBehavior(),
     })
     setResume({ slug, at: null })
   }
@@ -228,6 +231,16 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
   }
 
   const title = lang === 'es' ? post.title : post.titleEn
+
+  // The tab, the history and a bookmark name the article; leaving gives the page its own title back.
+  useEffect(() => {
+    document.title = `${title} | Edwin Trigos`
+    return () => {
+      // While the views cross-fade, a second copy of the article can unmount after the open one has set its title.
+      if (!window.location.hash.startsWith('#blog/article/')) document.title = PAGE_TITLE
+    }
+  }, [title])
+
   const backLabel = lang === 'es' ? 'Volver a artículos' : 'Back to articles'
   const readMark = readState.stateOf(post.slug) === 'read' ? readLabel(post.slug, lang) : null
   // Gone once used, once the reader scrolls past that point, or once read.
@@ -239,13 +252,11 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
   const nextPart = inSeries?.parts[inSeries.index + 1] ?? null
 
   return (
-    <motion.div
+    <m.div
       key={`article-${post.id}`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.25 }}
-      ref={articleRef}
     >
       <article className="max-w-4xl mx-auto">
         {/* Back link + reading mode controls. Elements marked
@@ -293,7 +304,7 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
             {post.readingTime} min {lang === 'es' ? 'de lectura' : 'read'}
           </span>
           <span className="hidden md:inline font-mono text-[11px] text-ink-muted uppercase tracking-wider">
-            Por Edwin Trigos
+            {lang === 'es' ? 'Por' : 'By'} Edwin Trigos
           </span>
           {readMark && (
             <span data-read-mark className="font-mono text-xs text-ink-muted flex items-center gap-1.5">
@@ -377,7 +388,7 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
           </section>
         )}
 
-        {/* Prev / Next navigation (fixes bug #4) */}
+        {/* Prev / Next navigation */}
         <nav data-reading-hide className="flex flex-col sm:flex-row justify-between items-stretch gap-4 mb-10">
           {prevPost ? (
             <button
@@ -432,6 +443,6 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
           <Recommendations currentPost={post} />
         </div>
       </article>
-    </motion.div>
+    </m.div>
   )
 }

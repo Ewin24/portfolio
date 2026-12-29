@@ -12,7 +12,7 @@ export function Contact() {
   return (
     <section id="contact" className="py-20 px-6 max-w-7xl mx-auto">
       <FadeIn>
-        <SectionOpening section="contact" title={t('contact.title')} subtitle={t('contact.subtitle')} />
+        <SectionOpening title={t('contact.title')} subtitle={t('contact.subtitle')} />
         <div className="px-card bg-paper">
           <div className="p-8 md:p-12">
             <p className="font-headline text-2xl md:text-3xl font-bold italic text-ink mb-8 max-w-3xl">

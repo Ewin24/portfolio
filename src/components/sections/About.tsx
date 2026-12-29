@@ -11,7 +11,7 @@ export function About() {
   return (
     <section id="about" className="py-20 px-6 max-w-7xl mx-auto">
       <FadeIn>
-        <SectionOpening section="about" title={t('about.title')} subtitle={t('about.subtitle')} />
+        <SectionOpening title={t('about.title')} subtitle={t('about.subtitle')} />
         <div className="grid md:grid-cols-[1fr_2fr] px-card">
 
           {/* Columna foto */}
@@ -21,14 +21,14 @@ export function About() {
                 {/* width/height match w-36 h-36 (144px) so the box is
                     reserved before the remote avatar arrives — no layout shift */}
                 <img
-                  src={user.avatar_url}
+                  // Twice the 144px it is shown at, for dense screens; the API answers with 460.
+                  src={`${user.avatar_url}${user.avatar_url.includes('?') ? '&' : '?'}s=288`}
                   alt={user.name || 'Avatar'}
                   width={144}
                   height={144}
                   loading="lazy"
                   decoding="async"
                   className="w-36 h-36 object-cover block"
-                  style={{ imageRendering: 'pixelated' }}
                 />
               </div>
             ) : (

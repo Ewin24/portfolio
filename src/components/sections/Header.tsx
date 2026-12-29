@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useState, useEffect, useRef } from 'react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { Menu, X, Globe, Moon, Sun } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { GithubIcon } from '../ui/GithubIcon'
@@ -61,20 +62,31 @@ export function Header() {
         const rect = document.querySelector(href)?.getBoundingClientRect()
         return rect && rect.top <= VIEW_LINE && rect.bottom > VIEW_LINE
       })
-      setCurrent(inView?.href ?? '')
+      // The last section is too short to reach that line: at the end of the page it is the one in view.
+      const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      setCurrent((atEnd ? NAV_ITEMS[NAV_ITEMS.length - 1] : inView)?.href ?? '')
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Escape closes the mobile menu and gives the focus back to its button.
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setMobileOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [mobileOpen])
+
   return (
     <header
-      className={`xp-header fixed top-0 left-0 right-0 z-50 transition-all duration-150 ${
-        scrolled
-          ? 'bg-paper border-b-2 border-rule'
-          : 'bg-paper'
-      }`}
+      className={`xp-header fixed top-0 left-0 right-0 z-50 bg-paper transition-all duration-150 ${scrolled ? 'border-b-2 border-rule' : ''}`}
     >
       <nav className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
 
@@ -86,8 +98,8 @@ export function Header() {
           {'<ET />'}
         </a>
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-6">
+        {/* Desktop nav: seven links and four controls need 1024px; below that they wrapped and ran off the bar. */}
+        <div className="hidden lg:flex items-center gap-6">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -101,7 +113,7 @@ export function Header() {
         </div>
 
         {/* Acciones */}
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden lg:flex items-center gap-2">
           <DarkToggle />
           <ThemeToggle />
           <button
@@ -123,8 +135,9 @@ export function Header() {
 
         {/* Mobile toggle */}
         <button
+          ref={menuButtonRef}
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden flex items-center justify-center min-w-11 min-h-11 border-2 border-rule text-ink cursor-pointer"
+          className="lg:hidden flex items-center justify-center min-w-11 min-h-11 border-2 border-rule text-ink cursor-pointer"
           aria-label="Menu"
           aria-expanded={mobileOpen}
         >
@@ -135,12 +148,12 @@ export function Header() {
       {/* Mobile menu */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
-            className="md:hidden bg-paper border-t-2 border-rule"
+            className="lg:hidden bg-paper border-t-2 border-rule"
           >
             <div className="px-6 py-3 flex flex-col">
               {NAV_ITEMS.map((item) => (
@@ -174,7 +187,7 @@ export function Header() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
       <ReadingProgress />

@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import type { ReactNode } from 'react'
 
 interface Props {
@@ -15,7 +16,7 @@ export function FadeIn({ children, className = '', delay = 0 }: Props) {
   const offset = reduceMotion ? 0 : 30
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: offset }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
@@ -27,6 +28,6 @@ export function FadeIn({ children, className = '', delay = 0 }: Props) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }

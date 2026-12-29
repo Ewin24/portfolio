@@ -1,5 +1,6 @@
 import { useLayoutEffect, type ReactNode } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useTranslation } from '../hooks/useTranslation'
 import { SectionOpening } from '../components/ui/SectionOpening'
 import { BlogProvider, useBlogContext } from './context/BlogContext'
@@ -11,6 +12,23 @@ import { BlogSearch } from './components/BlogSearch'
 import { BlogTabs } from './components/BlogTabs'
 import { rememberedTab } from './blogTab'
 import { TAB_CATEGORY } from './types'
+
+/** An address that names no article: a mistyped link, or one from an old copy of the site. */
+function ArticleNotFound() {
+  const { lang } = useTranslation()
+  const es = lang === 'es'
+  return (
+    <div data-article-not-found className="max-w-4xl mx-auto py-16 text-center">
+      <h1 className="font-headline text-3xl md:text-5xl font-black text-ink mb-4">
+        {es ? 'Este artículo no existe' : 'This article does not exist'}
+      </h1>
+      <p className="font-sans text-ink-light mb-8">
+        {es ? 'El enlace puede estar mal escrito o ser antiguo.' : 'The link may be mistyped or out of date.'}
+      </p>
+      <a href="#blog" className="px-btn">{es ? 'Ver todos los artículos' : 'See all articles'}</a>
+    </div>
+  )
+}
 
 // ─── Inner Router ────────────────────────────────────────────────────────────
 
@@ -55,9 +73,7 @@ function BlogRouter() {
 
   const renderView = (): ReactNode => {
     if (nav.currentRoute === 'article') {
-      // Only render BlogArticle when we have the post resolved
-      // (targetPost is set during render, before first paint)
-      return selectedPost || targetPost ? <BlogArticle /> : null
+      return targetPost ? <BlogArticle /> : <ArticleNotFound />
     }
 
     return (
@@ -72,13 +88,12 @@ function BlogRouter() {
   return (
     <section id="blog" className="py-20 px-6 max-w-7xl mx-auto">
       <SectionOpening
-        section="blog"
         title={t('blog.title')}
         subtitle={t('blog.subtitle')}
       />
 
       <AnimatePresence mode="sync">
-        <motion.div
+        <m.div
           // One key for every article: BlogArticle swaps them itself. A key per article
           // kept the one that leaves on the page for good, invisible and above the new one.
           key={nav.currentRoute}
@@ -88,7 +103,7 @@ function BlogRouter() {
           transition={{ duration: 0.2 }}
         >
           {renderView()}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </section>
   )
