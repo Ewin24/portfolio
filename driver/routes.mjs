@@ -169,6 +169,19 @@ async function run() {
       } finally { await ctx.close() }
     }
 
+    for (const id of ['about', 'blog', 'contact']) {
+      const { ctx, page } = await newPage(browser, VIEWPORTS[2], 'es')
+      try {
+        await page.goto(`${BASE_URL}#${id}`, { waitUntil: 'networkidle' })
+        await page.waitForTimeout(500)
+        const s = await page.evaluate((i) => {
+          const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2
+          return { top: Math.round(document.getElementById(i).getBoundingClientRect().top), atEnd }
+        }, id)
+        check(`a link to #${id} opens on that section`, Math.abs(s.top) <= 60 || (s.atEnd && s.top > 0), JSON.stringify(s))
+      } finally { await ctx.close() }
+    }
+
     // Back from an article: the same card, although it was on the second page of the list.
     {
       const { ctx, page } = await newPage(browser, VIEWPORTS[2], 'es')
