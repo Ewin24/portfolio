@@ -49,6 +49,9 @@ function ArticleBody({ figures, html }: { figures: string; html: string }) {
   )
 }
 
+/** The title index.html gives the page, read before any article changes it. */
+const PAGE_TITLE = document.title
+
 /** How long the end of the body must stay reached before the article counts as read. */
 const DWELL_MS = 1500
 
@@ -231,9 +234,11 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
 
   // The tab, the history and a bookmark name the article; leaving gives the page its own title back.
   useEffect(() => {
-    const pageTitle = document.title
     document.title = `${title} | Edwin Trigos`
-    return () => { document.title = pageTitle }
+    return () => {
+      // While the views cross-fade, a second copy of the article can unmount after the open one has set its title.
+      if (!window.location.hash.startsWith('#blog/article/')) document.title = PAGE_TITLE
+    }
   }, [title])
 
   const backLabel = lang === 'es' ? 'Volver a artículos' : 'Back to articles'
