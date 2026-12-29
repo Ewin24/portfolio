@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { motion } from 'motion/react'
 import { Clock, Tag, ArrowRight } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { FadeIn } from '../../components/ui/FadeIn'
@@ -149,17 +148,10 @@ export function BlogList() {
 
       <div data-blog-grid className="blogfront-grid">
         {rest.map((post, i) => (
-          <motion.div
-            key={post.id}
-            className="blogfront-cell"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: (i % PAGE_SIZE) * 0.05 }}
-          >
-            <FadeIn delay={i * 0.08} className="blogfront-cell">
-              <BlogCard post={post} onRead={() => handleRead(post)} />
-            </FadeIn>
-          </motion.div>
+          // The delay restarts on every page: counted over the whole list, the last of 64 waited five seconds.
+          <FadeIn key={post.id} delay={(i % PAGE_SIZE) * 0.05} className="blogfront-cell">
+            <BlogCard post={post} onRead={() => handleRead(post)} />
+          </FadeIn>
         ))}
       </div>
 
