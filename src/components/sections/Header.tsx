@@ -61,7 +61,9 @@ export function Header() {
         const rect = document.querySelector(href)?.getBoundingClientRect()
         return rect && rect.top <= VIEW_LINE && rect.bottom > VIEW_LINE
       })
-      setCurrent(inView?.href ?? '')
+      // The last section is too short to reach that line: at the end of the page it is the one in view.
+      const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      setCurrent((atEnd ? NAV_ITEMS[NAV_ITEMS.length - 1] : inView)?.href ?? '')
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
