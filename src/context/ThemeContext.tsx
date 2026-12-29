@@ -3,11 +3,13 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   type ReactNode,
 } from 'react'
+import { flushSync } from 'react-dom'
 
 export type ThemeId = 'newspaper' | 'xp' | 'dark'
 
@@ -72,7 +74,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [])
 
   // Reflect the theme onto <html>. The light newspaper is the bare document.
-  useEffect(() => {
+  // Before paint, so the cross-fade in `choose` captures the new theme whole.
+  useLayoutEffect(() => {
     const root = document.documentElement
 
     if (theme === 'newspaper') {
@@ -93,7 +96,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // system preference into a "choice" the visitor never made.
   const choose = useCallback((next: ThemeId) => {
     if (next !== 'xp') paper.current = next
-    setTheme(next)
+    // The browser cross-fades the two themes (timing in base.css); without support, or
+    // when the visitor asked for less motion, the theme changes at once.
+    if ('startViewTransition' in document && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(() => flushSync(() => setTheme(next)))
+    } else {
+      setTheme(next)
+    }
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next)
     } catch {

@@ -119,6 +119,12 @@
   }
 }
 
+/* Theme change: ThemeContext wraps it in a view transition. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+
 /* ─── Components ──────────────────────────────────────────────────────── */
 @layer components {
 
