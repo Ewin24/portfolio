@@ -35,8 +35,8 @@ for (const p of blogPosts) {
 }
 
 const SITE_URL = 'https://portfolio.edwintrigos.workers.dev/'
-/** The image index.html already declares. Social networks do not render SVG, so not the essay figures. */
-const OG_IMAGE = 'https://avatars.githubusercontent.com/Ewin24'
+/** The image index.html already declares (npm run og). Social networks do not render SVG, so not the essay figures. */
+const OG_IMAGE = `${SITE_URL}og.png`
 const FEED_TITLE = 'Edwin Trigos — Blog'
 /** The URL to share for a post: a static page with the post's own preview tags (see generateSharePage). */
 const shareUrl = (slug: string) => `${SITE_URL}blog/${slug}/`
@@ -494,9 +494,11 @@ function generateSharePage(post: (typeof blogPosts)[number], base: string): stri
     <meta property="og:description" content="${excerpt}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${OG_IMAGE}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_CO" />
     <meta property="article:published_time" content="${publishedAt(post.date)}" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${excerpt}" />
     <meta name="twitter:image" content="${OG_IMAGE}" />
