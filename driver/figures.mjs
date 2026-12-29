@@ -147,7 +147,7 @@ async function run() {
         // static figure any more, so one figure path is rewritten to a real SVG
         // file in whatever script carries the article, as check (3) does.
         const asStatic = async (route) => {
-          if (route.request().resourceType() !== 'script') return route.continue()
+          if (route.request().resourceType() !== 'script') return route.fallback() // not continue(): that skips the GitHub stub
           const response = await route.fetch()
           const body = await response.text()
           if (!body.includes('figure/hypotheses-case-checks')) return route.fulfill({ response })
@@ -176,7 +176,7 @@ async function run() {
         // Rewrite the id in whatever script carries the article, so the real
         // parser and the real mount see an id nobody registered.
         await page.route('**/*', async (route) => {
-          if (route.request().resourceType() !== 'script') return route.continue()
+          if (route.request().resourceType() !== 'script') return route.fallback() // not continue(): that skips the GitHub stub
           const response = await route.fetch()
           const body = await response.text()
           if (!body.includes('figure/getdate-earlier-runs')) return route.fulfill({ response })
