@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Menu, X, Globe, Moon, Sun } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -68,6 +68,19 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Escape closes the mobile menu and gives the focus back to its button.
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setMobileOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [mobileOpen])
+
   return (
     <header
       className={`xp-header fixed top-0 left-0 right-0 z-50 bg-paper transition-all duration-150 ${scrolled ? 'border-b-2 border-rule' : ''}`}
@@ -119,6 +132,7 @@ export function Header() {
 
         {/* Mobile toggle */}
         <button
+          ref={menuButtonRef}
           onClick={() => setMobileOpen(!mobileOpen)}
           className="lg:hidden flex items-center justify-center min-w-11 min-h-11 border-2 border-rule text-ink cursor-pointer"
           aria-label="Menu"

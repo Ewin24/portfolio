@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { X, ChevronDown } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -29,6 +29,31 @@ export function BlogFilters() {
   const readCount = posts.filter((p) => readState.stateOf(p.slug) === 'read').length
   const [showCategory, setShowCategory] = useState(false)
   const [showDateRange, setShowDateRange] = useState(false)
+
+  // Escape and a press outside close the open menu; Escape gives the focus back to its button.
+  const controlsRef = useRef<HTMLDivElement>(null)
+  const menuOpen = showCategory || showDateRange
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = () => {
+      setShowCategory(false)
+      setShowDateRange(false)
+    }
+    const onPointerDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('[data-filter-menu]')) close()
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      controlsRef.current?.querySelector<HTMLElement>('[aria-expanded="true"]')?.focus()
+      close()
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [menuOpen])
 
   // A category that is exactly a tab is shown by the tab (BlogTabs), not as a filter chip.
   const category = Object.values(TAB_CATEGORY).includes(filter.category) ? null : filter.category
@@ -153,7 +178,7 @@ export function BlogFilters() {
 
       {/* Filter controls row. Rows sit 44px apart so the hit areas of the
           chips (.hit-44 in base.css) never overlap. */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
+      <div ref={controlsRef} className="flex flex-wrap items-center gap-x-3 gap-y-4">
         {/* Unread: composes with every other filter */}
         <button
           data-filter-unread
@@ -188,7 +213,7 @@ export function BlogFilters() {
         </div>
 
         {/* Category dropdown */}
-        <div className="relative">
+        <div data-filter-menu className="relative">
           <button
             aria-expanded={showCategory}
             onClick={() => { setShowCategory(!showCategory); setShowDateRange(false) }}
@@ -232,7 +257,7 @@ export function BlogFilters() {
         </div>
 
         {/* Date range toggle */}
-        <div className="relative">
+        <div data-filter-menu className="relative">
           <button
             aria-expanded={showDateRange}
             onClick={() => { setShowDateRange(!showDateRange); setShowCategory(false) }}
