@@ -9,6 +9,7 @@ import { formatPostDate } from '../content/postDate'
 import { EmptyState } from './EmptyState'
 import { useReadSnapshot } from '../readState'
 import { ReadMark } from './ReadMark'
+import { rememberOpenedCard, rememberShowAll, rememberedShowAll } from '../listMemory'
 import { ESSAY_CATEGORY, type PostMeta } from '../types'
 
 const PAGE_SIZE = 6
@@ -65,7 +66,7 @@ function BlogCard({ post, lead = false }: { post: PostMeta; lead?: boolean }) {
 
         <h3 className="blogfront-card-title">
           {/* A link stretched over the card (blogfront.css): the whole card opens it, in a new tab too. */}
-          <a href={`#blog/article/${post.slug}`} className="blogfront-card-link">{title}</a>
+          <a href={`#blog/article/${post.slug}`} onClick={() => rememberOpenedCard(post.slug)} className="blogfront-card-link">{title}</a>
         </h3>
 
         <p className="blogfront-card-excerpt">{excerpt}</p>
@@ -104,7 +105,7 @@ function BlogCard({ post, lead = false }: { post: PostMeta; lead?: boolean }) {
 export function BlogList() {
   const { lang } = useTranslation()
   const { filteredPosts, page, setPage, searchQuery } = useBlogContext()
-  const [showAll, setShowAll] = useState(false)
+  const [showAll, setShowAll] = useState(rememberedShowAll)
 
   const totalPosts = filteredPosts.length
   const hasLead = searchQuery.trim() === ''
@@ -117,6 +118,7 @@ export function BlogList() {
   }
 
   const handleShowAll = () => {
+    rememberShowAll()
     setShowAll(true)
   }
 

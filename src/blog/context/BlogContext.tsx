@@ -3,6 +3,7 @@ import { TAB_CATEGORY, tabOf, type PostMeta, type BlogFilter } from '../types'
 import { onBlogTab, rememberTab, rememberedTab } from '../blogTab'
 import { blogPosts } from 'virtual:blog-posts'
 import { applyBlogFilters } from '../applyBlogFilters'
+import { rememberPage, rememberedPage } from '../listMemory'
 import { useReadSnapshot } from '../readState'
 
 // ─── Defaults ────────────────────────────────────────────────────────────────
@@ -63,7 +64,11 @@ export function BlogProvider({ children }: { children: ReactNode }) {
   useEffect(() => onBlogTab((tab) => setFilterState((f) => ({ ...f, category: TAB_CATEGORY[tab] }))), [])
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedPost, setSelectedPost] = useState<PostMeta | null>(null)
-  const [page, setPage] = useState(1)
+  const [page, setPageState] = useState(rememberedPage)
+  const setPage = useCallback((next: number) => {
+    rememberPage(next)
+    setPageState(next)
+  }, [])
   const [unreadOnly, setUnreadOnlyState] = useState(rememberedUnreadOnly)
   const setUnreadOnly = useCallback((next: boolean) => {
     rememberedUnreadOnly = next
@@ -77,7 +82,7 @@ export function BlogProvider({ children }: { children: ReactNode }) {
     setFilter({ ...defaultFilter, category: TAB_CATEGORY[rememberedTab()] })
     setPage(1)
     setUnreadOnly(false)
-  }, [setFilter, setUnreadOnly])
+  }, [setFilter, setPage, setUnreadOnly])
 
   // Derive filteredPosts: sort newest first, then apply filter
   const matchingPosts = useMemo(() => {

@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from './hooks/useTranslation'
 import { useTheme } from './context/ThemeContext'
+import { takeOpenedCard } from './blog/listMemory'
 import { DarkToggle, Header } from './components/sections/Header'
 import { BlogFallback } from './components/ui/BlogFallback'
 import { ReadingProgress } from './components/ui/ReadingProgress'
@@ -38,7 +39,8 @@ const SeriesShowcase = lazy(() =>
 )
 
 /**
- * Brings the page's blog section into view once the full-page article is gone.
+ * Brings the reader back to the card they opened, or to the blog section when
+ * they arrived another way, once the full-page article is gone.
  * It hangs on the unmount, not on the end of the exit animation: at that point
  * the article is still in the document, with a #blog of its own.
  */
@@ -46,6 +48,14 @@ function ReturnToBlog() {
   useEffect(() => () => {
     if (window.location.hash.startsWith('#blog/article/')) return
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const slug = takeOpenedCard()
+    const card = slug && document.querySelector<HTMLElement>(`#main #blog article[data-slug="${CSS.escape(slug)}"]`)
+    if (card) {
+      // At once: it is where the reader already was, not somewhere to travel to.
+      card.scrollIntoView({ behavior: 'instant', block: 'center' })
+      card.querySelector('a')?.focus({ preventScroll: true })
+      return
+    }
     document.querySelector('#main #blog')?.scrollIntoView({ behavior: still ? 'instant' : 'smooth' })
   }, [])
   return null
