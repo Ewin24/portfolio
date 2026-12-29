@@ -94,14 +94,14 @@ function App() {
   // A link to a section (`/#contact`): the browser looks for it before React has drawn the page,
   // finds nothing and stays at the top, so the jump is made here. The blog and the GitHub data
   // arrive later and push the page down: the section is held in place until they have, or
-  // until the visitor moves.
+  // until the visitor moves or goes somewhere else.
   useEffect(() => {
     const { hash } = window.location
     const main = document.getElementById('main')
     if (!main || !/^#[a-z]+$/.test(hash) || !document.querySelector(hash)) return
     const observer = new ResizeObserver(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' }))
     observer.observe(main)
-    const moves = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+    const moves = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate'] as const
     const stop = () => {
       observer.disconnect()
       clearTimeout(settled)
