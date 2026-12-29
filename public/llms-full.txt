@@ -670,7 +670,7 @@ https://portfolio.edwintrigos.workers.dev/#projects
 
 **Solution**: Domain, ports and adapters behind a composition root with IndexedDB as the data layer. A Cloudflare Workers relay solves CORS and adds conditional GET, size and time limits, an SSRF guard re-applied on every redirect hop, and an explicitly non-authenticating origin guard. Parsers for RSS 2.0, RDF, Atom and JSON Feed normalize onto one entry model; DOMPurify sanitisation at a single choke point. OPML import/export, read/unread/starred state with per-field timestamps, per-feed failure reporting. Later additions: backups, automatic refresh, subscribing with just a site's address, and keyboard shortcuts.
 
-**Impact**: 869 tests with lint and typecheck clean, and an enforced 70% coverage gate (measured in December 2026: ~95% statement coverage). GitHub Actions runs lint, typecheck and tests before deploying to Cloudflare Workers. Public MIT-licensed repository.
+**Impact**: 869 tests with lint and typecheck clean, and an enforced 70% coverage gate (measured in December 2026: ~95% statement coverage). GitHub Actions runs lint, typecheck and tests before deploying to Cloudflare Workers. Public MIT-licensed repository. Live at https://readerss.edwintrigos.workers.dev/
 
 ### EdraWIN 3D — 3D models for practicing drawing on paper
 https://portfolio.edwintrigos.workers.dev/#projects

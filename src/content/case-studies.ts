@@ -483,6 +483,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ['TypeScript', 'Preact', 'Vite', 'IndexedDB', 'Cloudflare Workers', 'DOMPurify', 'Vitest', 'GitHub Actions'],
     architectureDiagram: 'UI → services → ports → adapters (store IndexedDB, cliente del relay) → relay en Cloudflare Workers (CORS + GET condicional + guarda SSRF por salto) → origen del feed. Sanitización DOMPurify en un único punto de estrangulamiento antes de renderizar.',
     githubUrl: 'https://github.com/Ewin24/ReaderSS',
+    demoUrl: 'https://readerss.edwintrigos.workers.dev/',
     hasNDA: false,
     tags: ['open-source', 'oss', 'typescript', 'preact', 'offline-first', 'cloudflare-workers', 'indexeddb', 'testing'],
   },
