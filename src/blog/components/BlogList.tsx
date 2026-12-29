@@ -20,7 +20,7 @@ const PAGE_SIZE = 6
  * headline, the whole excerpt and, when the article has a figure, that figure
  * as a still. Only the lead mounts a figure.
  */
-function BlogCard({ post, lead = false, onRead }: { post: PostMeta; lead?: boolean; onRead: () => void }) {
+function BlogCard({ post, lead = false }: { post: PostMeta; lead?: boolean }) {
   const { lang } = useTranslation()
   const { posts } = useBlogContext()
 
@@ -63,7 +63,10 @@ function BlogCard({ post, lead = false, onRead }: { post: PostMeta; lead?: boole
           </p>
         )}
 
-        <h3 className="blogfront-card-title">{title}</h3>
+        <h3 className="blogfront-card-title">
+          {/* A link stretched over the card (blogfront.css): the whole card opens it, in a new tab too. */}
+          <a href={`#blog/article/${post.slug}`} className="blogfront-card-link">{title}</a>
+        </h3>
 
         <p className="blogfront-card-excerpt">{excerpt}</p>
 
@@ -77,12 +80,9 @@ function BlogCard({ post, lead = false, onRead }: { post: PostMeta; lead?: boole
               <Clock size={10} aria-hidden="true" /> {post.readingTime} min
             </span>
           </div>
-          <button
-            onClick={onRead}
-            className="hit-44 font-mono text-xs font-bold uppercase tracking-wider text-accent hover:text-accent-dark flex items-center gap-1 transition-colors cursor-pointer"
-          >
-            {lang === 'es' ? 'Leer' : 'Read'} <ArrowRight size={10} aria-hidden="true" />
-          </button>
+          <span aria-hidden="true" className="font-mono text-xs font-bold uppercase tracking-wider text-accent flex items-center gap-1">
+            {lang === 'es' ? 'Leer' : 'Read'} <ArrowRight size={10} />
+          </span>
         </div>
       </div>
 
@@ -120,16 +120,6 @@ export function BlogList() {
     setShowAll(true)
   }
 
-  const handleRead = (post: PostMeta) => {
-    // Opening is what makes it started; BlogArticle marks it read at its end.
-    // pushState + a manual hashchange rather than assigning location.hash.
-    // Same navigation, but it is the pattern App and BlogArticle already use,
-    // and assigning to location.hash trips the compiler's "this value cannot
-    // be modified" rule now that this component holds hooks.
-    history.pushState(null, '', `#blog/article/${post.slug}`)
-    window.dispatchEvent(new HashChangeEvent('hashchange'))
-  }
-
   if (totalPosts === 0) {
     return <EmptyState context="filters" />
   }
@@ -142,7 +132,7 @@ export function BlogList() {
     <div>
       {lead && (
         <FadeIn key={lead.id} className="blogfront-lead-wrap">
-          <BlogCard post={lead} lead onRead={() => handleRead(lead)} />
+          <BlogCard post={lead} lead />
         </FadeIn>
       )}
 
@@ -150,7 +140,7 @@ export function BlogList() {
         {rest.map((post, i) => (
           // The delay restarts on every page: counted over the whole list, the last of 64 waited five seconds.
           <FadeIn key={post.id} delay={(i % PAGE_SIZE) * 0.05} className="blogfront-cell">
-            <BlogCard post={post} onRead={() => handleRead(post)} />
+            <BlogCard post={post} />
           </FadeIn>
         ))}
       </div>

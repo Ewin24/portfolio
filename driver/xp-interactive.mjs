@@ -745,7 +745,7 @@ async function run() {
 
         await page.locator('.xp-desktop-icon[data-app="blog"]').click()
         await page.waitForTimeout(400)
-        await page.locator('#blog button').filter({ hasText: /Leer|Read/ }).first().click()
+        await page.locator('#blog article[data-slug]').first().click()
         await page.waitForFunction(() => location.hash.startsWith('#blog/article/'))
         await page.waitForTimeout(400)
         const overflowY = await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)
