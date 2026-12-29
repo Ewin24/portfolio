@@ -69,13 +69,15 @@ async function openArticle(page, slug) {
   // Going from one article to another, the previous body is still in the page
   // when the hash changes. Wait for the headline to change too, or a slow
   // machine moves on before the new article has mounted and recorded its open.
+  // Coming from the home page, that page fades out above the article: until it is
+  // gone, positions include its height and jump when it leaves.
   const before = await page.evaluate((s) => ({
     same: location.hash.endsWith(s),
     h1: document.querySelector('.blog-full h1')?.textContent ?? null,
   }), slug)
   await go(page, `#blog/article/${slug}`)
   await page.waitForFunction(
-    ([s, b]) => location.hash.endsWith(s) && !!document.querySelector('.blog-full .blog-article-body') &&
+    ([s, b]) => location.hash.endsWith(s) && !!document.querySelector('.blog-full .blog-article-body') && !document.getElementById('main') &&
       (b.same || (document.querySelector('.blog-full h1')?.textContent ?? null) !== b.h1),
     [slug, before],
     { timeout: 15_000 },
@@ -111,6 +113,8 @@ async function finish(page) {
     window.scrollTo({ top: window.scrollY + r.bottom - window.innerHeight / 2, behavior: 'instant' })
   })
   await page.waitForTimeout(2300)
+  // A slow machine needs longer. The checks that follow still decide.
+  await page.waitForFunction(() => document.querySelector('.blog-full article [data-read-mark]'), null, { timeout: 8_000 }).catch(() => {})
 }
 
 /** Every place an article is offered: { place: { slug: { state, mark, cont } } }. */
