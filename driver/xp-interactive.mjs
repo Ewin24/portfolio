@@ -328,6 +328,29 @@ async function run() {
       } finally { await ctx.close() }
     }
 
+    // ── 7b. Maximized windows follow the viewport; a minimized one is never active ──
+    {
+      const { ctx, page } = await loadXp(browser, 'en', VIEWPORTS[2])
+      try {
+        const size = () => page.locator('.xp-window').first().evaluate((w) => [w.offsetWidth, w.offsetHeight].join('x'))
+        const before = await size()
+        await page.locator('.xp-window-controls button[aria-label="Maximize"]').click()
+        await page.setViewportSize({ width: 900, height: 600 })
+        await page.waitForTimeout(200)
+        const max = await size()
+        check('a maximized window follows the viewport', max === `900x${600 - TASKBAR_H}`, max)
+        await page.locator('.xp-window-controls button[aria-label="Maximize"]').click()
+        check('restoring gives its own size back', (await size()) === before, `${before} -> ${await size()}`)
+
+        await page.evaluate(() => { window.__XPMANAGER__.open('projects') })
+        await page.waitForTimeout(200)
+        await page.evaluate(() => { window.__XPMANAGER__.minimize('about'); window.__XPMANAGER__.minimize('projects') })
+        await page.waitForTimeout(200)
+        const active = await page.evaluate(() => window.__XPMANAGER__.activeId)
+        check('with every window minimized none is active', active === null, String(active))
+      } finally { await ctx.close() }
+    }
+
     // ── 8. Tabs: skills-experience swap + rect/z unchanged + roving nav ──
     {
       const { ctx, page } = await loadXp(browser, 'en', VIEWPORTS[2])

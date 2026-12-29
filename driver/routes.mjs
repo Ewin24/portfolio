@@ -168,6 +168,64 @@ async function run() {
         check('an unknown article says so', missing === 1, String(missing))
       } finally { await ctx.close() }
     }
+
+    // Back from an article: the same card, although it was on the second page of the list.
+    {
+      const { ctx, page } = await newPage(browser, VIEWPORTS[2], 'es')
+      const requests = []
+      page.on('request', (r) => requests.push(r.url()))
+      try {
+        await page.goto(BASE_URL, { waitUntil: 'networkidle' })
+        const home = await page.title()
+        await page.getByRole('button', { name: 'Cargar más' }).click()
+        const card = page.locator('#blog [data-blog-grid] article[data-slug]').nth(9)
+        const slug = await card.getAttribute('data-slug')
+        const name = await card.locator('h3').textContent()
+        await card.click()
+        await page.waitForFunction((t) => document.title.startsWith(t), name.trim(), { timeout: 5_000 }).catch(() => {})
+        check('the tab names the open article', (await page.title()) === `${name.trim()} | Edwin Trigos`, await page.title())
+        await page.goBack()
+        await page.waitForFunction(() => !document.querySelector('.blog-full'), null, { timeout: 5_000 }).catch(() => {})
+        await page.waitForTimeout(400)
+        const back = await page.evaluate((s) => {
+          const r = document.querySelector(`#main #blog article[data-slug="${s}"]`)?.getBoundingClientRect()
+          return r ? { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight } : null
+        }, slug)
+        check('going back lands on the card that was opened', !!back && back.top < back.h - 100 && back.bottom > 100, JSON.stringify(back))
+        check('and the tab has the page title again', (await page.title()) === home, await page.title())
+
+        for (const name of ['Categoría', 'Fechas']) {
+          const button = page.getByRole('button', { name, exact: true })
+          const open = () => button.getAttribute('aria-expanded')
+          await button.click()
+          const opened = await open()
+          await page.keyboard.press('Escape')
+          const focused = await button.evaluate((b) => b === document.activeElement)
+          check(`Escape closes "${name}" and returns the focus`, opened === 'true' && (await open()) === 'false' && focused)
+          await button.click()
+          await page.locator('#blog h2').first().click()
+          check(`a press outside closes "${name}"`, (await open()) === 'false')
+        }
+
+        await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+        await page.waitForTimeout(300)
+        const current = await page.locator('header .nav-link[aria-current]').getAttribute('href')
+        check('the end of the page marks Contact in the menu', current === '#contact', current)
+        const thirdParty = requests.filter((u) => /fonts\.(googleapis|gstatic)/.test(u))
+        check('the fonts come from the site', thirdParty.length === 0 && requests.some((u) => u.includes('.woff2')), thirdParty[0])
+      } finally { await ctx.close() }
+    }
+    {
+      const { ctx, page } = await newPage(browser, VIEWPORTS[0], 'es')
+      try {
+        await page.goto(BASE_URL, { waitUntil: 'networkidle' })
+        const button = page.locator('header button[aria-label="Menu"]')
+        await button.click()
+        await page.keyboard.press('Escape')
+        check('Escape closes the mobile menu and returns the focus',
+          (await button.getAttribute('aria-expanded')) === 'false' && await button.evaluate((b) => b === document.activeElement))
+      } finally { await ctx.close() }
+    }
   } finally {
     await browser.close()
   }
