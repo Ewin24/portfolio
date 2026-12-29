@@ -1,7 +1,7 @@
 import { useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { useBlogContext } from '../context/BlogContext'
-import { applyBlogFilters } from '../hooks/useBlogFilters'
+import { applyBlogFilters } from '../applyBlogFilters'
 import { TAB_CATEGORY, tabOf, type BlogTab } from '../types'
 
 const TABS: { key: BlogTab; es: string; en: string }[] = [

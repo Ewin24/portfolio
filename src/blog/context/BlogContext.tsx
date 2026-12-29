@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useState, useMemo, useCallback, type ReactNode } from 'react'
-import { TAB_CATEGORY, tabOf, type PostMeta, type BlogFilter, type BlogRoute } from '../types'
+import { TAB_CATEGORY, tabOf, type PostMeta, type BlogFilter } from '../types'
 import { onBlogTab, rememberTab, rememberedTab } from '../blogTab'
 import { blogPosts } from 'virtual:blog-posts'
-import { applyBlogFilters } from '../hooks/useBlogFilters'
+import { applyBlogFilters } from '../applyBlogFilters'
 import { useReadSnapshot } from '../readState'
 
 // ─── Defaults ────────────────────────────────────────────────────────────────
@@ -33,8 +33,6 @@ export interface BlogContextType {
   filter: BlogFilter
   /** Current search query */
   searchQuery: string
-  /** Active route */
-  currentRoute: BlogRoute
   /** Current pagination page */
   page: number
   /** Only articles that are not read yet. Kept apart from `filter`, which the router resets on every route. */
@@ -44,7 +42,6 @@ export interface BlogContextType {
   setFilter: (filter: BlogFilter) => void
   setSearchQuery: (query: string) => void
   setSelectedPost: (post: PostMeta | null) => void
-  setCurrentRoute: (route: BlogRoute) => void
   setPage: (page: number) => void
   setUnreadOnly: (unreadOnly: boolean) => void
   clearFilters: () => void
@@ -66,7 +63,6 @@ export function BlogProvider({ children }: { children: ReactNode }) {
   useEffect(() => onBlogTab((tab) => setFilterState((f) => ({ ...f, category: TAB_CATEGORY[tab] }))), [])
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedPost, setSelectedPost] = useState<PostMeta | null>(null)
-  const [currentRoute, setCurrentRoute] = useState<BlogRoute>('list')
   const [page, setPage] = useState(1)
   const [unreadOnly, setUnreadOnlyState] = useState(rememberedUnreadOnly)
   const setUnreadOnly = useCallback((next: boolean) => {
@@ -110,13 +106,11 @@ export function BlogProvider({ children }: { children: ReactNode }) {
     selectedPost,
     filter,
     searchQuery,
-    currentRoute,
     page,
     unreadOnly,
     setFilter,
     setSearchQuery,
     setSelectedPost,
-    setCurrentRoute,
     setPage,
     setUnreadOnly,
     clearFilters,

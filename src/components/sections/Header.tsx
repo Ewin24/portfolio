@@ -70,11 +70,7 @@ export function Header() {
 
   return (
     <header
-      className={`xp-header fixed top-0 left-0 right-0 z-50 transition-all duration-150 ${
-        scrolled
-          ? 'bg-paper border-b-2 border-rule'
-          : 'bg-paper'
-      }`}
+      className={`xp-header fixed top-0 left-0 right-0 z-50 bg-paper transition-all duration-150 ${scrolled ? 'border-b-2 border-rule' : ''}`}
     >
       <nav className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
 

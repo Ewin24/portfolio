@@ -43,8 +43,6 @@ export interface WindowManagerValue {
   states: Partial<Record<AppId, WinState>>
   /** Current (restored) rect per window. */
   rects: Partial<Record<AppId, Rect>>
-  /** Pre-maximize rects so a second Maximize restores the prior position. */
-  maximizedRects: Partial<Record<AppId, Rect>>
   open: (id: AppId) => void
   close: (id: AppId) => void
   minimize: (id: AppId) => void
@@ -53,8 +51,6 @@ export interface WindowManagerValue {
   focus: (id: AppId) => void
   drag: (id: AppId, dx: number, dy: number) => void
   resize: (id: AppId, dx: number, dy: number, dir: ResizeDir) => void
-  setRect: (id: AppId, rect: Rect) => void
-  closeActive: () => void
 }
 
 /** Which edge/corner of a window a resize drag acts on (design D1). */
@@ -71,6 +67,7 @@ interface WindowManagerState {
   justOpened: AppId | null
   states: Partial<Record<AppId, WinState>>
   rects: Partial<Record<AppId, Rect>>
+  /** Pre-maximize rects so a second Maximize restores the prior position. */
   maximizedRects: Partial<Record<AppId, Rect>>
 }
 
@@ -317,13 +314,6 @@ export function WindowManagerProvider({ apps, children }: WindowManagerProviderP
     [desktop.w, desktop.h],
   )
 
-  const setRect = useCallback((id: AppId, rect: Rect) => {
-    setState((s) => {
-      if (!s.openSet.has(id)) return s
-      return { ...s, rects: { ...s.rects, [id]: rect } }
-    })
-  }, [])
-
   const drag = useCallback(
     (id: AppId, dx: number, dy: number) => {
       // Reduced motion makes drag inert (spec / stillness consumption).
@@ -354,24 +344,6 @@ export function WindowManagerProvider({ apps, children }: WindowManagerProviderP
     [desktop.w, desktop.h, stillness],
   )
 
-  const closeActive = useCallback(() => {
-    setState((s) => {
-      if (s.activeId === null) return s
-      const id = s.activeId
-      const openSet = new Set(s.openSet)
-      openSet.delete(id)
-      const order = s.order.filter((o) => o !== id)
-      const activeId = order.length ? order[order.length - 1] : null
-      const states = { ...s.states }
-      delete states[id]
-      const rects = { ...s.rects }
-      delete rects[id]
-      const maximizedRects = { ...s.maximizedRects }
-      delete maximizedRects[id]
-      return { ...s, openSet, order, activeId, states, rects, maximizedRects }
-    })
-  }, [])
-
   const value = useMemo<WindowManagerValue>(
     () => ({
       apps: appMap,
@@ -381,7 +353,6 @@ export function WindowManagerProvider({ apps, children }: WindowManagerProviderP
       justOpened: state.justOpened,
       states: state.states,
       rects: state.rects,
-      maximizedRects: state.maximizedRects,
       open,
       close,
       minimize,
@@ -390,10 +361,8 @@ export function WindowManagerProvider({ apps, children }: WindowManagerProviderP
       focus,
       drag,
       resize,
-      setRect,
-      closeActive,
     }),
-    [appMap, state, open, close, minimize, restore, toggleMaximize, focus, drag, resize, setRect, closeActive],
+    [appMap, state, open, close, minimize, restore, toggleMaximize, focus, drag, resize],
   )
 
   // Test seam for the ambient Playwright driver: lets Slice A exercise open/

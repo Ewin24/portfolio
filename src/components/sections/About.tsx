@@ -11,7 +11,7 @@ export function About() {
   return (
     <section id="about" className="py-20 px-6 max-w-7xl mx-auto">
       <FadeIn>
-        <SectionOpening section="about" title={t('about.title')} subtitle={t('about.subtitle')} />
+        <SectionOpening title={t('about.title')} subtitle={t('about.subtitle')} />
         <div className="grid md:grid-cols-[1fr_2fr] px-card">
 
           {/* Columna foto */}

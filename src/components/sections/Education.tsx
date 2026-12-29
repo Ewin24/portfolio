@@ -54,7 +54,6 @@ export function Education() {
       {/* Section header */}
       <FadeIn>
         <SectionOpening
-          section="education"
           title={t('education.title')}
           subtitle={t('education.subtitle')}
         />

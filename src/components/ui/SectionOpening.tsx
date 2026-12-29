@@ -5,10 +5,6 @@ interface Props {
   title: string
   subtitle?: string
   /**
-   * DOM id of the section this opens. Kept for callers that already pass it.
-   */
-  section?: string
-  /**
    * `beside` sets the subtitle right-aligned next to the headline, which is
    * how Projects and Skills already read.
    */

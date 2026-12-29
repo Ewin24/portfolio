@@ -43,7 +43,7 @@ function useIsMobile(): boolean {
  * inert — the window never moves.
  */
 export function Window({ id }: WindowProps) {
-  const { apps, states, rects, order, activeId, openSet, justOpened, open, focus, drag, resize, minimize, restore, toggleMaximize, close, closeActive } =
+  const { apps, states, rects, order, activeId, openSet, justOpened, open, focus, drag, resize, minimize, restore, toggleMaximize, close } =
     useWindowManager()
   const { stillness } = useTheme()
   const { t } = useTranslation()
@@ -161,17 +161,6 @@ export function Window({ id }: WindowProps) {
     [close],
   )
 
-  // Esc on the title bar closes the active window with the same focus safety.
-  const onEscClose = useCallback(() => {
-    const titlebars = [...document.querySelectorAll<HTMLElement>('.xp-window .xp-window-titlebar')]
-    closeActive()
-    requestAnimationFrame(() => {
-      const next = titlebars.find((tb) => tb.isConnected)
-      if (next) next.focus()
-      else (document.activeElement as HTMLElement | null)?.blur()
-    })
-  }, [closeActive])
-
   const onTitleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
       const gated = !stillness && !isMobile && state !== 'maximized'
@@ -202,10 +191,11 @@ export function Window({ id }: WindowProps) {
         else focus(id)
       } else if (e.key === 'Escape') {
         e.preventDefault()
-        onEscClose()
+        // Esc closes the active window, with the same focus safety as the Close button.
+        if (activeId) handleClose(activeId)
       }
     },
-    [drag, id, restore, focus, onEscClose, stillness, isMobile, state, resize],
+    [drag, id, restore, focus, activeId, handleClose, stillness, isMobile, state, resize],
   )
 
   // Window style: absolute positioning from the manager rect. When minimized

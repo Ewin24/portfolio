@@ -1,5 +1,4 @@
-import { useMemo } from 'react'
-import type { PostMeta, BlogFilter } from '../types'
+import type { PostMeta, BlogFilter } from './types'
 
 /**
  * Apply BlogFilter to a list of posts — pure filter logic.
@@ -28,16 +27,4 @@ export function applyBlogFilters(posts: PostMeta[], filter: BlogFilter): PostMet
 
     return true
   })
-}
-
-/**
- * React hook: memoized filtered + sorted (newest first) posts.
- */
-export function useBlogFilters(posts: PostMeta[], filter: BlogFilter): PostMeta[] {
-  return useMemo(() => {
-    const sorted = [...posts].sort(
-      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-    )
-    return applyBlogFilters(sorted, filter)
-  }, [posts, filter])
 }

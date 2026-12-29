@@ -38,7 +38,6 @@ export function SeriesShowcase() {
   return (
     <section id="essays" className="py-20 px-6 max-w-7xl mx-auto">
       <SectionOpening
-        section="essays"
         title={es ? 'Ensayos' : 'Essays'}
         subtitle={
           es

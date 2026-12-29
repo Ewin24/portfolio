@@ -72,7 +72,6 @@ function BlogRouter() {
   return (
     <section id="blog" className="py-20 px-6 max-w-7xl mx-auto">
       <SectionOpening
-        section="blog"
         title={t('blog.title')}
         subtitle={t('blog.subtitle')}
       />

@@ -18,7 +18,6 @@ export function Skills() {
     <section id="skills" className="py-20 px-6 max-w-7xl mx-auto">
       <FadeIn>
         <SectionOpening
-          section="skills"
           title={t('skills.title')}
           subtitle={t('skills.subtitle')}
           align="beside"

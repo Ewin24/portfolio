@@ -35,12 +35,6 @@ export interface GitHubRepo {
 
 export type Language = 'es' | 'en'
 
-export interface Section {
-  id: string
-  labelEs: string
-  labelEn: string
-}
-
 // ─── Content Types (Hybrid Model) ──────────────────────────────────────────
 
 /**
