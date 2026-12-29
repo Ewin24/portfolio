@@ -12,6 +12,23 @@ import { BlogTabs } from './components/BlogTabs'
 import { rememberedTab } from './blogTab'
 import { TAB_CATEGORY } from './types'
 
+/** An address that names no article: a mistyped link, or one from an old copy of the site. */
+function ArticleNotFound() {
+  const { lang } = useTranslation()
+  const es = lang === 'es'
+  return (
+    <div data-article-not-found className="max-w-4xl mx-auto py-16 text-center">
+      <h1 className="font-headline text-3xl md:text-5xl font-black text-ink mb-4">
+        {es ? 'Este artículo no existe' : 'This article does not exist'}
+      </h1>
+      <p className="font-sans text-ink-light mb-8">
+        {es ? 'El enlace puede estar mal escrito o ser antiguo.' : 'The link may be mistyped or out of date.'}
+      </p>
+      <a href="#blog" className="px-btn">{es ? 'Ver todos los artículos' : 'See all articles'}</a>
+    </div>
+  )
+}
+
 // ─── Inner Router ────────────────────────────────────────────────────────────
 
 function BlogRouter() {
@@ -55,9 +72,7 @@ function BlogRouter() {
 
   const renderView = (): ReactNode => {
     if (nav.currentRoute === 'article') {
-      // Only render BlogArticle when we have the post resolved
-      // (targetPost is set during render, before first paint)
-      return selectedPost || targetPost ? <BlogArticle /> : null
+      return targetPost ? <BlogArticle /> : <ArticleNotFound />
     }
 
     return (
