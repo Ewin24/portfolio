@@ -34,7 +34,6 @@ export type TranslationKeys = {
   'projects.architecture': string
   'projects.readMore': string
   'experience.more': string
-  'about.quote': string
   // Skills
   'skills.title': string
   'skills.subtitle': string
@@ -258,7 +257,7 @@ const translations: Record<Language, TranslationKeys> = {
     'skills.playwright.milestone2': 'Regresión visual contra líneas base con 0 píxeles de diferencia',
     'skills.playwright.milestone3': '98 verificaciones de comportamiento sobre el escritorio XP',
     'skills.playwright.reference': 'Ver Casos de Estudio',
-    'skills.vitest.milestone1': '787 pruebas bajo una puerta de cobertura exigida del 70%',
+    'skills.vitest.milestone1': '869 pruebas bajo una puerta de cobertura exigida del 70%',
     'skills.vitest.milestone2': 'Pruebas de extremo a extremo contra el almacén real',
     'skills.vitest.milestone3': 'Cobertura exigida en CI antes del despliegue',
     'skills.vitest.reference': 'Ver Casos de Estudio',
@@ -302,9 +301,8 @@ const translations: Record<Language, TranslationKeys> = {
     // About
     'about.title': 'Sobre mí',
     'about.subtitle': 'Líder técnico · .NET, SQL Server y entrega verificable',
-    'about.quote': 'Prefiero un sistema que falla en voz alta a uno que aprueba en silencio.',
     'about.description':
-      'Lidero el área de crédito de una fintech colombiana de crédito de consumo: diseñé y construí su sistema de originación desde la base de datos hasta la API, y llevé esa API de 8 archivos de prueba a 3.009 pruebas automatizadas en unas diez semanas. En paralelo trabajo por contrato en una plataforma SaaS de gestión de riesgos para el sector solidario, y sigo desarrollando DevManager, el producto que nació como mi proyecto de grado. Trabajo con .NET y SQL Server, entrego en cambios pequeños y revisables, y trato cada cifra que publico como algo que otra persona debe poder comprobar.',
+      'Llegué a la computación por unos CD: distribuciones educativas de Linux que se instalaban disco por disco, con Celestia, GCompris y Scratch adentro. Después vino mi época de quemar computadores, instalándoles juegos que el hardware no aguantaba. De tanto dañarlos aprendí a armarlos: a los 12 años armé el primero.\n\nMis primeros programas fueron archivos .ino para prender LEDs con un ESP8266. El primero que usó un negocio fue una tienda de espejos: era mi pasantía y la construí desde cero en PrestaShop. Ahí monté mi primer servidor, configuré pasarelas de pago y escribí mis propios plugins en PHP.\n\nLuego me especialicé en bases de datos, empezando por Postgres, y hoy dirijo el desarrollo del área de crédito de una fintech colombiana.\n\nLa IA me cambió la forma de disfrutar este trabajo: ahora exploro varios temas a la vez, organizo mis propios métodos y monto cerebros digitales que me administran el tiempo. El que me sobra se va en lectura, fútbol, películas, música y dibujo: sketch, acuarela y acrílico.\n\nA veces todo se mezcla: para practicar dibujo hice EdraWIN 3D, que arma modelos en 3D y te guía paso a paso para pasarlos al papel.',
 
     // Education
     'education.title': 'Formación',
@@ -445,7 +443,7 @@ const translations: Record<Language, TranslationKeys> = {
     'skills.playwright.milestone2': 'Visual regression against committed baselines at 0 differing pixels',
     'skills.playwright.milestone3': '98 behavior checks over the XP desktop',
     'skills.playwright.reference': 'View Case Studies',
-    'skills.vitest.milestone1': '787 tests under an enforced 70% coverage gate',
+    'skills.vitest.milestone1': '869 tests under an enforced 70% coverage gate',
     'skills.vitest.milestone2': 'End-to-end tests against the real store',
     'skills.vitest.milestone3': 'Coverage enforced in CI before deployment',
     'skills.vitest.reference': 'View Case Studies',
@@ -489,9 +487,8 @@ const translations: Record<Language, TranslationKeys> = {
     // About
     'about.title': 'About',
     'about.subtitle': 'Tech lead · .NET, SQL Server and verifiable delivery',
-    'about.quote': 'I would rather have a system that fails out loud than one that approves in silence.',
     'about.description':
-      'I lead the credit area of a Colombian consumer-credit fintech: I designed and built its loan origination system from the database up to the API, and took that API from 8 test files to 3,009 automated tests in about ten weeks. Alongside it I work on contract on a SaaS risk-management platform for the cooperative sector, and I keep building DevManager, the product that started as my degree project. I work with .NET and SQL Server, ship in small reviewable changes, and treat every figure I publish as something another person should be able to check.',
+      'I got into computers through a stack of CDs: educational Linux distributions you installed disc by disc, with Celestia, GCompris and Scratch inside. Then came my years of burning out computers by installing games the hardware could not handle. I broke enough of them to learn how to put one together: I built my first at 12.\n\nMy first programs were .ino files that turned on LEDs with an ESP8266. The first one a business used was an online store that sold mirrors: it was my internship, and I built it from scratch in PrestaShop. That is where I set up my first server, configured payment gateways and wrote my own PHP plugins.\n\nAfter that I specialized in databases, starting with Postgres, and today I lead development of the credit area at a Colombian fintech.\n\nAI changed the way I enjoy this work: now I explore several subjects at once, organize my own methods and set up digital brains that manage my time. What is left over goes to reading, football, films, music and drawing: sketching, watercolor and acrylics.\n\nSometimes it all mixes: to practice drawing I made EdraWIN 3D, which builds 3D models and guides you step by step to get them onto paper.',
 
     // Education
     'education.title': 'Education',

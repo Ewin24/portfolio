@@ -18,7 +18,13 @@ export function rememberShowAll(): void {
   showAll = true
 }
 
+/**
+ * Also takes over the return: on Back the browser scrolls smoothly to the old
+ * offset by itself, and that scroll could override the jump to the card. The
+ * setting belongs to this history entry, so it goes before the article's.
+ */
 export function rememberOpenedCard(slug: string): void {
+  history.scrollRestoration = 'manual'
   openedSlug = slug
 }
 

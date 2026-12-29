@@ -42,18 +42,23 @@ const SeriesShowcase = lazy(() =>
  * the article is still in the document, with a #blog of its own.
  */
 function ReturnToBlog() {
-  useEffect(() => () => {
-    if (window.location.hash.startsWith('#blog/article/')) return
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const slug = takeOpenedCard()
-    const card = slug && document.querySelector<HTMLElement>(`#main #blog article[data-slug="${CSS.escape(slug)}"]`)
-    if (card) {
-      // At once: it is where the reader already was, not somewhere to travel to.
-      card.scrollIntoView({ behavior: 'instant', block: 'center' })
-      card.querySelector('a')?.focus({ preventScroll: true })
-      return
+  useEffect(() => {
+    // The article's entry inherited 'manual' from the list; a reload keeps its place.
+    history.scrollRestoration = 'auto'
+    return () => {
+      if (window.location.hash.startsWith('#blog/article/')) return
+      history.scrollRestoration = 'auto'
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const slug = takeOpenedCard()
+      const card = slug && document.querySelector<HTMLElement>(`#main #blog article[data-slug="${CSS.escape(slug)}"]`)
+      if (card) {
+        // At once: it is where the reader already was, not somewhere to travel to.
+        card.scrollIntoView({ behavior: 'instant', block: 'center' })
+        card.querySelector('a')?.focus({ preventScroll: true })
+        return
+      }
+      document.querySelector('#main #blog')?.scrollIntoView({ behavior: still ? 'instant' : 'smooth' })
     }
-    document.querySelector('#main #blog')?.scrollIntoView({ behavior: still ? 'instant' : 'smooth' })
   }, [])
   return null
 }

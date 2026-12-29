@@ -167,7 +167,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'nominas-franquicias',
     slug: 'extension-plantillas-nomina-franquicias',
     featured: true,
-    order: 10,
+    order: 11,
 
     title: 'Sistema de Nómina — Generación de Documentos para Franquicias',
     titleEn: 'Payroll System — Document Generation for Franchise Chain',
@@ -213,7 +213,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'apiquac-admin-ui',
     slug: 'admin-module-realignment-los',
     featured: true,
-    order: 11,
+    order: 12,
 
     title: 'Arquitectura UI para Módulo Administrativo de LOS',
     titleEn: 'UI Architecture for LOS Admin Module',
@@ -258,7 +258,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'portfolio-hybrid',
     slug: 'portfolio-arquitectura-hibrida',
     featured: true,
-    order: 13,
+    order: 14,
 
     title: 'Portfolio con Arquitectura Híbrida (React 19 + Vite)',
     titleEn: 'Hybrid Architecture Portfolio (React 19 + Vite)',
@@ -353,7 +353,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'harmony-music-oss',
     slug: 'harmony-music-flutter-open-source-maintainer',
     featured: true,
-    order: 9,
+    order: 10,
 
     title: 'Harmony-Music — Mantenedor de App Flutter Open Source de Música Multiplataforma',
     titleEn: 'Harmony-Music — Maintainer of Cross-Platform Flutter Open Source Music App',
@@ -447,7 +447,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'readerss',
     slug: 'readerss-lector-rss-offline',
     featured: true,
-    order: 8,
+    order: 9,
 
     title: 'ReaderSS — Lector RSS con lectura offline y relay en el borde',
     titleEn: 'ReaderSS — RSS Reader with Offline Reading and an Edge Relay',
@@ -466,17 +466,17 @@ export const caseStudies: CaseStudy[] = [
       'Browsers dropped native RSS support, and the readers that survived are cloud services that keep your feed list for you. A browser page cannot fetch an arbitrary feed either: CORS blocks it. And none of it works offline, which is exactly when reading happens.',
 
     solution:
-      'Construí el cliente con dominio, puertos y adaptadores tras un composition root, con IndexedDB como capa de datos. El acceso a los feeds pasa por un relay en Cloudflare Workers que resuelve CORS y agrega GET condicional, límites de tamaño y de tiempo, una guarda SSRF reaplicada en cada salto de redirección y una guarda de origen documentada explícitamente como no autenticante. Los parsers de RSS 2.0, RDF, Atom y JSON Feed normalizan todo a un único modelo de entrada; la sanitización con DOMPurify vive en un único punto de estrangulamiento antes de renderizar. Incluye importación y exportación OPML, estados de leído/no leído/destacado con marcas de tiempo por campo, y un refresco que reporta el fallo real de cada feed en lugar de un único error agregado.',
+      'Construí el cliente con dominio, puertos y adaptadores tras un composition root, con IndexedDB como capa de datos. El acceso a los feeds pasa por un relay en Cloudflare Workers que resuelve CORS y agrega GET condicional, límites de tamaño y de tiempo, una guarda SSRF reaplicada en cada salto de redirección y una guarda de origen documentada explícitamente como no autenticante. Los parsers de RSS 2.0, RDF, Atom y JSON Feed normalizan todo a un único modelo de entrada; la sanitización con DOMPurify vive en un único punto de estrangulamiento antes de renderizar. Incluye importación y exportación OPML, estados de leído/no leído/destacado con marcas de tiempo por campo, y un refresco que reporta el fallo real de cada feed en lugar de un único error agregado. Después sumé copias de seguridad, refresco automático, alta de un feed con solo la dirección del sitio y atajos de teclado.',
     solutionEn:
-      'Built the client with a domain, ports and adapters behind a composition root, using IndexedDB as the data layer. Feed access goes through a Cloudflare Workers relay that solves CORS and adds conditional GET, size and time limits, an SSRF guard re-applied on every redirect hop, and an origin guard documented explicitly as non-authenticating. Parsers for RSS 2.0, RDF, Atom and JSON Feed normalize everything onto a single entry model; DOMPurify sanitisation lives at a single choke point before rendering. It ships OPML import and export, read/unread/starred state with per-field change timestamps, and a refresh that reports each feed\'s real failure instead of one aggregate error.',
+      'Built the client with a domain, ports and adapters behind a composition root, using IndexedDB as the data layer. Feed access goes through a Cloudflare Workers relay that solves CORS and adds conditional GET, size and time limits, an SSRF guard re-applied on every redirect hop, and an origin guard documented explicitly as non-authenticating. Parsers for RSS 2.0, RDF, Atom and JSON Feed normalize everything onto a single entry model; DOMPurify sanitisation lives at a single choke point before rendering. It ships OPML import and export, read/unread/starred state with per-field change timestamps, and a refresh that reports each feed\'s real failure instead of one aggregate error. Later I added backups, automatic refresh, subscribing with just a site\'s address, and keyboard shortcuts.',
 
     impact:
-      '787 pruebas con lint y typecheck limpios, y una puerta de cobertura exigida del 70% (la última medición, con 426 pruebas, dio ~95% de sentencias y un bundle de 248 kB en crudo, 88 kB comprimido). GitHub Actions ejecuta lint, typecheck y pruebas antes de desplegar a Cloudflare Workers. Repositorio público con licencia MIT.',
+      '869 pruebas con lint y typecheck limpios, y una puerta de cobertura exigida del 70% (medición de diciembre de 2026: ~95% de sentencias). GitHub Actions ejecuta lint, typecheck y pruebas antes de desplegar a Cloudflare Workers. Repositorio público con licencia MIT.',
     impactEn:
-      '787 tests with lint and typecheck clean, and an enforced 70% coverage gate (the last measurement, at 426 tests, gave ~95% statement coverage and a 248 kB raw bundle, 88 kB gzipped). GitHub Actions runs lint, typecheck and tests before deploying to Cloudflare Workers. Public MIT-licensed repository.',
+      '869 tests with lint and typecheck clean, and an enforced 70% coverage gate (measured in December 2026: ~95% statement coverage). GitHub Actions runs lint, typecheck and tests before deploying to Cloudflare Workers. Public MIT-licensed repository.',
 
     highlights: [
-      { value: '787', label: 'pruebas', labelEn: 'tests' },
+      { value: '869', label: 'pruebas', labelEn: 'tests' },
       { value: '70%', label: 'puerta de cobertura exigida', labelEn: 'enforced coverage gate' },
       { value: '4', label: 'formatos de feed normalizados', labelEn: 'feed formats normalized' },
     ],
@@ -519,13 +519,13 @@ export const caseStudies: CaseStudy[] = [
       'It started as my degree project and I kept building it as an independent product. A .NET 8 API with Clean Architecture on SQL Server and a React frontend. The AI orchestrator uses tool calling filtered by the user\'s permissions, streams typed events over SSE (meta, tool, delta, refusal, done, error), and answers a refusal without calling the LLM when every module requested is denied. The agent turns a written requirement into proposed tasks: the input is treated as untrusted, the output is validated against a schema, and nothing is created until a person confirms. Confirmation is a single transaction with a conditional state change, so approving twice duplicates nothing (the loser of the race gets HTTP 409). Every AI call is charged against a per-organization token quota with a daily cap and a monthly allowance, and administrators are alerted when a threshold is crossed. When the model provider rate-limits a request, the client falls back once to an alternate provider and, if that one is limited too, answers a typed 429 instead of a generic error. Assignee suggestions use a deterministic scoring rule so no personal data reaches the model, and each module (sprints, time tracking, dependencies) is switched on per organization. Since then I added an hours report and sprint burndown, CSV bulk load, password recovery and document control, with an agent skill dedicated to documents.',
 
     impact:
-      '1.183 pruebas de API y 141 pruebas end-to-end con Playwright (conteo de noviembre de 2026), construidas entrega a entrega en slices de menos de 400 líneas: la suite de API pasó de menos de 70 pruebas a 1.183 en poco más de cinco semanas. La verificación contra un SQL Server real encontró bloqueadores que la suite InMemory no podía ver (un bloqueo, una carrera entre dos escrituras y un hueco de rollback), y se corrigieron antes de entregar. Llevar la confirmación a una transacción condicional también cerró una carrera de doble aprobación en el flujo general de aprobaciones del agente.',
+      '1.308 pruebas de API y 215 pruebas end-to-end con Playwright (conteo de diciembre de 2026), construidas entrega a entrega en slices de menos de 400 líneas: la suite de API pasó de menos de 70 pruebas a 1.183 en poco más de cinco semanas. La verificación contra un SQL Server real encontró bloqueadores que la suite InMemory no podía ver (un bloqueo, una carrera entre dos escrituras y un hueco de rollback), y se corrigieron antes de entregar. Llevar la confirmación a una transacción condicional también cerró una carrera de doble aprobación en el flujo general de aprobaciones del agente.',
     impactEn:
-      '1,183 API tests and 141 Playwright end-to-end tests (counted in November 2026), built delivery by delivery in slices under 400 lines: the API suite grew from fewer than 70 tests to 1,183 in just over five weeks. Verification against a real SQL Server found blockers the InMemory suite could not see (a lock, a race between two writes, and a rollback gap), fixed before delivery. Moving confirmation into a conditional transaction also closed a double-approval race in the agent\'s general approval flow.',
+      '1,308 API tests and 215 Playwright end-to-end tests (counted in December 2026), built delivery by delivery in slices under 400 lines: the API suite grew from fewer than 70 tests to 1,183 in just over five weeks. Verification against a real SQL Server found blockers the InMemory suite could not see (a lock, a race between two writes, and a rollback gap), fixed before delivery. Moving confirmation into a conditional transaction also closed a double-approval race in the agent\'s general approval flow.',
 
     highlights: [
-      { value: '1.183', valueEn: '1,183', label: 'pruebas de API', labelEn: 'API tests' },
-      { value: '141', label: 'pruebas end-to-end', labelEn: 'end-to-end tests' },
+      { value: '1.308', valueEn: '1,308', label: 'pruebas de API', labelEn: 'API tests' },
+      { value: '215', label: 'pruebas end-to-end', labelEn: 'end-to-end tests' },
       { value: '<400', label: 'líneas por entrega', labelEn: 'lines per delivery' },
     ],
     stack: ['.NET 8', 'C#', 'Clean Architecture', 'SQL Server', 'React', 'TypeScript', 'LLM tool calling', 'SSE', 'xUnit', 'Playwright'],
@@ -593,7 +593,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'portfolio-ai-visibility',
     slug: 'visibilidad-ante-motores-de-ai-portfolio',
     featured: true,
-    order: 12,
+    order: 13,
 
     title: 'Hice que los asistentes de AI puedan leer este portfolio',
     titleEn: 'I made this portfolio readable by AI assistants',
@@ -630,6 +630,102 @@ export const caseStudies: CaseStudy[] = [
     hasNDA: false,
     tags: ['ai', 'geo', 'structured-data', 'json-ld', 'llms-txt', 'vite', 'seo'],
   },
+
+  // ═════════════════════════════════════════════════════════════════════════
+  // PROYECTO 12 — RifaNolo (organizador de rifas sin servidor)
+  // Facts from the repository's README and its test run of 2026-12-29.
+  // ═════════════════════════════════════════════════════════════════════════
+  {
+    id: 'rifanolo',
+    slug: 'rifanolo-organizador-de-rifas',
+    featured: true,
+    order: 15,
+
+    title: 'RifaNolo — La página que nació de una rifa para pagar un comparendo',
+    titleEn: 'RifaNolo — The page that started with a raffle to pay a traffic ticket',
+
+    company: 'Proyecto Personal',
+    companyAnon: false,
+    industry: 'Web',
+
+    period: '2026',
+    role: 'Diseño y desarrollo',
+    roleEn: 'Design and development',
+
+    problem:
+      'A un amigo le pusieron un comparendo de tránsito y decidió hacer una rifa para pagarlo. Llevarla entre un cuaderno y un chat de WhatsApp se volvió un desorden rápido: quién apartó el 27, quién ya pagó, cuántos números quedan.',
+    problemEn:
+      'A friend got a traffic ticket and decided to run a raffle to pay it. Keeping track of it between a notebook and a WhatsApp chat got messy fast: who reserved number 27, who has paid, how many numbers are left.',
+
+    solution:
+      'Hice una página donde tocas un número y anotas quién lo tiene, su teléfono y si ya pagó. Desde cada participante se abre WhatsApp con el mensaje de cobro o de confirmación ya escrito, y la página genera las imágenes del recibo, del tablero, de la promoción y del ganador. No hay cuentas ni servidor: todo se guarda en el navegador y, después de la primera visita, funciona sin internet. Como los datos viven en un solo equipo, la página avisa cuando hay ventas sin respaldo reciente y permite llevarlas a otro con un archivo. También carga y exporta la lista en Excel, por si la rifa ya iba empezada.',
+    solutionEn:
+      'I made a page where you tap a number and write down who has it, their phone and whether they have paid. Each participant opens WhatsApp with the payment reminder or confirmation already written, and the page generates the images for the receipt, the board, the promotion and the winner. There are no accounts and no server: everything is kept in the browser and, after the first visit, it works offline. Since the data lives on a single device, the page warns when there are sales without a recent backup and lets you move them to another device with a file. It also imports and exports the list in Excel, in case the raffle was already under way.',
+
+    impact:
+      'Está publicada y sirve para cualquier rifa, sin máximo de números y con varias rifas a la vez. Es HTML, CSS y JavaScript sin paso de compilación, y 19 pruebas cubren la lógica: validación, Excel y respaldo. El código es público.',
+    impactEn:
+      'It is live and works for any raffle, with no limit on numbers and several raffles at once. It is HTML, CSS and JavaScript with no build step, and 19 tests cover the logic: validation, Excel and backups. The code is public.',
+
+    highlights: [
+      { value: '19', label: 'pruebas de la lógica', labelEn: 'tests on the logic' },
+      { value: '4', label: 'imágenes que genera para compartir', labelEn: 'kinds of image it generates to share' },
+      { value: '0', label: 'cuentas y servidores', labelEn: 'accounts and servers' },
+    ],
+    stack: ['JavaScript', 'HTML', 'CSS', 'Service Worker', 'SheetJS', 'Cloudflare Workers'],
+    githubUrl: 'https://github.com/Ewin24/RifaNolo',
+    demoUrl: 'https://rifanolo.edwintrigos.workers.dev/',
+    hasNDA: false,
+    tags: ['javascript', 'offline-first', 'pwa', 'cloudflare-workers'],
+  },
+
+  // ═════════════════════════════════════════════════════════════════════════
+  // PROYECTO 13 — EdraWIN 3D (práctica de dibujo con modelos 3D)
+  // Facts from the repository's README and its test run of 2026-12-29.
+  // ═════════════════════════════════════════════════════════════════════════
+  {
+    id: 'edrawin-3d',
+    slug: 'edrawin-3d-practica-de-dibujo',
+    featured: true,
+    order: 8,
+
+    title: 'EdraWIN 3D — Modelos en 3D para practicar dibujo en papel',
+    titleEn: 'EdraWIN 3D — 3D models for practicing drawing on paper',
+
+    company: 'Proyecto Personal (OSS)',
+    companyAnon: false,
+    industry: 'Open Source / Web 3D',
+
+    period: '2026',
+    role: 'Diseño y desarrollo',
+    roleEn: 'Design and development',
+
+    problem:
+      'Dibujo en mis ratos libres y quería practicar cabezas, manos y figuras desde cualquier ángulo y con la luz que yo eligiera. Una foto deja fijos el ángulo y la luz, y tampoco dice por dónde empezar.',
+    problemEn:
+      'I draw in my spare time and wanted to practice heads, hands and figures from any angle and under the light I chose. A photo fixes both the angle and the light, and it does not tell you where to start either.',
+
+    solution:
+      'Hice una aplicación que arma el modelo en 3D y te lleva paso a paso hasta el papel. Hay cabezas, figuras humanas, manos, animales, terrenos y mundos generados, y cada tema tiene sus propias etapas: una cabeza va de la esfera del cráneo a los ejes, los planos, el contorno y los valores. Cada paso trae tareas cortas, el error habitual y una cuadrícula con las proporciones de tu hoja. También puedes poner tu propia imagen y la convierte en 8 pasos, analizada en el navegador, sin subirla. Los modelos salen de una semilla y unos parámetros, así que la misma semilla da siempre la misma escena, y los cálculos pesados corren en Web Workers.',
+    solutionEn:
+      'I made an app that builds the model in 3D and takes you step by step to the paper. There are heads, human figures, hands, animals, terrain and generated worlds, and each subject has its own stages: a head goes from the skull ball to axes, planes, contour and values. Every step has short tasks, the usual mistake and a grid with the proportions of your sheet. You can also use your own image and it becomes 8 steps, analysed in the browser and never uploaded. Models come from a seed and a few parameters, so the same seed always gives the same scene, and the heavy computation runs in Web Workers.',
+
+    impact:
+      'Está publicada, se instala como aplicación, funciona sin internet y no pide cuenta. La interfaz está en 2 idiomas, español e inglés. La cubren 193 pruebas unitarias, y el código es abierto con licencia MIT.',
+    impactEn:
+      'It is live, installs as an app, works offline and asks for no account. The interface comes in 2 languages, Spanish and English. It is covered by 193 unit tests, and the code is open source under the MIT license.',
+
+    highlights: [
+      { value: '8', label: 'pasos para dibujar tu propia imagen', labelEn: 'steps to draw your own image' },
+      { value: '193', label: 'pruebas unitarias', labelEn: 'unit tests' },
+      { value: '2', label: 'idiomas', labelEn: 'languages' },
+    ],
+    stack: ['TypeScript', 'React', 'Three.js', 'Zustand', 'Web Workers', 'Vite', 'Vitest', 'Playwright', 'Cloudflare Workers'],
+    githubUrl: 'https://github.com/Ewin24/EdraWIN-3D',
+    demoUrl: 'https://edrawin-3d.edwintrigos.workers.dev/',
+    hasNDA: false,
+    tags: ['open-source', 'threejs', '3d', 'react', 'typescript', 'offline-first', 'pwa', 'cloudflare-workers'],
+  },
 ]
 
 /**
@@ -665,8 +761,8 @@ export const caseOutcomes: Record<string, { es: string; en: string }> = {
     en: 'Average diagnosis time for an undelivered email went from 30 minutes to 5 seconds, with a GUID search in the audit table.',
   },
   'readerss': {
-    es: 'Tiene 787 pruebas con lint y typecheck limpios y una puerta de cobertura exigida del 70%, y GitHub Actions ejecuta lint, typecheck y pruebas antes de desplegar.',
-    en: 'It has 787 tests with lint and typecheck clean and an enforced 70% coverage gate, and GitHub Actions runs lint, typecheck and tests before deploying.',
+    es: 'Tiene 869 pruebas con lint y typecheck limpios y una puerta de cobertura exigida del 70%, y GitHub Actions ejecuta lint, typecheck y pruebas antes de desplegar.',
+    en: 'It has 869 tests with lint and typecheck clean and an enforced 70% coverage gate, and GitHub Actions runs lint, typecheck and tests before deploying.',
   },
   'harmony-music-oss': {
     es: '~36 commits en 3 días llevaron la app de "no compila" a "release v1.12.2", con audio funcional en 3 plataformas.',
@@ -691,6 +787,14 @@ export const caseOutcomes: Record<string, { es: string; en: string }> = {
   'portfolio-ai-visibility': {
     es: 'Una auditoría automatizada de visibilidad ante motores de AI pasó de 58 a 83 sobre 100 el mismo día, con los datos estructurados de 0 a 99 y la parte técnica de 66 a 92.',
     en: 'An automated audit of visibility to AI engines went from 58 to 83 out of 100 on the same day, with structured data from 0 to 99 and the technical side from 66 to 92.',
+  },
+  'edrawin-3d': {
+    es: 'La hice para practicar dibujo: arma cabezas, manos, figuras y animales en 3D y te guía paso a paso para pasarlos al papel. También convierte tu propia imagen en pasos, sin subirla a ningún lado.',
+    en: 'I made it to practice drawing: it builds heads, hands, figures and animals in 3D and guides you step by step to get them onto paper. It also turns your own image into steps, without uploading it anywhere.',
+  },
+  'rifanolo': {
+    es: 'Un amigo hizo una rifa para pagar un comparendo y el cuaderno no daba abasto, así que hice esta página: anota números y pagos, genera las imágenes para compartir y funciona sin internet.',
+    en: 'A friend ran a raffle to pay a traffic ticket and the notebook could not keep up, so I made this page: it tracks numbers and payments, generates the images to share and works offline.',
   },
 }
 
