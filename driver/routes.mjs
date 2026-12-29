@@ -141,6 +141,33 @@ async function run() {
         check(`leaving an article lands on the blog section (${reducedMotion})`, at.scrollY > 0 && Math.abs(at.blog) < 120, JSON.stringify(at))
       } finally { await ctx.close() }
     }
+
+    // Spanish browser throughout: English on the page can only come from the address.
+    {
+      const { ctx, page } = await newPage(browser, VIEWPORTS[1], 'es')
+      const lang = () => page.evaluate(() => document.documentElement.lang)
+      try {
+        await page.goto(`${BASE_URL}?lang=en`, { waitUntil: 'networkidle' })
+        check('?lang=en shows the page in English', (await lang()) === 'en', await lang())
+        const nav = await page.evaluate(() => { const n = document.querySelector('header nav'); return n.scrollWidth - n.clientWidth })
+        check('the header fits a 768px window', nav <= 0, `${nav}px over`)
+        await page.locator('header button[aria-label="Menu"]').click()
+        await page.locator('header button', { hasText: /^EN$/ }).locator('visible=true').click()
+        check('choosing a language wins over the address', (await lang()) === 'es' && !page.url().includes('lang='), page.url())
+
+        const card = page.locator('#blog [data-blog-grid] article[data-slug]').first()
+        const slug = await card.getAttribute('data-slug')
+        await card.click({ position: { x: 10, y: 10 } })
+        check('a card opens its article from any point', await page.evaluate(() => location.hash) === `#blog/article/${slug}`)
+
+        // The page that fades out reads the same address for a moment: let it go first.
+        await page.waitForFunction(() => !document.querySelector('#main'), null, { timeout: 5_000 }).catch(() => {})
+        await page.evaluate(() => { location.hash = '#blog/article/no-such-article' })
+        await page.waitForSelector('[data-article-not-found]', { timeout: 5_000 }).catch(() => {})
+        const missing = await page.locator('[data-article-not-found] a[href="#blog"]').count()
+        check('an unknown article says so', missing === 1, String(missing))
+      } finally { await ctx.close() }
+    }
   } finally {
     await browser.close()
   }
