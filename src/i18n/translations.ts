@@ -302,9 +302,9 @@ const translations: Record<Language, TranslationKeys> = {
     // About
     'about.title': 'Sobre mí',
     'about.subtitle': 'Líder técnico · .NET, SQL Server y entrega verificable',
-    'about.quote': 'Prefiero un sistema que falla en voz alta a uno que aprueba en silencio.',
+    'about.quote': 'Un proyecto mío pasó 426 pruebas. Lo abrí y en cinco minutos encontré dos errores que lo hacían inservible. Desde entonces, antes de dar algo por terminado, me siento a usarlo.',
     'about.description':
-      'Lidero el área de crédito de una fintech colombiana de crédito de consumo: diseñé y construí su sistema de originación desde la base de datos hasta la API, y llevé esa API de 8 archivos de prueba a 3.009 pruebas automatizadas en unas diez semanas. En paralelo trabajo por contrato en una plataforma SaaS de gestión de riesgos para el sector solidario, y sigo desarrollando DevManager, el producto que nació como mi proyecto de grado. Trabajo con .NET y SQL Server, entrego en cambios pequeños y revisables, y trato cada cifra que publico como algo que otra persona debe poder comprobar.',
+      'Cuando alguien pide un crédito, hay una persona esperando un sí o un no. Mi trabajo es que esa respuesta llegue rápido y salga del mismo criterio para todos. Empecé en 2021 programando backend y hoy dirijo el desarrollo de toda el área de crédito de una fintech colombiana; por contrato, también construyo una plataforma con la que entidades del sector solidario gestionan sus riesgos. Fuera de eso, me cuesta dejar morir un proyecto: retomé una app de música que su autor había abandonado y que ya no compilaba, y mi proyecto de grado no se quedó en la universidad. Hoy se llama DevManager y lo sigo construyendo.',
 
     // Education
     'education.title': 'Formación',
@@ -489,9 +489,9 @@ const translations: Record<Language, TranslationKeys> = {
     // About
     'about.title': 'About',
     'about.subtitle': 'Tech lead · .NET, SQL Server and verifiable delivery',
-    'about.quote': 'I would rather have a system that fails out loud than one that approves in silence.',
+    'about.quote': 'One of my projects passed 426 tests. I opened it and within five minutes found two bugs that made it unusable. Since then, before I call something finished, I sit down and use it.',
     'about.description':
-      'I lead the credit area of a Colombian consumer-credit fintech: I designed and built its loan origination system from the database up to the API, and took that API from 8 test files to 3,009 automated tests in about ten weeks. Alongside it I work on contract on a SaaS risk-management platform for the cooperative sector, and I keep building DevManager, the product that started as my degree project. I work with .NET and SQL Server, ship in small reviewable changes, and treat every figure I publish as something another person should be able to check.',
+      'When someone applies for credit, there is a person waiting for a yes or a no. My job is to make that answer arrive quickly and come from the same criteria for everyone. I started in 2021 writing backend code, and today I lead development of the entire credit area at a Colombian fintech; on contract, I also build a platform that cooperative-sector institutions use to manage their risk. Outside of that, I have a hard time letting a project die: I took over a music app its author had abandoned and that no longer compiled, and my degree project did not stay at the university. It is now called DevManager, and I am still building it.',
 
     // Education
     'education.title': 'Education',
