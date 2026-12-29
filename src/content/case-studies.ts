@@ -630,6 +630,54 @@ export const caseStudies: CaseStudy[] = [
     hasNDA: false,
     tags: ['ai', 'geo', 'structured-data', 'json-ld', 'llms-txt', 'vite', 'seo'],
   },
+
+  // ═════════════════════════════════════════════════════════════════════════
+  // PROYECTO 12 — RifaNolo (organizador de rifas sin servidor)
+  // Facts from the repository's README and its test run of 2026-12-29.
+  // ═════════════════════════════════════════════════════════════════════════
+  {
+    id: 'rifanolo',
+    slug: 'rifanolo-organizador-de-rifas',
+    featured: true,
+    order: 14,
+
+    title: 'RifaNolo — La página que nació de una rifa para pagar un comparendo',
+    titleEn: 'RifaNolo — The page that started with a raffle to pay a traffic ticket',
+
+    company: 'Proyecto Personal',
+    companyAnon: false,
+    industry: 'Web',
+
+    period: '2026',
+    role: 'Diseño y desarrollo',
+    roleEn: 'Design and development',
+
+    problem:
+      'A un amigo le pusieron un comparendo de tránsito y decidió hacer una rifa para pagarlo. Llevarla entre un cuaderno y un chat de WhatsApp se volvió un desorden rápido: quién apartó el 27, quién ya pagó, cuántos números quedan.',
+    problemEn:
+      'A friend got a traffic ticket and decided to run a raffle to pay it. Keeping track of it between a notebook and a WhatsApp chat got messy fast: who reserved number 27, who has paid, how many numbers are left.',
+
+    solution:
+      'Hice una página donde tocas un número y anotas quién lo tiene, su teléfono y si ya pagó. Desde cada participante se abre WhatsApp con el mensaje de cobro o de confirmación ya escrito, y la página genera las imágenes del recibo, del tablero, de la promoción y del ganador. No hay cuentas ni servidor: todo se guarda en el navegador y, después de la primera visita, funciona sin internet. Como los datos viven en un solo equipo, la página avisa cuando hay ventas sin respaldo reciente y permite llevarlas a otro con un archivo. También carga y exporta la lista en Excel, por si la rifa ya iba empezada.',
+    solutionEn:
+      'I made a page where you tap a number and write down who has it, their phone and whether they have paid. Each participant opens WhatsApp with the payment reminder or confirmation already written, and the page generates the images for the receipt, the board, the promotion and the winner. There are no accounts and no server: everything is kept in the browser and, after the first visit, it works offline. Since the data lives on a single device, the page warns when there are sales without a recent backup and lets you move them to another device with a file. It also imports and exports the list in Excel, in case the raffle was already under way.',
+
+    impact:
+      'Está publicada y sirve para cualquier rifa, sin máximo de números y con varias rifas a la vez. Es HTML, CSS y JavaScript sin paso de compilación, y 19 pruebas cubren la lógica: validación, Excel y respaldo. El código es público.',
+    impactEn:
+      'It is live and works for any raffle, with no limit on numbers and several raffles at once. It is HTML, CSS and JavaScript with no build step, and 19 tests cover the logic: validation, Excel and backups. The code is public.',
+
+    highlights: [
+      { value: '19', label: 'pruebas de la lógica', labelEn: 'tests on the logic' },
+      { value: '4', label: 'imágenes que genera para compartir', labelEn: 'kinds of image it generates to share' },
+      { value: '0', label: 'cuentas y servidores', labelEn: 'accounts and servers' },
+    ],
+    stack: ['JavaScript', 'HTML', 'CSS', 'Service Worker', 'SheetJS', 'Cloudflare Workers'],
+    githubUrl: 'https://github.com/Ewin24/RifaNolo',
+    demoUrl: 'https://rifanolo.edwintrigos.workers.dev/',
+    hasNDA: false,
+    tags: ['javascript', 'offline-first', 'pwa', 'cloudflare-workers'],
+  },
 ]
 
 /**
@@ -691,6 +739,10 @@ export const caseOutcomes: Record<string, { es: string; en: string }> = {
   'portfolio-ai-visibility': {
     es: 'Una auditoría automatizada de visibilidad ante motores de AI pasó de 58 a 83 sobre 100 el mismo día, con los datos estructurados de 0 a 99 y la parte técnica de 66 a 92.',
     en: 'An automated audit of visibility to AI engines went from 58 to 83 out of 100 on the same day, with structured data from 0 to 99 and the technical side from 66 to 92.',
+  },
+  'rifanolo': {
+    es: 'Un amigo hizo una rifa para pagar un comparendo y el cuaderno no daba abasto, así que hice esta página: anota números y pagos, genera las imágenes para compartir y funciona sin internet.',
+    en: 'A friend ran a raffle to pay a traffic ticket and the notebook could not keep up, so I made this page: it tracks numbers and payments, generates the images to share and works offline.',
   },
 }
 

@@ -672,6 +672,17 @@ https://portfolio.edwintrigos.workers.dev/#projects
 
 **Impact**: 787 tests with lint and typecheck clean, and an enforced 70% coverage gate (the last measurement, at 426 tests, gave ~95% statement coverage and a 248 kB raw bundle, 88 kB gzipped). GitHub Actions runs lint, typecheck and tests before deploying to Cloudflare Workers. Public MIT-licensed repository.
 
+### RifaNolo — The page that started with a raffle to pay a traffic ticket
+https://portfolio.edwintrigos.workers.dev/#projects
+**Period**: 2026 | **Role**: Design and development
+**Stack**: JavaScript, HTML, CSS, Service Worker, SheetJS, Cloudflare Workers
+
+**Problem**: A friend ran a raffle to pay a traffic ticket, and tracking it between a notebook and a WhatsApp chat got messy fast.
+
+**Solution**: A page to record who has each number, their phone and whether they paid, with WhatsApp messages already written and generated images for the receipt, the board, the promotion and the winner. No accounts or server: data stays in the browser, works offline after the first visit, and moves between devices with a backup file. Excel import and export.
+
+**Impact**: Live at https://rifanolo.edwintrigos.workers.dev/ and usable for any raffle. No build step; 19 tests cover validation, Excel and backups. The code is public.
+
 ### DevManager — Multi-tenant Project and HR SaaS with an AI Agent
 https://portfolio.edwintrigos.workers.dev/#projects
 **Period**: Degree project-Present | **Role**: Founder, Architect & Full Stack Developer
