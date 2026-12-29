@@ -82,8 +82,8 @@ export function Header() {
           {'<ET />'}
         </a>
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-6">
+        {/* Desktop nav: seven links and four controls need 1024px; below that they wrapped and ran off the bar. */}
+        <div className="hidden lg:flex items-center gap-6">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -97,7 +97,7 @@ export function Header() {
         </div>
 
         {/* Acciones */}
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden lg:flex items-center gap-2">
           <DarkToggle />
           <ThemeToggle />
           <button
@@ -120,7 +120,7 @@ export function Header() {
         {/* Mobile toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden flex items-center justify-center min-w-11 min-h-11 border-2 border-rule text-ink cursor-pointer"
+          className="lg:hidden flex items-center justify-center min-w-11 min-h-11 border-2 border-rule text-ink cursor-pointer"
           aria-label="Menu"
           aria-expanded={mobileOpen}
         >
@@ -136,7 +136,7 @@ export function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
-            className="md:hidden bg-paper border-t-2 border-rule"
+            className="lg:hidden bg-paper border-t-2 border-rule"
           >
             <div className="px-6 py-3 flex flex-col">
               {NAV_ITEMS.map((item) => (
