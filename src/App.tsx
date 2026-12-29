@@ -37,6 +37,20 @@ const SeriesShowcase = lazy(() =>
   import('./blog/components/SeriesShowcase').then((m) => ({ default: m.SeriesShowcase })),
 )
 
+/**
+ * Brings the page's blog section into view once the full-page article is gone.
+ * It hangs on the unmount, not on the end of the exit animation: at that point
+ * the article is still in the document, with a #blog of its own.
+ */
+function ReturnToBlog() {
+  useEffect(() => () => {
+    if (window.location.hash.startsWith('#blog/article/')) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.querySelector('#main #blog')?.scrollIntoView({ behavior: still ? 'instant' : 'smooth' })
+  }, [])
+  return null
+}
+
 function App() {
   const { lang } = useTranslation()
   const { theme } = useTheme()
@@ -73,21 +87,10 @@ function App() {
   }
 
   return (
-    <AnimatePresence
-      mode="sync"
-      onExitComplete={() => {
-        // Scroll to #blog only when exiting full-page blog mode,
-        // after the exit animation finishes and the old #blog is gone
-        if (!blogMode) {
-          const el = document.getElementById('blog')
-          if (el) {
-            el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
-          }
-        }
-      }}
-    >
+    <AnimatePresence mode="sync">
       {blogMode ? (
         <motion.div key="blog-full" {...fade} className="blog-full min-h-screen bg-paper paper-grain">
+          <ReturnToBlog />
           {/* Back to portfolio bar */}
           <div className="chrome-bar sticky top-0 z-50 bg-paper border-b-2 border-rule">
             <div className="max-w-7xl mx-auto px-6 py-2.5 flex items-center justify-between">

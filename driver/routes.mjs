@@ -118,6 +118,20 @@ async function run() {
         check('browser Back after that link shows the first article, once', back.titles.join() === from.titles[0], JSON.stringify(back))
       } finally { await ctx.close() }
     }
+
+    // Leaving an article lands on the blog section of the page, not at its top:
+    // the article that fades out holds a #blog of its own.
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const { ctx, page } = await newPage(browser, VIEWPORTS[2], 'en', { reducedMotion })
+      try {
+        await page.goto(`${BASE_URL}#blog/article/${SLUG}`, { waitUntil: 'networkidle' })
+        await articleState(page)
+        await page.getByRole('button', { name: 'Back to portfolio' }).click()
+        await page.waitForFunction(() => Math.abs(document.querySelector('#main #blog')?.getBoundingClientRect().top ?? 9999) < 120, null, { timeout: 5_000 }).catch(() => {})
+        const at = await page.evaluate(() => ({ scrollY: Math.round(scrollY), blog: Math.round(document.querySelector('#main #blog')?.getBoundingClientRect().top ?? 9999) }))
+        check(`leaving an article lands on the blog section (${reducedMotion})`, at.scrollY > 0 && Math.abs(at.blog) < 120, JSON.stringify(at))
+      } finally { await ctx.close() }
+    }
   } finally {
     await browser.close()
   }
