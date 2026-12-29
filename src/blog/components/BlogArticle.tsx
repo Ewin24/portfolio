@@ -228,6 +228,14 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
   }
 
   const title = lang === 'es' ? post.title : post.titleEn
+
+  // The tab, the history and a bookmark name the article; leaving gives the page its own title back.
+  useEffect(() => {
+    const pageTitle = document.title
+    document.title = `${title} | Edwin Trigos`
+    return () => { document.title = pageTitle }
+  }, [title])
+
   const backLabel = lang === 'es' ? 'Volver a artículos' : 'Back to articles'
   const readMark = readState.stateOf(post.slug) === 'read' ? readLabel(post.slug, lang) : null
   // Gone once used, once the reader scrolls past that point, or once read.
