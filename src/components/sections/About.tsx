@@ -21,14 +21,14 @@ export function About() {
                 {/* width/height match w-36 h-36 (144px) so the box is
                     reserved before the remote avatar arrives — no layout shift */}
                 <img
-                  src={user.avatar_url}
+                  // Twice the 144px it is shown at, for dense screens; the API answers with 460.
+                  src={`${user.avatar_url}${user.avatar_url.includes('?') ? '&' : '?'}s=288`}
                   alt={user.name || 'Avatar'}
                   width={144}
                   height={144}
                   loading="lazy"
                   decoding="async"
                   className="w-36 h-36 object-cover block"
-                  style={{ imageRendering: 'pixelated' }}
                 />
               </div>
             ) : (
