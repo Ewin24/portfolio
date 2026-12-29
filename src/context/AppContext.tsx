@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useState, useEffect, type ReactNode } from 'react'
 import type { GitHubUser, GitHubRepo, Language } from '../types'
 import { getUser, getRepos } from '../services/github'
 
@@ -15,12 +15,20 @@ interface AppContextType {
   setLang: (lang: Language) => void
 }
 
+/** `?lang=es` / `?lang=en`: the addresses hreflang and the sitemap publish for each language. */
+function langFromUrl(): Language | null {
+  const asked = new URLSearchParams(location.search).get('lang')
+  return asked === 'es' || asked === 'en' ? asked : null
+}
+
 const AppContext = createContext<AppContextType | null>(null)
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<GitHubUser | null>(null)
   const [repos, setRepos] = useState<GitHubRepo[]>([])
-  const [lang, setLang] = useState<Language>(() => {
+  const [lang, setLangState] = useState<Language>(() => {
+    const asked = langFromUrl()
+    if (asked) return asked
     try {
       const saved = localStorage.getItem('portfolio-lang')
       if (saved === 'es' || saved === 'en') return saved
@@ -29,6 +37,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
     return navigator.language.startsWith('es') ? 'es' : 'en'
   })
+
+  const setLang = useCallback((next: Language) => {
+    // The visitor's choice wins from here on: left in the address, the old language would return on reload.
+    if (langFromUrl()) {
+      const url = new URL(location.href)
+      url.searchParams.delete('lang')
+      history.replaceState(history.state, '', url)
+    }
+    setLangState(next)
+  }, [])
 
   useEffect(() => {
     document.documentElement.lang = lang
