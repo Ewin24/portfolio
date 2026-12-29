@@ -46,7 +46,8 @@ export function Window({ id }: WindowProps) {
   const { apps, states, rects, order, activeId, openSet, justOpened, open, focus, drag, resize, minimize, restore, toggleMaximize, close } =
     useWindowManager()
   const { stillness } = useTheme()
-  const { t } = useTranslation()
+  const { t, lang } = useTranslation()
+  const es = lang === 'es'
   const isMobile = useIsMobile()
 
   const app = apps[id]
@@ -251,7 +252,7 @@ export function Window({ id }: WindowProps) {
               click to the title bar and these buttons would be pointer-inert. */}
           <button
             type="button"
-            aria-label="Help"
+            aria-label={es ? 'Ayuda' : 'Help'}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => {
               // "?" opens the Help window (design D5). On first open `open()`
@@ -266,7 +267,7 @@ export function Window({ id }: WindowProps) {
           </button>
           <button
             type="button"
-            aria-label="Minimize"
+            aria-label={es ? 'Minimizar' : 'Minimize'}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => minimize(id)}
           >
@@ -274,7 +275,7 @@ export function Window({ id }: WindowProps) {
           </button>
           <button
             type="button"
-            aria-label="Maximize"
+            aria-label={es ? 'Maximizar' : 'Maximize'}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => toggleMaximize(id)}
           >
@@ -282,7 +283,8 @@ export function Window({ id }: WindowProps) {
           </button>
           <button
             type="button"
-            aria-label="Close"
+            className="xp-window-close"
+            aria-label={es ? 'Cerrar' : 'Close'}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => handleClose(id)}
           >

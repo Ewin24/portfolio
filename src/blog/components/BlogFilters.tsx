@@ -91,14 +91,13 @@ export function BlogFilters() {
                 key={`tag-${tag}`}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
                 className="skill-tag flex items-center gap-1.5 pr-1"
               >
                 {label}
                 <button
                   onClick={() => handleTagToggle(tag)}
                   className="hit-44 px-1.5 -mx-0.5 hover:text-accent transition-colors cursor-pointer"
-                  aria-label={`Remove ${label} filter`}
+                  aria-label={lang === 'es' ? `Quitar el filtro ${label}` : `Remove ${label} filter`}
                 >
                   <X size={10} />
                 </button>
@@ -111,14 +110,13 @@ export function BlogFilters() {
               key="cat-chip"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
               className="skill-tag flex items-center gap-1.5 pr-1"
             >
               {category}
               <button
                 onClick={() => handleCategorySelect(null)}
                 className="hit-44 px-1.5 -mx-0.5 hover:text-accent transition-colors cursor-pointer"
-                aria-label="Remove category filter"
+                aria-label={lang === 'es' ? 'Quitar el filtro de categoría' : 'Remove category filter'}
               >
                 <X size={10} />
               </button>
@@ -130,14 +128,13 @@ export function BlogFilters() {
               key="date-chip"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
               className="skill-tag flex items-center gap-1.5 pr-1"
             >
               {filter.dateRange.start} – {filter.dateRange.end}
               <button
                 onClick={clearDateRange}
                 className="hit-44 px-1.5 -mx-0.5 hover:text-accent transition-colors cursor-pointer"
-                aria-label="Remove date range filter"
+                aria-label={lang === 'es' ? 'Quitar el filtro de fechas' : 'Remove date range filter'}
               >
                 <X size={10} />
               </button>
@@ -193,6 +190,7 @@ export function BlogFilters() {
         {/* Category dropdown */}
         <div className="relative">
           <button
+            aria-expanded={showCategory}
             onClick={() => { setShowCategory(!showCategory); setShowDateRange(false) }}
             className="skill-tag flex items-center gap-1 cursor-pointer"
           >
@@ -236,6 +234,7 @@ export function BlogFilters() {
         {/* Date range toggle */}
         <div className="relative">
           <button
+            aria-expanded={showDateRange}
             onClick={() => { setShowDateRange(!showDateRange); setShowCategory(false) }}
             className="skill-tag flex items-center gap-1 cursor-pointer"
           >
@@ -255,19 +254,21 @@ export function BlogFilters() {
                 transition={{ duration: 0.15 }}
                 className="absolute top-full left-0 mt-1 z-20 border-2 border-rule bg-paper shadow-pixel-sm p-3 flex flex-col gap-2"
               >
-                <label className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                <label htmlFor="blog-date-from" className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   {lang === 'es' ? 'Desde' : 'From'}
                 </label>
                 <input
+                  id="blog-date-from"
                   type="date"
                   value={filter.dateRange?.start ?? ''}
                   onChange={(e) => handleDateStart(e.target.value)}
                   className="border-2 border-rule bg-paper-dark font-mono text-xs px-2 py-1"
                 />
-                <label className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                <label htmlFor="blog-date-to" className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   {lang === 'es' ? 'Hasta' : 'To'}
                 </label>
                 <input
+                  id="blog-date-to"
                   type="date"
                   value={filter.dateRange?.end ?? ''}
                   onChange={(e) => handleDateEnd(e.target.value)}

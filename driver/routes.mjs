@@ -55,6 +55,15 @@ async function run() {
       } finally { await ctx.close() }
     }
 
+    {
+      const { ctx, page } = await newPage(browser, VIEWPORTS[2], 'es')
+      try {
+        await page.goto(BASE_URL, { waitUntil: 'networkidle' })
+        const lang = await page.evaluate(() => document.documentElement.lang)
+        check('the document declares the language it is shown in', lang === 'es', lang)
+      } finally { await ctx.close() }
+    }
+
     const { ctx, page } = await newPage(browser, VIEWPORTS[2], 'en')
     try {
       await page.goto(BASE_URL, { waitUntil: 'networkidle' })

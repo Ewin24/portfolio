@@ -13,13 +13,13 @@ export function Tray() {
   const { lang, toggleLang } = useTranslation()
 
   return (
-    <div className="xp-tray" role="toolbar" aria-label="System tray">
+    <div className="xp-tray" role="toolbar" aria-label={lang === 'es' ? 'Área de notificación' : 'System tray'}>
       <ThemeToggle />
       <button
         type="button"
         onClick={toggleLang}
         className="xp-tray-btn"
-        aria-label={lang.toUpperCase()}
+        aria-label={lang === 'es' ? 'ES, cambiar a inglés' : 'EN, switch to Spanish'}
       >
         <Globe size={12} />
         {lang.toUpperCase()}

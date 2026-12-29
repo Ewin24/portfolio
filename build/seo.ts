@@ -210,7 +210,7 @@ function generateFaqSchema(): string {
         name: '¿Cuándo usar Dapper en lugar de Entity Framework Core?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Dapper es preferible cuando necesitás control total sobre el SQL, máximo rendimiento en consultas, o trabajás con stored procedures existentes. EF Core es mejor cuando necesitás change tracking, migraciones automáticas, y navegación de objetos. En sistemas financieros con queries complejas y procedimientos almacenados optimizados, Dapper ofrece mejor performance y menor overhead. En BAGUER: 200 stored procedures legacy, cero migraciones, cero N+1, cero sorpresas en producción — query times reducidas de 3s a 400ms con Dapper.',
+          text: 'Dapper es preferible cuando necesitas control total sobre el SQL, máximo rendimiento en consultas, o trabajas con stored procedures existentes. EF Core es mejor cuando necesitas change tracking, migraciones automáticas, y navegación de objetos. En sistemas financieros con queries complejas y procedimientos almacenados optimizados, Dapper ofrece mejor performance y menor overhead. En BAGUER: 200 stored procedures legacy, cero migraciones, cero N+1, cero sorpresas en producción — query times reducidas de 3s a 400ms con Dapper.',
         },
       },
       {

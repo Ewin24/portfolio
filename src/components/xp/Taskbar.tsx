@@ -77,7 +77,7 @@ export function Taskbar() {
 
       <StartMenu open={startOpen} onClose={() => setStartOpen(false)} startButtonRef={startBtnRef} />
 
-      <div role="list" aria-label="Open windows">
+      <div role="list" aria-label={lang === 'es' ? 'Ventanas abiertas' : 'Open windows'}>
         {openWindows.map((id) => (
           <button
             key={id}
@@ -95,7 +95,7 @@ export function Taskbar() {
 
       <Tray />
 
-      <div className="xp-clock" role="timer" aria-label="Clock">
+      <div className="xp-clock" role="timer" aria-label={lang === 'es' ? 'Reloj' : 'Clock'}>
         {time}
       </div>
     </div>

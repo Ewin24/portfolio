@@ -128,7 +128,7 @@ export function BlogSearch({ defaultQuery = '' }: { defaultQuery?: string }) {
           <button
             onClick={handleClear}
             className="hit-44 absolute right-1 top-1/2 -translate-y-1/2 px-2 text-ink-muted hover:text-accent transition-colors cursor-pointer"
-            aria-label="Clear search"
+            aria-label={lang === 'es' ? 'Borrar búsqueda' : 'Clear search'}
           >
             <X size={14} />
           </button>

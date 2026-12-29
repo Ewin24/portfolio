@@ -116,9 +116,11 @@ function App() {
           </div>
 
           {/* Full-page blog content */}
-          <Suspense fallback={<BlogFallback minHeight="100vh" />}>
-            <BlogRoot />
-          </Suspense>
+          <main>
+            <Suspense fallback={<BlogFallback minHeight="100vh" />}>
+              <BlogRoot />
+            </Suspense>
+          </main>
         </motion.div>
       ) : (
         <motion.div key="portfolio" {...fade} className="min-h-screen bg-paper paper-grain">

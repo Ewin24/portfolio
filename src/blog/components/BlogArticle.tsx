@@ -52,6 +52,10 @@ function ArticleBody({ figures, html }: { figures: string; html: string }) {
 /** How long the end of the body must stay reached before the article counts as read. */
 const DWELL_MS = 1500
 
+/** CSS cannot soften a scroll asked for from script, so it is decided here. */
+const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+
 /** After this long the scroll position is the reader's own, wherever it is. */
 const SETTLE_MS = 1500
 
@@ -99,26 +103,22 @@ export function BlogArticle() {
 
 /**
  * Full article view with micromark rendering, prev/next navigation and
- * scroll restoration (fixes bug #3). Prose styles live in base.css.
+ * scroll restoration. Prose styles live in base.css.
  */
 function Article({ post, body }: { post: PostMeta; body: PostBody }) {
   const { lang } = useTranslation()
   const { posts, filteredPosts, setSelectedPost } = useBlogContext()
-  const articleRef = useRef<HTMLDivElement>(null)
 
-  // Compute prev/next from sorted filteredPosts (fixes bug #4)
+  // Compute prev/next from sorted filteredPosts
   const currentIndex = filteredPosts.findIndex((p) => p.id === post.id)
   const prevPost = currentIndex > 0 ? filteredPosts[currentIndex - 1] : null
   const nextPost = currentIndex >= 0 && currentIndex < filteredPosts.length - 1
     ? filteredPosts[currentIndex + 1]
     : null
 
-  // Scroll to top on mount / article change (fixes bug #3)
+  // Scroll to top on mount / article change
   useEffect(() => {
-    if (articleRef.current) {
-      articleRef.current.scrollIntoView({ block: 'start', behavior: 'smooth' })
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: scrollBehavior() })
   }, [post.id])
 
   // Opening an article makes it STARTED, however the reader got here (list,
@@ -191,7 +191,7 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
     if (!rect || resume.at === null) return
     window.scrollTo({
       top: window.scrollY + rect.top + resume.at * Math.max(0, rect.height - window.innerHeight),
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      behavior: scrollBehavior(),
     })
     setResume({ slug, at: null })
   }
@@ -243,9 +243,7 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
       key={`article-${post.id}`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.25 }}
-      ref={articleRef}
     >
       <article className="max-w-4xl mx-auto">
         {/* Back link + reading mode controls. Elements marked
@@ -293,7 +291,7 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
             {post.readingTime} min {lang === 'es' ? 'de lectura' : 'read'}
           </span>
           <span className="hidden md:inline font-mono text-[11px] text-ink-muted uppercase tracking-wider">
-            Por Edwin Trigos
+            {lang === 'es' ? 'Por' : 'By'} Edwin Trigos
           </span>
           {readMark && (
             <span data-read-mark className="font-mono text-xs text-ink-muted flex items-center gap-1.5">
@@ -377,7 +375,7 @@ function Article({ post, body }: { post: PostMeta; body: PostBody }) {
           </section>
         )}
 
-        {/* Prev / Next navigation (fixes bug #4) */}
+        {/* Prev / Next navigation */}
         <nav data-reading-hide className="flex flex-col sm:flex-row justify-between items-stretch gap-4 mb-10">
           {prevPost ? (
             <button

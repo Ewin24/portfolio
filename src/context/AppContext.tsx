@@ -31,6 +31,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   })
 
   useEffect(() => {
+    document.documentElement.lang = lang
     try {
       localStorage.setItem('portfolio-lang', lang)
     } catch {

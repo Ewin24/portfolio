@@ -23,7 +23,7 @@ const PROGRAMS: AppId[] = [
 /**
  * The functional Windows XP Start menu (design D4).
  *
- * Renders a `role=menu` with 7 `role=menuitem` buttons — one per app — that
+ * Renders a `role=menu` with one `role=menuitem` button per app that
  * open (and focus) their window and then close the menu. A "Programs" group
  * header labels the list, and a "My Computer" easter egg re-opens the About
  * window. The menu closes on selection, on an outside pointerdown, and on
@@ -31,7 +31,7 @@ const PROGRAMS: AppId[] = [
  */
 export function StartMenu({ open, onClose, startButtonRef }: StartMenuProps) {
   const { apps, open: openApp, focus } = useWindowManager()
-  const { t } = useTranslation()
+  const { t, lang } = useTranslation()
   const menuRef = useRef<HTMLDivElement>(null)
 
   // Return focus to the Start button after the menu closes.
@@ -75,7 +75,7 @@ export function StartMenu({ open, onClose, startButtonRef }: StartMenuProps) {
     closeAndReturnFocus()
   }
 
-  // Roving arrow navigation across the 7 menuitems (design a11y).
+  // Roving arrow navigation across the menuitems (design a11y).
   const onMenuKeyDown = (e: React.KeyboardEvent) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Home' && e.key !== 'End') return
     e.preventDefault()
@@ -93,7 +93,7 @@ export function StartMenu({ open, onClose, startButtonRef }: StartMenuProps) {
   }
 
   return (
-    <div ref={menuRef} className="xp-startmenu" role="menu" aria-label="Start menu" id="xp-startmenu" onKeyDown={onMenuKeyDown}>
+    <div ref={menuRef} className="xp-startmenu" role="menu" aria-label={lang === 'es' ? 'Menú Inicio' : 'Start menu'} id="xp-startmenu" onKeyDown={onMenuKeyDown}>
       <div className="xp-startmenu-header">
         <span className="xp-startmenu-avatar" aria-hidden="true">ET</span>Edwin Trigos
       </div>
